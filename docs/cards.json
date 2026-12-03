@@ -1200,6 +1200,236 @@
    "created": "2026-12-03",
    "note": "V3.0 新增",
    "audiences": "同事|主管"
+  },
+  {
+   "id": "TY121",
+   "category": "陪伴",
+   "title": "和自己作伴",
+   "text": "一個人吃飯、散步、發呆，\n也可以是很好的時光。\n謝謝你學會好好陪自己。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：自己",
+   "audiences": "自己"
+  },
+  {
+   "id": "TY122",
+   "category": "陪伴",
+   "title": "好好聽自己",
+   "text": "累的時候，記得問問自己：\n「今天還好嗎？」\n謝謝你願意聽見自己的聲音。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：自己",
+   "audiences": "自己"
+  },
+  {
+   "id": "TY123",
+   "category": "體貼",
+   "title": "好好吃一餐",
+   "text": "再忙，也替自己留一頓飯。\n慢慢吃、好好嚐，\n這是今天給自己的小照顧。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：自己",
+   "audiences": "自己"
+  },
+  {
+   "id": "TY124",
+   "category": "體貼",
+   "title": "早點休息",
+   "text": "謝謝自己今天沒有硬撐，\n把沒做完的事留給明天，\n早一點去休息。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：自己",
+   "audiences": "自己"
+  },
+  {
+   "id": "TY125",
+   "category": "體貼",
+   "title": "溫柔對待自己",
+   "text": "做錯事的時候，\n試著用安慰朋友的語氣，\n也對自己說一聲沒關係。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：自己",
+   "audiences": "自己"
+  },
+  {
+   "id": "TY126",
+   "category": "鼓勵",
+   "title": "已經很努力了",
+   "text": "你已經很努力了，\n就算結果還沒出現，\n這一路的用心都算數。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：自己・孩子",
+   "audiences": "伴侶|孩子|家人|朋友|自己"
+  },
+  {
+   "id": "TY127",
+   "category": "鼓勵",
+   "title": "一小步",
+   "text": "不必一次走到很遠，\n今天往前一小步，\n也是在靠近想去的地方。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：自己・孩子",
+   "audiences": "孩子|朋友|自己"
+  },
+  {
+   "id": "TY128",
+   "category": "鼓勵",
+   "title": "撐過來了",
+   "text": "那些以為過不去的日子，\n你還是一天一天走過來了。\n謝謝那個沒有放棄的自己。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：自己",
+   "audiences": "自己"
+  },
+  {
+   "id": "TY129",
+   "category": "欣賞",
+   "title": "現在的樣子",
+   "text": "不用等到變得更好，\n現在這個會累、會猶豫的你，\n也值得被好好喜歡。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：自己",
+   "audiences": "自己"
+  },
+  {
+   "id": "TY130",
+   "category": "欣賞",
+   "title": "自己的步調",
+   "text": "別人走得快也沒關係，\n你有自己的步調和風景。\n謝謝你沒有急著變成別人。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：自己・孩子",
+   "audiences": "孩子|朋友|自己"
+  },
+  {
+   "id": "TY131",
+   "category": "合作",
+   "title": "今天到這裡",
+   "text": "今天的工作到這裡就好。\n謝謝自己認真做完分內的事，\n剩下的時間，留給生活。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：自己",
+   "audiences": "自己"
+  },
+  {
+   "id": "TY132",
+   "category": "鼓勵",
+   "title": "跌倒也沒關係",
+   "text": "跌倒了，拍拍灰塵再站起來，\n這就是你很厲害的地方。\n我會一直在旁邊替你加油。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：孩子",
+   "audiences": "孩子"
+  },
+  {
+   "id": "TY133",
+   "category": "鼓勵",
+   "title": "每個第一次",
+   "text": "每一個第一次都有點可怕，\n謝謝你還是願意試試看。\n你的勇氣，我都看見了。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：孩子",
+   "audiences": "孩子|朋友"
+  },
+  {
+   "id": "TY134",
+   "category": "鼓勵",
+   "title": "慢慢學會",
+   "text": "學新東西本來就需要時間，\n你已經比昨天更熟練了。\n我們慢慢來，不用急。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：孩子",
+   "audiences": "孩子"
+  },
+  {
+   "id": "TY135",
+   "category": "鼓勵",
+   "title": "不只是名次",
+   "text": "不管這次的名次如何，\n你練習時的認真和堅持，\n都已經讓我很驕傲。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：孩子",
+   "audiences": "孩子"
+  },
+  {
+   "id": "TY136",
+   "category": "鼓勵",
+   "title": "喜歡就去試",
+   "text": "喜歡畫畫、跳舞，或是任何事，\n都可以大膽地去試試看。\n我會是你最忠實的觀眾。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：孩子",
+   "audiences": "孩子"
+  },
+  {
+   "id": "TY137",
+   "category": "欣賞",
+   "title": "你的想像力",
+   "text": "謝謝你把紙箱變成太空船，\n把雲朵說成會飛的小狗。\n你的想像力，讓日子好好玩。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：孩子",
+   "audiences": "孩子"
+  },
+  {
+   "id": "TY138",
+   "category": "欣賞",
+   "title": "溫柔的小手",
+   "text": "看你輕輕扶起倒下的小花，\n小心翼翼地餵路邊的小貓，\n我好喜歡你這份溫柔。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：孩子",
+   "audiences": "孩子"
+  },
+  {
+   "id": "TY139",
+   "category": "欣賞",
+   "title": "說出感受",
+   "text": "謝謝你願意告訴我，\n你在生氣、在難過，或是害怕。\n說出心裡話，是很勇敢的事。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：孩子",
+   "audiences": "孩子|家人"
+  },
+  {
+   "id": "TY140",
+   "category": "陪伴",
+   "title": "睡前的故事",
+   "text": "謝謝你在睡前拉著我，\n再聽一個故事、再聊一下天。\n那段時間，是我一天最喜歡的。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：孩子",
+   "audiences": "孩子"
+  },
+  {
+   "id": "TY141",
+   "category": "陪伴",
+   "title": "一起玩",
+   "text": "謝謝你邀我一起玩，\n讓我想起好久沒有的笑聲，\n也找回單純的快樂。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：孩子",
+   "audiences": "孩子"
+  },
+  {
+   "id": "TY142",
+   "category": "體貼",
+   "title": "一起撐傘",
+   "text": "看見同學沒帶傘，\n你願意一起撐著走到門口。\n這份體貼，我好喜歡。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：孩子",
+   "audiences": "孩子"
+  },
+  {
+   "id": "TY143",
+   "category": "合作",
+   "title": "每個人的位置",
+   "text": "聽說你在分組的時候，\n會邀請還沒有組的同學。\n謝謝你讓每個人都有位置。",
+   "enabled": true,
+   "created": "2026-12-03",
+   "note": "補足對象：孩子",
+   "audiences": "孩子"
   }
  ]
 }
