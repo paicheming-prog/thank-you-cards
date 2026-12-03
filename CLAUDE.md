@@ -14,7 +14,7 @@
 
 ## 檔案結構
 - `docs/` 網站（純靜態，無建置步驟）：index.html、style.css、app.js、config.js、cards.json、sw.js、manifest.webmanifest、icons/
-- `docs/cards.json` 內建卡片（試算表連不上時的備援，也是目前主資料）
+- `docs/cards.json` 內建卡片（試算表連不上時的備援；以 `tools/cards.py pull` 從試算表同步）
 - `tools/cards.py` 卡片工具：`check` / `export` / `pull <CSV網址>` / `add <新卡.csv>` / `nextid`
 - `tools/make_icons.py` 產生 App 圖示
 - `data/cards.csv`、`data/cards.xlsx` 匯入 Google 試算表用；`data/new_cards_*.csv` 每批新增卡片
@@ -22,6 +22,8 @@
 - `說明文件/`：太太的手機使用說明、維護與更新說明、Google 試算表設定、測試報告（不放在 docs/，不會出現在網站）
 
 ## 卡片資料庫
+- **主資料＝Google 試算表「謝謝你真好_卡片資料庫」（工作表 cards，使用者私人編輯）**；發佈 CSV 網址已寫在 `docs/config.js` 的 `sheetCsvUrl`。Claude 無法直接寫入試算表，新增卡片時產生 `data/new_cards_*.csv` 請使用者匯入（附加到目前工作表）。
+- 試算表 E1 曾被誤設為核取方塊（讀成 TRUE）；app.js 與 cards.py 已防呆把 TRUE/FALSE 標題視為「啟用」欄。
 - 欄位：卡片編號｜分類｜標題｜文案｜啟用｜建立日期｜備註
 - 卡片編號 `TY` + 三位數（TY001 起），唯一、永不重複使用；停用不刪除。
 - 文案以換行分行（試算表儲存格內換行，或用 `｜` 代表換行）。
