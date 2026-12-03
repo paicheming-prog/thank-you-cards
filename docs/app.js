@@ -390,7 +390,8 @@ function toast(msg, btn, onClick) {
 }
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   let reloading = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloading) { reloading = true; location.reload(); } });
+  const hadController = !!navigator.serviceWorker.controller; // 第一次安裝時不重新整理，只有「按更新」才重新整理
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloading) { reloading = true; location.reload(); } });
   navigator.serviceWorker.register('sw.js').then(reg => {
     const prompt = w => toast('有新版本可以使用', '更新', () => w.postMessage('SKIP_WAITING'));
     if (reg.waiting && navigator.serviceWorker.controller) prompt(reg.waiting);
