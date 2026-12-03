@@ -17,7 +17,7 @@ COLUMNS = [('id', '卡片編號'), ('category', '分類'), ('title', '標題'), 
            ('enabled', '啟用'), ('created', '建立日期'), ('note', '備註')]
 ALIASES = {'卡片編號': 'id', '編號': 'id', '分類': 'category', '標題': 'title', '中文標題': 'title',
            '文案': 'text', '中文文案': 'text', '啟用': 'enabled', '啟用狀態': 'enabled', '建立日期': 'created', '備註': 'note'}
-TITLE_MAX, LINE_MAX, LINES_MAX = 10, 18, 4
+TITLE_MAX, LINE_MAX, LINES_MAX = 10, 16, 4
 
 sys.stdout.reconfigure(encoding='utf-8')
 

@@ -108,7 +108,7 @@ function validate(raw) {
     if (!en) { disabled++; continue; }
     if ([...title].length > 10) warnings.push(`${id}：標題超過 10 字，卡面字級會自動縮小`);
     const lines = text.split('\n');
-    if (lines.length > 4 || lines.some(l => [...l].length > 18)) warnings.push(`${id}：文案超過建議長度（每行 ≤18 字、最多 4 行），卡面字級會自動縮小`);
+    if (lines.length > 4 || lines.some(l => [...l].length > 16)) warnings.push(`${id}：文案超過建議長度（每行 ≤16 字、最多 4 行），卡面字級會自動縮小`);
     const key = norm(text);
     if (texts.has(key)) warnings.push(`${id}：文案與 ${texts.get(key)} 重複`);
     else texts.set(key, id);
@@ -205,9 +205,17 @@ function setupThemeOptions(selected) {
 }
 function refreshOptionCounts() { setupThemeOptions($('theme').value); }
 function updateCount() {
-  const per = CATEGORIES.map(c => `${c} ${listFor(c).length}`).join('・');
-  $('count').textContent = `共 ${cards.length} 張卡片（${per}）`;
+  // 總數與各分類數已顯示在「感謝主題」選單與張數列；這裡只在主控台記錄
+  console.info(`共 ${cards.length} 張：` + CATEGORIES.map(c => `${c} ${listFor(c).length}`).join('、'));
 }
+// 版面配置：桌機 → 抽卡列在左欄頂端（V2.0 原位置）；手機 → 抽卡列緊接卡片下方（單手操作），張數列在其下
+const mq = window.matchMedia('(max-width:680px)');
+function placeControls() {
+  if (mq.matches) { canvas.after($('nav')); $('nav').after($('meta')); }
+  else { $('controls').prepend($('meta')); $('controls').prepend($('nav')); }
+}
+placeControls();
+mq.addEventListener ? mq.addEventListener('change', placeControls) : mq.addListener(placeControls);
 function setList(key, cardId) {
   let l = listFor(key);
   if (!l.length) {
@@ -251,7 +259,37 @@ function drawRandom() {
 }
 
 /* ---------- 卡面繪製（與 V2.0 相同的版型） ---------- */
-function wrap(str, max, font) { ctx.font = font; const lines = []; for (const part of str.split('\n')) { let line = ''; for (const ch of Array.from(part)) { if (line && ctx.measureText(line + ch).width > max) { lines.push(line); line = ch; } else line += ch; } lines.push(line); } return lines; }
+// 中文換行：每一行（文案中的手動分行）若放不下，就切成寬度相近的幾段；
+// 不讓「，。、！？」等標點出現在行首，也不讓最後一段只剩 1–2 個字。
+const NO_START = '，。、！？；：,.!?;:」』）》〉…—～';
+const PUNCT_BREAK = '，、。！？；：';
+function wrap(str, max, font) {
+  ctx.font = font;
+  const W = s => ctx.measureText(s).width;
+  const out = [];
+  for (const part of str.split('\n')) {
+    const ch = Array.from(part);
+    if (W(part) <= max) { out.push(part); continue; }
+    for (let n = Math.ceil(W(part) / max); n <= ch.length; n++) {
+      const segs = []; let start = 0, ok = true;
+      for (let k = 1; k < n && ok; k++) {
+        const ideal = start + (ch.length - start) / (n - k + 1);
+        let best = -1, bestScore = Infinity;
+        for (let b = start + 2; b <= ch.length - 2; b++) {
+          if (W(ch.slice(start, b).join('')) > max) break;
+          if (NO_START.includes(ch[b])) continue;
+          const score = Math.abs(b - ideal) - (PUNCT_BREAK.includes(ch[b - 1]) ? 1.5 : 0);
+          if (score < bestScore) { bestScore = score; best = b; }
+        }
+        if (best < 0) ok = false; else { segs.push(ch.slice(start, best).join('')); start = best; }
+      }
+      const rest = ch.slice(start).join('');
+      if (ok && W(rest) <= max && Array.from(rest.replace(/[，。、！？；：]/g, '')).length >= 3) { out.push(...segs, rest); break; }
+      if (n === ch.length) { let line = ''; for (const c of ch) { if (line && W(line + c) > max) { out.push(line); line = c; } else line += c; } out.push(line); } // 保底：逐字換行
+    }
+  }
+  return out;
+}
 const serif = '"Noto Serif TC","Songti TC","PMingLiU",serif', sans = '"PingFang TC","Microsoft JhengHei",sans-serif';
 function text(t, x, y, font, color) { ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y); }
 function rr(x, y, w, h, r, color) { ctx.fillStyle = color; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); } ctx.fill(); }
@@ -273,9 +311,10 @@ function draw() {
   const who = $('who').value.trim(), msg = current.text, sender = $('sender').value.trim();
   if (who) { let z = 34; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(who).width > 780)) z--; text(who, 540, 520, `${z}px ${sans}`, ink); }
   let fs = 54, lines = [], lh = 0; const top = who ? 585 : 535, bottom = 1110;
-  // V3：優先保持文案原本的分行（字級最小縮到 42），避免一兩個字被擠到下一行；仍放不下才自動換行
-  const want = msg.split('\n').length;
-  for (let f = 54; f >= 42; f--) { const l = wrap(msg, 790, `${f}px ${serif}`); if (l.length === want && l.length * f * 1.53 <= bottom - top) { fs = f; break; } }
+  // 字級沿用 V2.0（54px 起、放不下才縮）。V3 只改「換行方式」：
+  // 1) 稍長的句子先微縮保持原本分行（每行 ≤14 字 54px、≤16 字 ≥49px、17–18 字約 43–46px），不把詞語切斷；
+  // 2) 更長的句子才均衡斷行，不讓標點或最後一兩個字單獨成行。
+  for (let f = 54; f >= 43; f--) { const l = wrap(msg, 790, `${f}px ${serif}`); if (l.length === msg.split('\n').length && l.length * f * 1.53 <= bottom - top) { fs = f; break; } }
   do { const font = `${fs}px ${serif}`; lines = wrap(msg, 790, font); lh = fs * 1.53; if (lines.length * lh <= bottom - top || fs <= 20) break; fs--; } while (true);
   let y = (top + bottom - (lines.length - 1) * lh) / 2; lines.forEach(l => { text(l, 540, y, `${fs}px ${serif}`, ink); y += lh; });
   if (sender) { let z = 32; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(sender).width > 780)) z--; text(sender, 540, 1190, `${z}px ${sans}`, ink); }

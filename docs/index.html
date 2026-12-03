@@ -26,26 +26,26 @@
     <p>把那些沒說出口的感謝，送給重要的人。</p>
   </header>
   <div class="layout">
-    <section class="panel controls">
-      <label for="theme" class="first">感謝主題</label>
+    <section class="panel controls" id="controls">
+      <!-- 抽卡列與張數列：桌機放在這裡（同 V2.0），手機由 app.js 移到卡片旁邊 -->
+      <div class="row nav" id="nav">
+        <button class="secondary" id="prev" aria-label="上一張">‹ 上一張</button>
+        <button id="random">✦ 隨機抽卡</button>
+        <button class="secondary" id="next" aria-label="下一張">下一張 ›</button>
+      </div>
+      <div class="meta" id="meta">
+        <span id="position" aria-live="polite"></span>
+        <button id="fav" aria-pressed="false" title="收藏這張卡片">♡ 收藏</button>
+      </div>
+      <label for="theme">感謝主題</label>
       <select id="theme"></select>
       <label for="who">想送給誰</label>
       <input id="who" placeholder="選填，例如：親愛的媽媽" maxlength="32" autocomplete="off">
       <label for="sender">署名</label>
       <input id="sender" placeholder="選填，例如：一直感謝你的我" maxlength="32" autocomplete="off">
-      <p class="hint" id="count"></p>
     </section>
-    <section class="panel preview">
+    <section class="panel preview" id="preview">
       <canvas id="card" width="1080" height="1440" aria-label="感謝卡預覽"></canvas>
-      <div class="meta">
-        <span id="position" aria-live="polite"></span>
-        <button id="fav" class="ghost" aria-pressed="false" title="收藏這張卡片">♡ 收藏</button>
-      </div>
-      <div class="row nav">
-        <button class="secondary" id="prev" aria-label="上一張">‹ 上一張</button>
-        <button id="random">✦ 隨機抽卡</button>
-        <button class="secondary" id="next" aria-label="下一張">下一張 ›</button>
-      </div>
       <div class="row">
         <button id="share">分享圖片</button>
         <button id="save" class="secondary">儲存 PNG</button>
@@ -55,7 +55,7 @@
     </section>
   </div>
   <section id="check" class="panel check" hidden></section>
-  <footer>原創感謝文案・收件人與署名只在你的手機上處理，不會上傳。<br>建議使用 Safari 或 Chrome 開啟・<span id="ver"></span></footer>
+  <footer>原創感謝文案・內容在目前網頁處理，不會自動上傳。<br>建議使用 Safari 或 Chrome 開啟。<span id="ver" hidden></span></footer>
 </main>
 <div id="sheet" class="sheet" hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
