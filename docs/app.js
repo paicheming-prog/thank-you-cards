@@ -68,6 +68,8 @@ function rowsToObjects(rows) {
   const head = rows[0].map(h => String(h).trim().toLowerCase());
   const col = {};
   for (const [k, names] of Object.entries(HEADERS)) col[k] = head.findIndex(h => names.some(n => n.toLowerCase() === h));
+  // 防呆：標題列的「啟用」格若被誤設成核取方塊，會變成 TRUE/FALSE，仍視為啟用欄
+  if (col.enabled < 0) col.enabled = head.findIndex(h => h === 'true' || h === 'false');
   if (col.id < 0 || col.category < 0 || col.title < 0 || col.text < 0) throw new Error('試算表缺少必要欄位：卡片編號、分類、標題、文案');
   return rows.slice(1).map((r, i) => {
     const o = { _row: i + 2 };

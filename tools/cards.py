@@ -28,7 +28,7 @@ def load():
 
 def save(doc):
     doc['updated'] = datetime.date.today().isoformat()
-    JSON.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    JSON.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 
 
 def to_bool(v):
@@ -97,11 +97,13 @@ def report(errors, warnings):
 def read_csv_rows(text):
     rows = list(csv.reader(io.StringIO(text.lstrip('﻿'))))
     head = [ALIASES.get(h.strip(), h.strip().lower()) for h in rows[0]]
+    if 'enabled' not in head:  # 標題列「啟用」被誤設成核取方塊時會變成 TRUE/FALSE
+        head = ['enabled' if h in ('true', 'false') else h for h in head]
     out = []
     for r in rows[1:]:
-        if not any(x.strip() for x in r):
-            continue
         d = dict(zip(head, r))
+        if not any(str(d.get(k, '')).strip() for k in ('id', 'title', 'text')):
+            continue  # 空白列（可能只有未勾選的核取方塊）
         out.append(dict(id=d.get('id', '').strip(), category=d.get('category', '').strip(), title=d.get('title', '').strip(),
                         text=norm_text(d.get('text', '')), enabled=to_bool(d.get('enabled', 'TRUE')),
                         created=d.get('created', '').strip(), note=d.get('note', '').strip()))
