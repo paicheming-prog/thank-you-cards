@@ -1,6 +1,6 @@
 """卡片資料庫工具（與網站 app.js 使用相同的檢查規則）
 
-  python tools/cards.py check                    檢查 docs/cards.json（重複編號、分類、空白、長度、重複文案）
+  python tools/cards.py check                    檢查 docs/cards.json（重複編號、分類、適用對象、空白、長度、重複文案）
   python tools/cards.py export                   匯出 data/cards.csv 與 data/cards.xlsx（給 Google 試算表匯入）
   python tools/cards.py pull <CSV網址或檔案>      從 Google 試算表（發佈的 CSV）同步回 docs/cards.json（備份/內建資料）
   python tools/cards.py add <新卡片.csv>          把新卡片（欄位同試算表）檢查後加入 docs/cards.json，並輸出 data/new_cards_*.csv 供貼到試算表
@@ -14,9 +14,12 @@ JSON = ROOT / 'docs' / 'cards.json'
 DATA = ROOT / 'data'
 CATEGORIES = ['陪伴', '體貼', '鼓勵', '欣賞', '合作']
 COLUMNS = [('id', '卡片編號'), ('category', '分類'), ('title', '標題'), ('text', '文案'),
-           ('enabled', '啟用'), ('created', '建立日期'), ('note', '備註')]
+           ('enabled', '啟用'), ('created', '建立日期'), ('note', '備註'), ('audiences', '適用對象')]
+# 適用對象：固定 8 個完整標籤，以半形「|」分隔，可多選；比對時以完整標籤為準
+AUDIENCES = ['伴侶', '孩子', '父母', '家人', '朋友', '同事', '主管', '自己']
 ALIASES = {'卡片編號': 'id', '編號': 'id', '分類': 'category', '標題': 'title', '中文標題': 'title',
-           '文案': 'text', '中文文案': 'text', '啟用': 'enabled', '啟用狀態': 'enabled', '建立日期': 'created', '備註': 'note'}
+           '文案': 'text', '中文文案': 'text', '啟用': 'enabled', '啟用狀態': 'enabled', '建立日期': 'created', '備註': 'note',
+           '適用對象': 'audiences', '對象': 'audiences'}
 TITLE_MAX, LINE_MAX, LINES_MAX = 10, 16, 4
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -45,6 +48,10 @@ def norm_text(t):
     return '\n'.join(s.strip() for s in t.split('\n') if s.strip())
 
 
+def parse_aud(v):
+    return [t.strip() for t in str(v or '').split('|') if t.strip()]
+
+
 def key(t):
     return re.sub(r'[\s，。、！？,.!?「」『』：；]', '', t)
 
@@ -69,6 +76,16 @@ def check(cards, existing=()):
             errors.append(f'{cid}：標題空白')
         if not str(c.get('text', '')).strip():
             errors.append(f'{cid}：文案空白'); continue
+        tags = parse_aud(c.get('audiences', ''))
+        if not tags:
+            errors.append(f'{cid}：未設定適用對象（請逐張判斷，以「|」分隔，例如 伴侶|家人）')
+        bad = [t for t in tags if t not in AUDIENCES]
+        if bad:
+            errors.append(f'{cid}：適用對象「{"、".join(bad)}」不是 {"、".join(AUDIENCES)} 之一')
+        if len(tags) != len(set(tags)):
+            warnings.append(f'{cid}：適用對象有重複標籤')
+        if existing and set(tags) >= set(AUDIENCES) - {'自己'}:  # 只對新增卡片提醒
+            warnings.append(f'{cid}：幾乎適用所有對象，請確認是否真的逐張判斷過')
         if len(c['title']) > TITLE_MAX:
             warnings.append(f'{cid}：標題 {len(c["title"])} 字（建議 ≤{TITLE_MAX}）')
         lines = c['text'].split('\n')
@@ -106,7 +123,8 @@ def read_csv_rows(text):
             continue  # 空白列（可能只有未勾選的核取方塊）
         out.append(dict(id=d.get('id', '').strip(), category=d.get('category', '').strip(), title=d.get('title', '').strip(),
                         text=norm_text(d.get('text', '')), enabled=to_bool(d.get('enabled', 'TRUE')),
-                        created=d.get('created', '').strip(), note=d.get('note', '').strip()))
+                        created=d.get('created', '').strip(), note=d.get('note', '').strip(),
+                        audiences='|'.join(parse_aud(d.get('audiences', '')))))
     return out
 
 
@@ -136,7 +154,7 @@ def write_xlsx(cards, path):
         ws.append([c.get('enabled', True) if k == 'enabled' else c.get(k, '') for k, _ in COLUMNS])
     for cell in ws[1]:
         cell.font = Font(bold=True); cell.fill = PatternFill('solid', fgColor='E6EEE9')
-    for col, w in zip('ABCDEFG', (10, 8, 16, 46, 8, 12, 16)):
+    for col, w in zip('ABCDEFGH', (10, 8, 16, 46, 8, 12, 16, 30)):
         ws.column_dimensions[col].width = w
     for row in ws.iter_rows(min_row=2):
         row[3].alignment = Alignment(wrap_text=True, vertical='top')
@@ -158,6 +176,7 @@ def main(argv):
         ok = report(*check(cards))
         en = [c for c in cards if c.get('enabled', True)]
         print(f'共 {len(cards)} 筆，啟用 {len(en)}：' + '、'.join(f'{k} {sum(c["category"] == k for c in en)}' for k in CATEGORIES))
+        print('適用對象：' + '、'.join(f'{a} {sum(a in parse_aud(c.get("audiences")) for c in en)}' for a in AUDIENCES))
         return 0 if ok else 1
     if cmd == 'export':
         DATA.mkdir(exist_ok=True)

@@ -15,6 +15,10 @@ const PALETTE = {
   '欣賞': ['#D5BA81', '#FFFAEC'], // 暖杏
   '合作': ['#B6A3C1', '#F7F0F7']  // 淡紫
 };
+// 感謝對象：固定 8 個完整標籤（資料以半形「|」分隔，可多選），比對時以完整標籤為準，不做模糊比對
+const AUDIENCES = ['伴侶', '孩子', '父母', '家人', '朋友', '同事', '主管', '自己'];
+const tagLabel = a => a === '自己' ? '給努力的自己' : '給' + a;
+const parseAud = v => String(v ?? '').split('|').map(s => s.trim()).filter(Boolean);
 const LS = { cache: 'ty.cards.cache.v1', fav: 'ty.fav.v1', recent: 'ty.recent.v1', deck: 'ty.deck.v1', state: 'ty.state.v1' };
 const RECENT_MAX = 30;
 
@@ -28,6 +32,8 @@ const store = {
 let cards = [];            // 啟用中的卡片
 let byId = new Map();
 let report = { source: '', errors: [], warnings: [], total: 0, disabled: 0, updated: '' };
+let aud = '';              // 想送給誰：'' = 不限對象
+let builtinAud = new Map(); // 內建 cards.json 的適用對象（試算表尚未加「適用對象」欄時的備援）
 let listKey = 'all';       // all | 分類名稱 | fav | recent
 let list = [];             // 目前範圍內的卡片
 let pos = 0;
@@ -62,7 +68,8 @@ const HEADERS = {
   text: ['文案', '中文文案', 'text'],
   enabled: ['啟用', '啟用狀態', 'enabled'],
   created: ['建立日期', 'created'],
-  note: ['備註', 'note']
+  note: ['備註', 'note'],
+  audiences: ['適用對象', '對象', 'audiences']
 };
 function rowsToObjects(rows) {
   const head = rows[0].map(h => String(h).trim().toLowerCase());
@@ -112,7 +119,15 @@ function validate(raw) {
     const key = norm(text);
     if (texts.has(key)) warnings.push(`${id}：文案與 ${texts.get(key)} 重複`);
     else texts.set(key, id);
-    ok.push({ id, category, title, text, created: String(r.created ?? '').trim() });
+    let audiences = null;   // null = 資料來源沒有「適用對象」欄
+    if (r.audiences !== undefined) {
+      const tags = parseAud(r.audiences);
+      const bad = tags.filter(t => !AUDIENCES.includes(t));
+      if (bad.length) warnings.push(`${id}：適用對象「${bad.join('、')}」不是固定標籤，已忽略`);
+      audiences = tags.filter(t => AUDIENCES.includes(t));
+      if (!audiences.length) warnings.push(`${id}：未設定適用對象，只會在「不限對象」時出現`);
+    }
+    ok.push({ id, category, title, text, audiences, created: String(r.created ?? '').trim() });
   }
   // 依固定分類順序排列，分類內維持資料順序
   ok.sort((a, b) => CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category));
@@ -139,6 +154,10 @@ async function loadSheet() {
   return rowsToObjects(parseCSV(text));
 }
 function apply(result, source, updated) {
+  if (result.cards.some(c => c.audiences === null)) {
+    for (const c of result.cards) if (c.audiences === null) c.audiences = builtinAud.get(c.id) || [];
+    result.warnings.unshift('資料來源沒有「適用對象」欄，暫時使用網站內建的對象分類（請在試算表加上 H 欄「適用對象」）');
+  }
   cards = result.cards;
   byId = new Map(cards.map(c => [c.id, c]));
   report = { source, updated, errors: result.errors, warnings: result.warnings, total: result.total, disabled: result.disabled };
@@ -150,14 +169,16 @@ async function init() {
   const saved = store.get(LS.state, {});
   // 1) 先用最近一次成功同步的試算表資料（若有），否則用內建 cards.json，讓畫面立刻可用
   const cache = CFG.sheetCsvUrl ? store.get(LS.cache, null) : null;
-  let usedCache = false;
+  let usedCache = false, builtin = null;
+  try { builtin = await loadBuiltin(); builtinAud = new Map(builtin.raw.map(c => [c.id, parseAud(c.audiences)])); }
+  catch (e) { console.warn('內建 cards.json 讀取失敗', e); }
   if (cache && cache.url === CFG.sheetCsvUrl && Array.isArray(cache.raw)) {
     const v = validate(cache.raw);
     if (v.cards.length) { apply(v, '最近同步', cache.time); usedCache = true; }
   }
   if (!usedCache) {
-    try { const b = await loadBuiltin(); apply(validate(b.raw), '內建', b.updated); }
-    catch (e) { status('卡片資料讀取失敗，請檢查網路後重新整理。'); console.error(e); return; }
+    if (builtin) apply(validate(builtin.raw), '內建', builtin.updated);
+    else { status('卡片資料讀取失敗，請檢查網路後重新整理。'); return; }
   }
   setupThemeOptions(saved.listKey);
   restore(saved);
@@ -167,10 +188,11 @@ async function init() {
       const raw = await loadSheet();
       const v = validate(raw);
       if (!v.cards.length) throw new Error('試算表中沒有可用的卡片');
-      const before = cards.map(c => c.id + c.title + c.text).join('|');
+      const sig = () => cards.map(c => c.id + c.title + c.text + c.audiences.join('|')).join('/');
+      const before = sig();
       apply(v, 'Google 試算表', new Date().toLocaleString('zh-TW'));
       store.set(LS.cache, { url: CFG.sheetCsvUrl, time: report.updated, raw: raw.map(({ _row, ...o }) => o) });
-      if (before !== cards.map(c => c.id + c.title + c.text).join('|')) {
+      if (before !== sig()) {
         const id = current && current.id;
         setupThemeOptions(listKey);
         restore({ listKey, cardId: id });
@@ -186,21 +208,24 @@ async function init() {
 }
 
 /* ---------- 範圍與導覽 ---------- */
+// 第一層：感謝對象（完整標籤比對）；第二層：感謝主題／收藏／最近使用
+const fits = c => !aud || c.audiences.includes(aud);
 function listFor(key) {
-  if (key === 'all') return cards;
-  if (key === 'fav') return cards.filter(c => fav.has(c.id));
-  if (key === 'recent') return recent.map(id => byId.get(id)).filter(Boolean);
-  return cards.filter(c => c.category === key);
+  const base = cards.filter(fits);
+  if (key === 'all') return base;
+  if (key === 'fav') return base.filter(c => fav.has(c.id));
+  if (key === 'recent') return recent.map(id => byId.get(id)).filter(c => c && fits(c));
+  return base.filter(c => c.category === key);
 }
 function setupThemeOptions(selected) {
   const sel = $('theme');
   const prev = selected || sel.value || 'all';
   sel.innerHTML = '';
-  sel.add(new Option(`全部卡片（${cards.length}）`, 'all'));
-  for (const c of CATEGORIES) sel.add(new Option(`${c}（${listFor(c).length}）`, c));
+  sel.add(new Option(`全部卡片（${listFor('all').length}）`, 'all'));
+  for (const c of CATEGORIES) { const n = listFor(c).length, o = new Option(`${c}（${n}）`, c); o.disabled = n === 0; sel.add(o); }
   sel.add(new Option(`♥ 我的收藏（${listFor('fav').length}）`, 'fav'));
   sel.add(new Option(`最近使用（${listFor('recent').length}）`, 'recent'));
-  sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'all';
+  sel.value = [...sel.options].some(o => o.value === prev && !o.disabled) ? prev : 'all';
   updateCount();
 }
 function refreshOptionCounts() { setupThemeOptions($('theme').value); }
@@ -220,7 +245,7 @@ function setList(key, cardId) {
   let l = listFor(key);
   if (!l.length) {
     status(key === 'fav' ? '還沒有收藏的卡片，看到喜歡的卡片按「♡ 收藏」就會出現在這裡。' : '還沒有使用紀錄，分享、儲存或複製過的卡片會出現在這裡。');
-    key = 'all'; l = cards;
+    key = 'all'; l = listFor('all');
   }
   listKey = key; list = l; $('theme').value = key;
   let i = cardId ? l.findIndex(c => c.id === cardId) : 0;
@@ -244,8 +269,9 @@ function drawRandom() {
   if (list.length < 2) { status('這個範圍只有一張卡片。'); return; }
   const decks = store.get(LS.deck, {});
   const ids = new Set(list.map(c => c.id));
-  const hadDeck = Array.isArray(decks[listKey]);
-  let deck = (decks[listKey] || []).filter(id => ids.has(id) && id !== current.id);
+  const dk = (aud || '*') + '/' + listKey;   // 每個「對象 × 範圍」各一副牌
+  const hadDeck = Array.isArray(decks[dk]);
+  let deck = (decks[dk] || []).filter(id => ids.has(id) && id !== current.id);
   let reshuffled = false;
   if (!deck.length) {
     deck = list.map(c => c.id).filter(id => id !== current.id);
@@ -253,7 +279,7 @@ function drawRandom() {
     reshuffled = true;
   }
   const id = deck.pop();
-  decks[listKey] = deck; store.set(LS.deck, decks);
+  decks[dk] = deck; store.set(LS.deck, decks);
   show(list.findIndex(c => c.id === id));
   status(reshuffled && hadDeck ? '這一輪的卡片都抽過了，已重新洗牌。' : '');
 }
@@ -293,6 +319,15 @@ function wrap(str, max, font) {
 const serif = '"Noto Serif TC","Songti TC","PMingLiU",serif', sans = '"PingFang TC","Microsoft JhengHei",sans-serif';
 function text(t, x, y, font, color) { ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y); }
 function rr(x, y, w, h, r, color) { ctx.fillStyle = color; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); } ctx.fill(); }
+// 對象標籤：淺色圓角膠囊，位於卡片標題上方；顏色取自該卡分類的外框色（不另設色系）
+// 有標籤時：英文小標 y 175→122（移到上方留白），標籤置於 y 182，緊接標題（y 258）之上；其餘元素位置不變
+const TAG_Y = 182, TAG_H = 50, TAG_FONT = '500 30px "PingFang TC","Microsoft JhengHei",sans-serif';
+function drawTag(t, border, ink) {
+  ctx.font = TAG_FONT;
+  const w = ctx.measureText(t).width + 52, x = 540 - w / 2, y = TAG_Y - TAG_H / 2;
+  ctx.save(); ctx.globalAlpha = .24; rr(x, y, w, TAG_H, TAG_H / 2, border); ctx.restore();
+  text(t, 540, TAG_Y + 1, TAG_FONT, ink);
+}
 function draw() {
   if (!current) return;
   const rev = ++revision; file = null;
@@ -300,7 +335,7 @@ function draw() {
   ctx.fillStyle = border; ctx.fillRect(0, 0, 1080, 1440); rr(54, 54, 972, 1332, 30, paper);
   ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.strokeRect(85, 85, 910, 1270); ctx.globalAlpha = .45; ctx.strokeRect(94, 94, 892, 1252); ctx.globalAlpha = 1;
   const ink = '#35473F';
-  text('S O M E T H I N G   T O   T H A N K   Y O U   F O R', 540, 175, '20px ' + sans, ink);
+  text('S O M E T H I N G   T O   T H A N K   Y O U   F O R', 540, aud ? 122 : 175, '20px ' + sans, ink);
   const h = current.title; let hs = 58; while (hs > 27 && (ctx.font = `600 ${hs}px ${serif}`, ctx.measureText(h).width > 780)) hs--;
   text(h, 540, 258, `600 ${hs}px ${serif}`, ink);
   ctx.strokeStyle = border; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(425, 321); ctx.lineTo(655, 321); ctx.stroke();
@@ -308,9 +343,9 @@ function draw() {
   ctx.moveTo(-85, 22); ctx.quadraticCurveTo(0, 38, 86, -43); ctx.moveTo(-40, 22); ctx.quadraticCurveTo(-80, -42, -32, -31); ctx.quadraticCurveTo(-5, -8, -40, 22);
   ctx.moveTo(13, 8); ctx.quadraticCurveTo(-8, -60, 46, -47); ctx.quadraticCurveTo(68, -17, 13, 8); ctx.moveTo(18, 7); ctx.quadraticCurveTo(84, 34, 96, -10); ctx.quadraticCurveTo(66, -24, 18, 7);
   ctx.stroke(); ctx.restore();
-  const who = $('who').value.trim(), msg = current.text, sender = $('sender').value.trim();
-  if (who) { let z = 34; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(who).width > 780)) z--; text(who, 540, 520, `${z}px ${sans}`, ink); }
-  let fs = 54, lines = [], lh = 0; const top = who ? 585 : 535, bottom = 1110;
+  if (aud) drawTag(tagLabel(aud), border, ink);
+  const msg = current.text, sender = $('sender').value.trim();
+  let fs = 54, lines = [], lh = 0; const top = 535, bottom = 1110;
   // 字級沿用 V2.0（54px 起、放不下才縮）。V3 只改「換行方式」：
   // 1) 稍長的句子先微縮保持原本分行（每行 ≤14 字 54px、≤16 字 ≥49px、17–18 字約 43–46px），不把詞語切斷；
   // 2) 更長的句子才均衡斷行，不讓標點或最後一兩個字單獨成行。
@@ -384,14 +419,15 @@ async function copyText(s) {
 function showCheck() {
   const el = $('check'); el.hidden = false;
   const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  const counts = CATEGORIES.map(c => `${c}：${listFor(c).length}`).join('　');
+  const counts = CATEGORIES.map(c => `${c}：${cards.filter(x => x.category === c).length}`).join('　') + '<br>適用對象　' +
+    AUDIENCES.map(a => `${a}：${cards.filter(x => x.audiences.includes(a)).length}`).join('　');
   el.innerHTML = `<h3>卡片資料檢查</h3>
   <p>資料來源：${esc(report.source)}（${esc(report.updated || '')}）${report.sheetError ? `<br><span class="err">試算表讀取失敗：${esc(report.sheetError)}</span>` : ''}<br>
   資料筆數 ${report.total}，啟用 ${cards.length}，停用 ${report.disabled}<br>${counts}<br>
   試算表設定：${CFG.sheetCsvUrl ? '已設定' : '未設定（使用內建 cards.json）'}・網站版本 V${esc(VERSION)}</p>
   <p class="err">${report.errors.length ? report.errors.map(esc).join('<br>') : '✓ 沒有錯誤'}</p>
   <p class="warn">${report.warnings.length ? report.warnings.map(esc).join('<br>') : '✓ 沒有警告'}</p>
-  <table><tr><th>編號</th><th>分類</th><th>標題</th><th>文案</th></tr>${cards.map(c => `<tr><td>${esc(c.id)}</td><td>${esc(c.category)}</td><td>${esc(c.title)}</td><td>${esc(c.text).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table>`;
+  <table><tr><th>編號</th><th>分類</th><th>標題</th><th>文案</th><th>適用對象</th></tr>${cards.map(c => `<tr><td>${esc(c.id)}</td><td>${esc(c.category)}</td><td>${esc(c.title)}</td><td>${esc(c.text).replace(/\n/g, '<br>')}</td><td>${esc(c.audiences.join('｜'))}</td></tr>`).join('')}</table>`;
 }
 
 /* ---------- 事件 ---------- */
@@ -404,10 +440,21 @@ $('save').onclick = save;
 $('share').onclick = share;
 $('copy').onclick = async () => {
   if (!current) return;
-  const s = [$('who').value, current.title, current.text, $('sender').value].filter(Boolean).join('\n\n');
+  const s = [aud ? tagLabel(aud) : '', current.title, current.text, $('sender').value].filter(Boolean).join('\n\n');
   if (await copyText(s)) { markUsed(); status('已複製卡片文字。'); } else status('目前瀏覽器無法複製文字，請使用圖片分享或儲存。');
 };
-['who', 'sender'].forEach(k => $(k).addEventListener('input', draw));
+$('sender').addEventListener('input', draw);
+$('audience').onchange = () => {
+  aud = $('audience').value;
+  const id = current && current.id, who = aud ? `「${aud}」` : '';
+  let key = listKey, msg = '';
+  if (key !== 'fav' && key !== 'recent' && !listFor(key).length) {
+    msg = `「${key}」沒有適合${who}的卡片，已切換到全部卡片。`; key = 'all';
+  }
+  setupThemeOptions(key);
+  setList(key, id);   // 目前這張若仍符合就留著，否則顯示第一張
+  status(msg || (aud ? `共有 ${listFor('all').length} 張適合${who}的卡片。` : `顯示全部 ${listFor('all').length} 張卡片。`));
+};
 $('sheet-close').onclick = () => { $('sheet').hidden = true; };
 $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').hidden = true; });
 document.addEventListener('keydown', e => {
