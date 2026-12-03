@@ -1,0 +1,30 @@
+{
+  "name": "thank-you-cards-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "「謝謝你，真好。」iOS App（Capacitor）。網頁程式與網站共用 ../docs",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-web.mjs",
+    "sync": "npm run build && npx cap sync ios",
+    "assets": "npx @capacitor/assets generate --ios --iconBackgroundColor \"#F4F2E9\" --splashBackgroundColor \"#F6F5F0\" --splashBackgroundColorDark \"#F6F5F0\""
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/preferences": "^9.0.2",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "esbuild": "^0.28.2"
+  }
+}

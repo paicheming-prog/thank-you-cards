@@ -12,6 +12,16 @@
 - gh CLI 路徑：`C:\Program Files\GitHub CLI\gh.exe`（已登入）。
 - 本機預覽：`.claude/launch.json` 的 `site`（python http.server 8765，根目錄 docs）。
 
+## iOS App（Capacitor 9，分支 `ios-app`，2026-12-03 起）
+- 計畫與決定：`說明文件/05_iOS_App開發計畫.md`；本人操作步驟：`說明文件/06_iOS上架操作說明.md`。
+- `app/`：Capacitor 專案。`npm run build` 由 `docs/` 產生 `app/www/`（移除 sw.js、manifest，注入 `native.js`）；網站與 App 共用 docs/ 程式，**不要另外複製一份網頁**。
+- `app/src/native.js`：只在 App 載入，提供 `window.TY_NATIVE`（Preferences 備份收藏等、原生分享、存照片、每日提醒、App 頁尾）。`docs/app.js` 以 `NATIVE` 判斷，網站上為 null、行為不變。
+- 存照片用自寫的 `PhotoSaverPlugin`（`app/ios/App/App/CapacitorView.swift`，只要求「加入照片」權限）；不使用第三方 media 外掛。
+- 圖示／啟動畫面：`python tools/make_app_assets.py` → `cd app && npm run assets`。App Store 截圖：`app/scripts/screenshots.py`。
+- 模擬 iPhone 測試（假原生橋接）：`app/scripts/test-www.py`（www 用 port 8767；8766 是 compare_layout.py 專用）。
+- 編譯：Codemagic（`codemagic.yaml`，workflow `ios-testflight`），Bundle ID `io.github.paicheming.thankyoucards`，iPhone 直向、iOS 16+。Apple 憑證與 API Key 只放在 Codemagic，**絕不提交到 GitHub**。
+- 使用者決定：App 不開放改文案、不加收件人欄（同網站）；連網時讀試算表、離線用內建卡片；第一版免費、無廣告、免登入。
+
 ## 檔案結構
 - `docs/` 網站（純靜態，無建置步驟）：index.html、style.css、app.js、config.js、cards.json、sw.js、manifest.webmanifest、icons/
 - `docs/cards.json` 內建卡片（試算表連不上時的備援；以 `tools/cards.py pull` 從試算表同步）

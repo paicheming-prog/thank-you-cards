@@ -1,0 +1,47 @@
+# Codemagic 雲端 Mac 編譯設定：「謝謝你，真好。」iOS App
+# 說明：說明文件/06_iOS上架操作說明.md
+# ⚠ 這個檔案不含任何憑證或金鑰。Apple 的 API Key 只存在 Codemagic 網站的「Team integrations」裡。
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: ThankYouCards ASC Key   # Codemagic 裡 App Store Connect API Key 的名稱（需一致）
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: io.github.paicheming.thankyoucards
+      vars:
+        APP_DIR: app
+        XCODE_PROJECT: app/ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+        APP_STORE_APPLE_ID: 0   # 在 App Store Connect 建立 App 後，填「App 資訊 → Apple ID」的數字
+      node: 24
+      xcode: latest        # Apple 要求 Xcode 26 以上；Capacitor 9 需要 Xcode 27
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'ios-v*'   # 推送 ios-v1.0.0 這類標籤時自動編譯；也可在 Codemagic 網站手動按 Start new build
+    scripts:
+      - name: 安裝套件
+        script: cd $APP_DIR && npm ci
+      - name: 由 docs/ 產生 App 網頁並同步到 iOS 專案
+        script: cd $APP_DIR && npm run build && npx cap sync ios
+      - name: 套用簽章設定
+        script: xcode-project use-profiles
+      - name: 設定 build 編號（TestFlight 最新編號 + 1）
+        script: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          cd app/ios/App && agvtool new-version -all $((LATEST + 1))
+      - name: 編譯 IPA
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false   # 正式送審由本人在 App Store Connect 按下

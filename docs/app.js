@@ -22,11 +22,13 @@ const parseAud = v => String(v ?? '').split('|').map(s => s.trim()).filter(Boole
 const LS = { cache: 'ty.cards.cache.v1', fav: 'ty.fav.v1', recent: 'ty.recent.v1', deck: 'ty.deck.v1', state: 'ty.state.v1' };
 const RECENT_MAX = 30;
 
+// App（iOS）版才有的原生功能轉接（app/src/native.js）；網站上為 null，行為完全不變
+const NATIVE = window.TY_NATIVE || null;
 const $ = s => document.getElementById(s);
 const canvas = $('card'), ctx = canvas.getContext('2d');
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (NATIVE) NATIVE.persist(k, v); }
 };
 
 let cards = [];            // 啟用中的卡片
@@ -166,6 +168,7 @@ function apply(result, source, updated) {
 
 async function init() {
   $('ver').textContent = 'V' + VERSION;
+  if (NATIVE) { await NATIVE.ready; fav = new Set(store.get(LS.fav, [])); recent = store.get(LS.recent, []); }
   const saved = store.get(LS.state, {});
   // 1) 先用最近一次成功同步的試算表資料（若有），否則用內建 cards.json，讓畫面立刻可用
   const cache = CFG.sheetCsvUrl ? store.get(LS.cache, null) : null;
@@ -389,7 +392,12 @@ function download() {
   const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = filename();
   document.body.append(a); a.click(); a.remove();
 }
-function save() {
+async function save() {
+  if (NATIVE) {
+    try { await NATIVE.saveToPhotos(canvas.toDataURL('image/png')); markUsed(); status('已存到「照片」。'); }
+    catch (e) { console.warn(e); status('無法存到照片。請到「設定 → 謝謝你真好 → 照片」選擇「僅加入照片」後再試一次。'); }
+    return;
+  }
   markUsed();
   // 手機上直接下載會存進「檔案」而不是相簿，因此改顯示圖片讓使用者長按存到相簿
   if (isMobile) { openSheet(); status(''); }
@@ -397,6 +405,11 @@ function save() {
 }
 async function share() {
   if (!current) return;
+  if (NATIVE) {
+    try { if (await NATIVE.shareImage(canvas.toDataURL('image/png'), filename())) { markUsed(); status('分享完成。'); } }
+    catch (e) { console.warn(e); status('無法分享，請改用「儲存 PNG」存到照片。'); }
+    return;
+  }
   if (!file) await new Promise(r => canvas.toBlob(b => { file = new File([b], filename(), { type: 'image/png' }); r(); }, 'image/png'));
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -476,7 +489,7 @@ function toast(msg, btn, onClick) {
   $('toast-text').textContent = msg; $('toast').hidden = false;
   const b = $('toast-btn'); b.hidden = !btn; if (btn) { b.textContent = btn; b.onclick = onClick; }
 }
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+if (!NATIVE && 'serviceWorker' in navigator && location.protocol !== 'file:') {
   let reloading = false;
   const hadController = !!navigator.serviceWorker.controller; // 第一次安裝時不重新整理，只有「按更新」才重新整理
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloading) { reloading = true; location.reload(); } });
