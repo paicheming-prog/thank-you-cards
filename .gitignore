@@ -1,0 +1,8 @@
+# 使用者原始下載（已備份於 archive/v2.0）
+gratitude-card-100/
+gratitude-card-100.zip
+感謝/
+# 本機設定
+.claude/settings.local.json
+__pycache__/
+~$*

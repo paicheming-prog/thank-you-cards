@@ -1,0 +1,188 @@
+"""卡片資料庫工具（與網站 app.js 使用相同的檢查規則）
+
+  python tools/cards.py check                    檢查 docs/cards.json（重複編號、分類、空白、長度、重複文案）
+  python tools/cards.py export                   匯出 data/cards.csv 與 data/cards.xlsx（給 Google 試算表匯入）
+  python tools/cards.py pull <CSV網址或檔案>      從 Google 試算表（發佈的 CSV）同步回 docs/cards.json（備份/內建資料）
+  python tools/cards.py add <新卡片.csv>          把新卡片（欄位同試算表）檢查後加入 docs/cards.json，並輸出 data/new_cards_*.csv 供貼到試算表
+  python tools/cards.py nextid                   顯示下一個可用卡片編號
+"""
+import csv, io, json, re, sys, datetime, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+JSON = ROOT / 'docs' / 'cards.json'
+DATA = ROOT / 'data'
+CATEGORIES = ['陪伴', '體貼', '鼓勵', '欣賞', '合作']
+COLUMNS = [('id', '卡片編號'), ('category', '分類'), ('title', '標題'), ('text', '文案'),
+           ('enabled', '啟用'), ('created', '建立日期'), ('note', '備註')]
+ALIASES = {'卡片編號': 'id', '編號': 'id', '分類': 'category', '標題': 'title', '中文標題': 'title',
+           '文案': 'text', '中文文案': 'text', '啟用': 'enabled', '啟用狀態': 'enabled', '建立日期': 'created', '備註': 'note'}
+TITLE_MAX, LINE_MAX, LINES_MAX = 10, 18, 4
+
+sys.stdout.reconfigure(encoding='utf-8')
+
+
+def load():
+    return json.loads(JSON.read_text(encoding='utf-8'))
+
+
+def save(doc):
+    doc['updated'] = datetime.date.today().isoformat()
+    JSON.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+
+
+def to_bool(v):
+    if isinstance(v, bool):
+        return v
+    s = str(v or '').strip().lower()
+    if s in ('false', '0', 'n', 'no', '否', '停用', 'x'):
+        return False
+    return True
+
+
+def norm_text(t):
+    t = str(t or '').replace('\r', '').replace('\\n', '\n').replace('｜', '\n')
+    return '\n'.join(s.strip() for s in t.split('\n') if s.strip())
+
+
+def key(t):
+    return re.sub(r'[\s，。、！？,.!?「」『』：；]', '', t)
+
+
+def check(cards, existing=()):
+    """回傳 (errors, warnings)。existing：既有卡片，用於檢查新卡是否與舊卡重複。"""
+    errors, warnings = [], []
+    ids, texts, titles = {}, {}, {}
+    for c in existing:
+        ids[c['id']] = c; texts[key(c['text'])] = c['id']; titles[c['title']] = c['id']
+    seen = set(ids)
+    for c in cards:
+        cid = str(c.get('id', '')).strip()
+        if not cid:
+            errors.append(f'{c.get("title", "?")}：卡片編號空白'); continue
+        if cid in seen:
+            errors.append(f'{cid}：卡片編號重複')
+        seen.add(cid)
+        if c.get('category') not in CATEGORIES:
+            errors.append(f'{cid}：分類「{c.get("category")}」不是 {"、".join(CATEGORIES)}')
+        if not str(c.get('title', '')).strip():
+            errors.append(f'{cid}：標題空白')
+        if not str(c.get('text', '')).strip():
+            errors.append(f'{cid}：文案空白'); continue
+        if len(c['title']) > TITLE_MAX:
+            warnings.append(f'{cid}：標題 {len(c["title"])} 字（建議 ≤{TITLE_MAX}）')
+        lines = c['text'].split('\n')
+        if len(lines) > LINES_MAX or any(len(l) > LINE_MAX for l in lines):
+            warnings.append(f'{cid}：文案 {len(lines)} 行、最長 {max(map(len, lines))} 字（建議每行 ≤{LINE_MAX}、≤{LINES_MAX} 行）')
+        k = key(c['text'])
+        if k in texts and texts[k] != cid:
+            errors.append(f'{cid}：文案與 {texts[k]} 重複')
+        texts.setdefault(k, cid)
+        if c['title'] in titles and titles[c['title']] != cid:
+            warnings.append(f'{cid}：標題「{c["title"]}」與 {titles[c["title"]]} 相同')
+        titles.setdefault(c['title'], cid)
+    return errors, warnings
+
+
+def report(errors, warnings):
+    for e in errors:
+        print('✗ 錯誤', e)
+    for w in warnings:
+        print('△ 提醒', w)
+    if not errors and not warnings:
+        print('✓ 檢查通過')
+    return not errors
+
+
+def read_csv_rows(text):
+    rows = list(csv.reader(io.StringIO(text.lstrip('﻿'))))
+    head = [ALIASES.get(h.strip(), h.strip().lower()) for h in rows[0]]
+    out = []
+    for r in rows[1:]:
+        if not any(x.strip() for x in r):
+            continue
+        d = dict(zip(head, r))
+        out.append(dict(id=d.get('id', '').strip(), category=d.get('category', '').strip(), title=d.get('title', '').strip(),
+                        text=norm_text(d.get('text', '')), enabled=to_bool(d.get('enabled', 'TRUE')),
+                        created=d.get('created', '').strip(), note=d.get('note', '').strip()))
+    return out
+
+
+def read_source(src):
+    if re.match(r'https?://', src):
+        with urllib.request.urlopen(src, timeout=20) as r:
+            return r.read().decode('utf-8')
+    return Path(src).read_text(encoding='utf-8-sig')
+
+
+def write_csv(cards, path):
+    path.parent.mkdir(exist_ok=True)
+    with open(path, 'w', encoding='utf-8-sig', newline='') as f:
+        w = csv.writer(f)
+        w.writerow([h for _, h in COLUMNS])
+        for c in cards:
+            w.writerow([('TRUE' if c.get('enabled', True) else 'FALSE') if k == 'enabled' else c.get(k, '') for k, _ in COLUMNS])
+
+
+def write_xlsx(cards, path):
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    from openpyxl.worksheet.datavalidation import DataValidation
+    wb = Workbook(); ws = wb.active; ws.title = 'cards'
+    ws.append([h for _, h in COLUMNS])
+    for c in cards:
+        ws.append([c.get('enabled', True) if k == 'enabled' else c.get(k, '') for k, _ in COLUMNS])
+    for cell in ws[1]:
+        cell.font = Font(bold=True); cell.fill = PatternFill('solid', fgColor='E6EEE9')
+    for col, w in zip('ABCDEFG', (10, 8, 16, 46, 8, 12, 16)):
+        ws.column_dimensions[col].width = w
+    for row in ws.iter_rows(min_row=2):
+        row[3].alignment = Alignment(wrap_text=True, vertical='top')
+    dv = DataValidation(type='list', formula1='"' + ','.join(CATEGORIES) + '"', allow_blank=False)
+    ws.add_data_validation(dv); dv.add(f'B2:B2000')
+    ws.freeze_panes = 'A2'
+    wb.save(path)
+
+
+def next_id(cards):
+    n = max((int(m.group(1)) for c in cards if (m := re.match(r'TY(\d+)$', c['id']))), default=0)
+    return f'TY{n + 1:03d}'
+
+
+def main(argv):
+    cmd = argv[1] if len(argv) > 1 else 'check'
+    doc = load(); cards = doc['cards']
+    if cmd == 'check':
+        ok = report(*check(cards))
+        en = [c for c in cards if c.get('enabled', True)]
+        print(f'共 {len(cards)} 筆，啟用 {len(en)}：' + '、'.join(f'{k} {sum(c["category"] == k for c in en)}' for k in CATEGORIES))
+        return 0 if ok else 1
+    if cmd == 'export':
+        DATA.mkdir(exist_ok=True)
+        write_csv(cards, DATA / 'cards.csv'); write_xlsx(cards, DATA / 'cards.xlsx')
+        print('已輸出 data/cards.csv、data/cards.xlsx'); return 0
+    if cmd == 'pull':
+        new = read_csv_rows(read_source(argv[2]))
+        if not report(*check(new)):
+            print('試算表有錯誤，未覆寫 cards.json'); return 1
+        doc['cards'] = new; save(doc)
+        print(f'已同步 {len(new)} 筆到 docs/cards.json'); return 0
+    if cmd == 'add':
+        new = read_csv_rows(read_source(argv[2]))
+        for i, c in enumerate(new):         # 沒填編號的自動配號
+            if not c['id']:
+                c['id'] = next_id(cards + new[:i])
+            c['created'] = c['created'] or datetime.date.today().isoformat()
+        if not report(*check(new, existing=cards)):
+            print('有錯誤，未加入'); return 1
+        doc['cards'] = cards + new; save(doc)
+        out = DATA / f'new_cards_{datetime.date.today():%Y%m%d}_{new[0]["id"]}-{new[-1]["id"]}.csv'
+        write_csv(new, out)
+        print(f'已加入 {len(new)} 張（{new[0]["id"]}–{new[-1]["id"]}），試算表用檔案：{out.relative_to(ROOT)}'); return 0
+    if cmd == 'nextid':
+        print(next_id(cards)); return 0
+    print(__doc__); return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))
