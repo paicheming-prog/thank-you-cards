@@ -16,7 +16,7 @@ workflows:
         APP_DIR: app
         XCODE_PROJECT: app/ios/App/App.xcodeproj
         XCODE_SCHEME: App
-        APP_STORE_APPLE_ID: 0   # 在 App Store Connect 建立 App 後，填「App 資訊 → Apple ID」的數字
+        APP_STORE_APPLE_ID: 6842743250   # App Store Connect「App 資訊 → Apple ID」
       node: 24
       xcode: latest        # Apple 要求 Xcode 26 以上；Capacitor 9 需要 Xcode 27
     triggering:
