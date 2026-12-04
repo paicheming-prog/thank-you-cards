@@ -14,3 +14,9 @@ app/ios/App/App/public/
 app/ios/App/App/capacitor.config.json
 app/ios/App/App/config.xml
 app/ios/capacitor-cordova-ios-plugins/
+# Apple 金鑰、憑證、描述檔與個人筆記：絕不可提交到 GitHub
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+新增資料夾/
