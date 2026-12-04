@@ -1,10 +1,10 @@
-"""正式 App Icon（療癒系愛心信封卡片，使用者 2026-12-04 指定）→ 產生網站、PWA、iOS 所有圖示與分享預覽圖。
+"""正式 App Icon（粉彩漸層愛心卡片，使用者 2026-12-04 指定）→ 產生網站、PWA、iOS 所有圖示與分享預覽圖。
 需要 Pillow：python -m pip install pillow
 用法：python tools/make_icons.py
 
 原始圖：brand/app-icon-source.png（使用者提供的原圖，勿修改、勿替換；更換圖示須先取得使用者同意）
 處理方式（不重繪、不改色、不加字）：
-  1. 去掉原圖外圍白邊，只保留綠色圖示本體。
+  1. 去掉原圖外圍白邊與邊框光邊，取置中正方形（只裁背景，不拉伸）。
   2. 原圖已有圓角：把四個角的白色區域，用相鄰的同色背景補滿，讓背景填滿整個正方形（圓角交給 iOS／Android 自動處理）。
   3. 等比例縮放（原圖為正方形，不會變形），輸出不透明 PNG（無 Alpha）。
 輸出：
@@ -33,7 +33,11 @@ def master():
     im = Image.open(SRC).convert('RGB')
     white = Image.new('RGB', im.size, (255, 255, 255))
     box = ImageChops.difference(im, white).convert('L').point(lambda v: 255 if v > 12 else 0).getbbox()
-    im = im.crop(box)
+    # 往內收 6px 去掉原圖邊框的淡色光邊；圖示本體不一定是正方形 → 取置中正方形（裁掉的是背景，不拉伸變形）
+    x0, y0, x1, y1 = box[0] + 6, box[1] + 6, box[2] - 6, box[3] - 6
+    side = min(x1 - x0, y1 - y0)
+    x0 += (x1 - x0 - side) // 2; y0 += (y1 - y0 - side) // 2
+    im = im.crop((x0, y0, x0 + side, y0 + side))
     W, H = im.size
     # 白色區域（每個色版都 >236），只取從四個角連出去的那一塊（避免動到卡片本身的淺色）
     r, g, b = im.split()
