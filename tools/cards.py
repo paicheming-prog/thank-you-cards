@@ -160,9 +160,10 @@ def write_csv(cards, path):
     path.parent.mkdir(exist_ok=True)
     with open(path, 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.writer(f)
-        w.writerow([h for _, h in COLUMNS])
+        cols = COLUMNS[:8]   # 給試算表匯入：只有 A–H 欄（試算表沒有英文欄時，網站使用內建英文；加了空白英文欄反而會讓英文消失）
+        w.writerow([h for _, h in cols])
         for c in cards:
-            w.writerow([('TRUE' if c.get('enabled', True) else 'FALSE') if k == 'enabled' else c.get(k, '') for k, _ in COLUMNS])
+            w.writerow([('TRUE' if c.get('enabled', True) else 'FALSE') if k == 'enabled' else c.get(k, '') for k, _ in cols])
 
 
 def write_xlsx(cards, path):
