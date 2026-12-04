@@ -27,6 +27,6 @@ await build({
   outfile: join(www, 'native.js'),
   bundle: true, format: 'iife', target: ['safari16'], minify: true, legalComments: 'none'
 });
-for (const f of ['index.html', 'app.js', 'cards.json', 'native.js', 'privacy.html', 'support.html'])
+for (const f of ['index.html', 'app.js', 'i18n.js', 'cards.json', 'native.js', 'privacy.html', 'support.html'])
   if (!existsSync(join(www, f))) console.warn('⚠ www 缺少', f);
 console.log('✓ www/ 已由 docs/ 產生');

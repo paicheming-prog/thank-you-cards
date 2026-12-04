@@ -1,0 +1,40 @@
+/* 謝謝你，真好。— 視覺設計基準：archive/v2.0/index.html（ChatGPT 原始版）
+ * 第一段為 V2.0 原始 CSS，逐字保留，不可修改（規格見 CLAUDE.md「原始視覺設計規格」）。
+ * 第二段為 V3 新功能（收藏、上一張、彈出視窗、更新提示）所需的最少樣式，沿用同一套色彩、圓角與字級。 */
+
+/* ===== V2.0 原始樣式（勿改） ===== */
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#354840;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}main{max-width:980px;margin:auto;padding:24px 18px 40px}header{text-align:center;margin:8px 0 24px}header small{letter-spacing:.22em;color:#637e73}h1{font-family:Georgia,"Noto Serif TC",serif;font-size:32px;margin:5px 0;letter-spacing:.08em}header p{font-size:14px;color:#6b7770;margin:0}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.panel{background:#fffefa;border:1px solid #e3e6dc;border-radius:20px;padding:20px}label{display:block;font-size:14px;font-weight:650;margin:14px 0 5px}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;border:1px solid #d6ddd5;background:#fff;border-radius:10px;padding:10px;color:#34463e;font-size:16px}textarea{resize:vertical;min-height:105px}button{border:0;background:#50766b;color:white;padding:11px 14px;border-radius:11px;cursor:pointer;font-weight:600;font-size:15px}button.secondary{background:#e6eee9;color:#3e6659}button:disabled{opacity:.6}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #82aba3;outline-offset:2px}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:100px}.hint{font-size:12px;color:#66756e;margin:7px 0}.preview{display:flex;flex-direction:column;gap:13px;align-items:center}canvas{display:block;width:100%;max-width:410px;height:auto;border-radius:16px;box-shadow:0 8px 24px #263a3220}.preview .row{width:100%;max-width:410px}.status{font-size:13px;min-height:21px;margin:0;text-align:center;color:#53665e}footer{text-align:center;font-size:12px;color:#6b7770;margin-top:25px}@media(max-width:680px){.layout{grid-template-columns:1fr}.panel{padding:16px}main{padding:16px 12px 30px}.preview{grid-row:1}h1{font-size:29px}}
+
+/* ===== V3 新功能的補充樣式 ===== */
+body{-webkit-text-size-adjust:100%}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+canvas{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* 抽卡列：桌機在左欄頂端（同 V2.0「隨機抽卡／換一張」位置），手機緊接在卡片下方 */
+.row.nav>*{min-width:0}
+.row.nav #random{flex:1.4}
+.controls .nav #random{order:-1}  /* 桌機：隨機抽卡在最左（同 V2.0） */
+/* 目前張數與收藏：小字一行，不搶卡片視覺 */
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#66756e;width:100%;max-width:410px;min-height:30px}
+.controls .meta{margin-top:9px;max-width:none}
+.preview .meta{margin:-6px 0 -4px}
+.controls>label:first-child{margin-top:0}  /* 手機：抽卡列移到卡片下方後，避免面板頂端多出空白 */
+#fav{background:transparent;color:#50766b;padding:3px 10px;border:1px solid #d6ddd5;border-radius:11px;font-size:13px;font-weight:600}
+#fav[aria-pressed="true"]{background:#fbecee;border-color:#e8c4c9;color:#b25c69}
+.preview>.wide{width:100%;max-width:410px}
+/* 維護用檢查頁（?check） */
+.check{margin-top:20px;font-size:13px;overflow:auto}
+.check table{border-collapse:collapse;width:100%}
+.check td,.check th{border-bottom:1px solid #e3e6dc;padding:4px 6px;text-align:left;vertical-align:top}
+.check .err{color:#a33}.check .warn{color:#946b14}
+/* 儲存圖片彈出視窗 */
+.sheet{position:fixed;inset:0;background:#1f2b2699;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.sheet[hidden],.toast[hidden],[hidden]{display:none}
+.sheet-box{background:#fffefa;border-radius:20px;padding:16px;max-width:420px;width:100%;max-height:100%;overflow:auto;text-align:center}
+.sheet-title{font-weight:650;margin:0}
+.sheet-box .hint{margin:4px 0 10px}
+.sheet-box img{width:100%;border-radius:12px;display:block;margin-bottom:12px;-webkit-touch-callout:default}
+.btn{display:block;border-radius:11px;padding:11px 14px;font-weight:600;font-size:15px;text-align:center;text-decoration:none;background:#e6eee9;color:#3e6659}
+/* 新版本提示 */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));background:#354840;color:#fff;border-radius:14px;padding:10px 14px;font-size:14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px #0003;z-index:11;max-width:calc(100% - 32px)}
+.toast span{white-space:nowrap}
+.toast button{background:#82aba3;padding:6px 12px;font-size:14px;white-space:nowrap;flex:none}

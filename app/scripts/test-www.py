@@ -42,6 +42,10 @@ with sync_playwright() as p:
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(URL, wait_until='networkidle'); pg.wait_for_timeout(1200)
     r = {}
+    r['welcome'] = pg.is_visible('#welcome')
+    pg.screenshot(path=str(out / 'app_welcome.png'))
+    pg.click('#w-start'); pg.wait_for_timeout(500)
+    r['langPref'] = pg.evaluate("window.__prefs['ty.lang.v1']")
     r['native'] = pg.evaluate('!!window.TY_NATIVE && window.TY_NATIVE.platform')
     r['htmlClass'] = pg.evaluate('document.documentElement.className')
     r['sw'] = pg.evaluate("'serviceWorker' in navigator ? navigator.serviceWorker.controller : 'n/a'")
@@ -65,6 +69,14 @@ with sync_playwright() as p:
     pg.evaluate('localStorage.clear()'); pg.reload(wait_until='networkidle'); pg.wait_for_timeout(1500)
     r['favAfterRestore'] = pg.inner_text('#fav')
     r['remindAfterRestore'] = pg.evaluate("[document.getElementById('remind-on').checked, document.getElementById('remind-time').value]")
+    r['welcomeAfterRestore'] = pg.is_visible('#welcome')
+    r['mainVisibleAfterRestore'] = pg.evaluate("getComputedStyle(document.querySelector('main')).visibility")
+    # 介面與卡片改成英文 → 提醒文字、頁尾、通知內容跟著換
+    pg.click('#lang-btn'); pg.select_option('#ui-lang', 'en'); pg.select_option('#card-lang', 'en'); pg.click('#ls-done'); pg.wait_for_timeout(500)
+    r['en_remindLabel'] = pg.inner_text('#remind-label'); r['en_footer'] = pg.inner_text('footer')
+    r['en_notif'] = pg.evaluate("(window.__scheduled||[]).slice(-1).map(n => n.title + ' / ' + n.body)")
+    r['en_position'] = pg.inner_text('#position')
+    pg.screenshot(path=str(out / 'app_en.png'), full_page=True)
     r['calls'] = sorted(set(pg.evaluate('window.__calls')))
     # 離線：擋掉所有外部網路，App 仍用內建卡片
     off = ctx.new_page(); off.route('**/*', lambda rt: rt.abort() if 'localhost' not in rt.request.url else rt.continue_())

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "cards": [
   {
    "id": "TY001",
@@ -9,7 +9,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "Just Listening",
+   "text_en": "Thank you for sitting with me and letting me find the words, without feeling the need to fix anything."
   },
   {
    "id": "TY002",
@@ -19,7 +21,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "Having You Here",
+   "text_en": "Some days are harder than others. Knowing you're in my corner gives me the courage to keep going."
   },
   {
    "id": "TY003",
@@ -29,7 +33,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "Making Time",
+   "text_en": "Life gets busy, and you still make time for me. That means more than I say."
   },
   {
    "id": "TY004",
@@ -39,7 +45,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "No Brave Face Needed",
+   "text_en": "With you, I don't have to pretend everything is fine. Thank you for making it safe to be myself."
   },
   {
    "id": "TY005",
@@ -49,7 +57,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友"
+   "audiences": "伴侶|孩子|父母|家人|朋友",
+   "title_en": "A Walk Together",
+   "text_en": "We don't need big plans. A walk with you is enough to make my day."
   },
   {
    "id": "TY006",
@@ -59,7 +69,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "Comfortable Silence",
+   "text_en": "I love that we can sit in silence and never feel the need to fill it. Just being together is enough."
   },
   {
    "id": "TY007",
@@ -69,7 +81,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "At My Own Pace",
+   "text_en": "Thank you for slowing down when I wasn't ready, instead of deciding when I should move forward."
   },
   {
    "id": "TY008",
@@ -79,7 +93,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "From Miles Away",
+   "text_en": "Even when we can't see each other often, a simple “How have you been?” reminds me that distance hasn't changed a thing."
   },
   {
    "id": "TY009",
@@ -89,7 +105,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "Picking Up the Phone",
+   "text_en": "Thank you for answering when I needed someone to talk to. It was such a relief not to have to hold it all in."
   },
   {
    "id": "TY010",
@@ -99,7 +117,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "When I'm Ready",
+   "text_en": "Thank you for giving me time when I'm sad, and for being ready to listen whenever I'm ready to talk."
   },
   {
    "id": "TY011",
@@ -109,7 +129,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友"
+   "audiences": "伴侶|孩子|父母|家人|朋友",
+   "title_en": "The Everyday Stuff",
+   "text_en": "I love hearing the little details of your day. They make me feel like I'm still part of your life."
   },
   {
    "id": "TY012",
@@ -119,7 +141,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事",
+   "title_en": "Laughing at Nothing",
+   "text_en": "Thanks for all the ridiculous things we've laughed about. Years from now, I know they'll still make me smile."
   },
   {
    "id": "TY013",
@@ -129,7 +153,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "Coming Back",
+   "text_en": "No matter how far life takes me, I can come back and tell you all about it. I'm grateful that some things never change."
   },
   {
    "id": "TY014",
@@ -139,7 +165,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "A Seat for Me",
+   "text_en": "You always remember to save me a seat. There's something wonderful about knowing someone was expecting you."
   },
   {
    "id": "TY015",
@@ -149,7 +177,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "Room for Tears",
+   "text_en": "Thank you for letting me cry without telling me to cheer up. I never feel like I have to hide my feelings around you."
   },
   {
    "id": "TY016",
@@ -159,7 +189,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友"
+   "audiences": "伴侶|孩子|父母|家人|朋友",
+   "title_en": "Familiar Streets",
+   "text_en": "Even the streets I've walked a hundred times feel special when I'm walking them with you."
   },
   {
    "id": "TY017",
@@ -169,7 +201,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "A Meal to Catch Up",
+   "text_en": "We both have busy lives, yet we still find time for a meal together. I'm so glad we've kept in touch."
   },
   {
    "id": "TY018",
@@ -179,7 +213,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事",
+   "title_en": "Our Little History",
+   "text_en": "Every time we tell an old story, it feels like we're right back there. Thank you for all the memories we share."
   },
   {
    "id": "TY019",
@@ -189,7 +225,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "Close, Even Apart",
+   "text_en": "Thank you for understanding when I need time alone. We can give each other space without feeling any less close."
   },
   {
    "id": "TY020",
@@ -199,7 +237,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Hearing Me Out",
+   "text_en": "Even when we disagree, you let me finish what I'm saying. I really appreciate being heard."
   },
   {
    "id": "TY021",
@@ -209,7 +249,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "The Little Things",
+   "text_en": "You remember things I've forgotten mentioning. It feels so good to know that someone pays that kind of attention."
   },
   {
    "id": "TY022",
@@ -219,7 +261,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "I Notice",
+   "text_en": "You do so many thoughtful things without making a fuss. I see them, and I'm grateful."
   },
   {
    "id": "TY023",
@@ -229,7 +273,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Just the Right Kind of Care",
+   "text_en": "You know how to check in without hovering. Thank you for caring and still giving me room to breathe."
   },
   {
    "id": "TY024",
@@ -239,7 +285,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "Looking Out for Me",
+   "text_en": "When I'm too busy to look after myself, you find little ways to look after me. I don't take that for granted."
   },
   {
    "id": "TY025",
@@ -249,7 +297,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "Love in the Details",
+   "text_en": "You've shown me that caring doesn't have to mean grand gestures. Sometimes it's in the smallest details of an ordinary day."
   },
   {
    "id": "TY026",
@@ -259,7 +309,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事",
+   "title_en": "Saved You Some",
+   "text_en": "I love that when you find something delicious, you think to save me a little. Being thought of is its own kind of sweetness."
   },
   {
    "id": "TY027",
@@ -269,7 +321,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "You Remember",
+   "text_en": "You remember what I like and all my little habits. It's lovely knowing that the things I say in passing matter to you."
   },
   {
    "id": "TY028",
@@ -279,7 +333,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "Home Safe?",
+   "text_en": "That little “Did you get home safely?” always makes me feel cared for. Thank you for checking."
   },
   {
    "id": "TY029",
@@ -289,7 +345,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "One Step Ahead",
+   "text_en": "You think of things I haven't even had a chance to worry about. Your thoughtfulness makes life a little easier."
   },
   {
    "id": "TY030",
@@ -299,7 +357,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "A Glass of Water",
+   "text_en": "You quietly set a glass of water beside me when I was busy. It was such a small thing, and I still remember it."
   },
   {
    "id": "TY031",
@@ -309,7 +369,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Saving Me the Awkwardness",
+   "text_en": "You noticed I was uncomfortable and gently changed the subject. Thank you for helping me feel at ease."
   },
   {
    "id": "TY032",
@@ -319,7 +381,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Giving Me Space",
+   "text_en": "You care enough to ask how I'm doing, and you respect it when I don't feel like answering. I appreciate that balance."
   },
   {
    "id": "TY033",
@@ -329,7 +393,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "A Little Breathing Room",
+   "text_en": "You noticed how much I had on my plate and quietly took something off it. Thank you for giving me a chance to breathe."
   },
   {
    "id": "TY034",
@@ -339,7 +405,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Taking Me Into Account",
+   "text_en": "Thank you for asking what I think before making a decision. It means a lot to know my feelings are part of the picture."
   },
   {
    "id": "TY035",
@@ -349,7 +417,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "Don't Forget Your Umbrella",
+   "text_en": "Even a quick reminder to take an umbrella makes me smile. It's nice knowing you're thinking of me."
   },
   {
    "id": "TY036",
@@ -359,7 +429,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Quietly Kind",
+   "text_en": "You know I don't like being the center of attention, so you look out for me in ways that don't make a fuss. Thank you."
   },
   {
    "id": "TY037",
@@ -369,7 +441,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "Dates That Matter",
+   "text_en": "You remember the dates that matter to me, even when I haven't reminded you. I love that you make them feel special."
   },
   {
    "id": "TY038",
@@ -379,7 +453,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人"
+   "audiences": "伴侶|父母|家人",
+   "title_en": "Before I Head Out",
+   "text_en": "Thank you for helping me remember the little things before I leave. You save me more last-minute panic than you know."
   },
   {
    "id": "TY039",
@@ -389,7 +465,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "No Strings Attached",
+   "text_en": "You offer help without making me feel like I owe you anything. That's a rare and lovely kind of kindness."
   },
   {
    "id": "TY040",
@@ -399,7 +477,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "Across the Room",
+   "text_en": "Even in a crowded room, you notice when I'm not quite comfortable. Thank you for making sure I don't feel overlooked."
   },
   {
    "id": "TY041",
@@ -409,7 +489,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Another Chance",
+   "text_en": "When I doubt myself, you remind me how far I've come and that I'm worth another try. Thank you for believing in me."
   },
   {
    "id": "TY042",
@@ -419,7 +501,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Believing in Me",
+   "text_en": "You believe in me before there's anything to show for it. That kind of support means the world to me."
   },
   {
    "id": "TY043",
@@ -429,7 +513,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "No Rush",
+   "text_en": "Thank you for reminding me that I don't have to get there all at once. Moving forward at my own pace is enough."
   },
   {
    "id": "TY044",
@@ -439,7 +525,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Words I Carry With Me",
+   "text_en": "Your words come back to me when I need them most. Thank you for giving me a little extra courage."
   },
   {
    "id": "TY045",
@@ -449,7 +537,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Seeing the Work",
+   "text_en": "Thank you for noticing the effort, not just the result. It means a lot when someone sees the work that happens out of sight."
   },
   {
    "id": "TY046",
@@ -459,7 +549,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Starting Over",
+   "text_en": "When I messed up, you didn't dwell on what went wrong. You helped me figure out how to begin again."
   },
   {
    "id": "TY047",
@@ -469,7 +561,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "My First Cheerleader",
+   "text_en": "You cheered for me when I'd barely taken my first step. That early encouragement made me want to keep going."
   },
   {
    "id": "TY048",
@@ -479,7 +573,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Permission to Rest",
+   "text_en": "Thank you for reminding me that not every day needs to be a race. I'm learning to be kinder to myself because of you."
   },
   {
    "id": "TY049",
@@ -489,7 +585,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Small Wins",
+   "text_en": "You notice progress I would have brushed off. Thank you for reminding me that the small steps count too."
   },
   {
    "id": "TY050",
@@ -499,7 +597,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Room to Get It Wrong",
+   "text_en": "You remind me that doing something badly doesn't make me a failure. I'm allowed to learn as I go."
   },
   {
    "id": "TY051",
@@ -509,7 +609,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "Taking My Dreams Seriously",
+   "text_en": "You listened to my far-off dreams without laughing them off. Instead, you asked where I wanted to begin."
   },
   {
    "id": "TY052",
@@ -519,7 +621,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "My Own Way",
+   "text_en": "Even when you don't fully understand my choices, you respect them. Having that kind of support means a lot."
   },
   {
    "id": "TY053",
@@ -529,7 +633,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "A Step Into the Unknown",
+   "text_en": "Thank you for taking that first little step with me when something new felt scary. You helped me see it as an adventure."
   },
   {
    "id": "TY054",
@@ -539,7 +645,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Giving Me Credit",
+   "text_en": "You remind me that my successes aren't just luck. Thank you for seeing the work I've put in."
   },
   {
    "id": "TY055",
@@ -549,7 +657,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Nothing Wasted",
+   "text_en": "When things didn't turn out as I'd hoped, you helped me see how much I'd learned along the way. I'm glad you did."
   },
   {
    "id": "TY056",
@@ -559,7 +669,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "It's Okay to Say No",
+   "text_en": "Thank you for backing me when I say no to something that isn't right for me. You've helped me trust my own boundaries."
   },
   {
    "id": "TY057",
@@ -569,7 +681,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Sharing My Joy",
+   "text_en": "You celebrate my good news as genuinely as I do. I love that I never have to play down my happiness with you."
   },
   {
    "id": "TY058",
@@ -579,7 +693,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Another Way Forward",
+   "text_en": "When all I could see was the problem, you helped me see what else was possible. Thank you for that fresh perspective."
   },
   {
    "id": "TY059",
@@ -589,7 +705,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "My Own Timeline",
+   "text_en": "You never measure my progress against someone else's. Thank you for seeing how far I've come on my own terms."
   },
   {
    "id": "TY060",
@@ -599,7 +717,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Give It a Go",
+   "text_en": "You looked me in the eye and said, “Give it a try.” Those few words helped me get past more fears than you know."
   },
   {
    "id": "TY061",
@@ -609,7 +729,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友"
+   "audiences": "伴侶|孩子|父母|家人|朋友",
+   "title_en": "So Very You",
+   "text_en": "I love the way you take life seriously and the way you can be wonderfully silly. I'm glad you're exactly who you are."
   },
   {
    "id": "TY062",
@@ -619,7 +741,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事",
+   "title_en": "Your Own Light",
+   "text_en": "You don't have to try to inspire anyone. Seeing you do something you love is inspiring enough."
   },
   {
    "id": "TY063",
@@ -629,7 +753,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|自己"
+   "audiences": "伴侶|孩子|父母|家人|朋友|自己",
+   "title_en": "Already Enough",
+   "text_en": "You don't have to achieve more to deserve love. Who you are today is already enough."
   },
   {
    "id": "TY064",
@@ -639,7 +765,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友"
+   "audiences": "伴侶|孩子|父母|家人|朋友",
+   "title_en": "One of a Kind",
+   "text_en": "There are plenty of wonderful people in the world, but none of them are quite like you. I'm glad I get to know you."
   },
   {
    "id": "TY065",
@@ -649,7 +777,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友"
+   "audiences": "伴侶|孩子|父母|家人|朋友",
+   "title_en": "Ordinary Days",
+   "text_en": "You make even an ordinary day feel like something to look forward to. I'm so glad you're here."
   },
   {
    "id": "TY066",
@@ -659,7 +789,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管",
+   "title_en": "Being Real",
+   "text_en": "I admire how honestly you speak your mind without trying to please everyone. It's refreshing to be around someone so genuine."
   },
   {
    "id": "TY067",
@@ -669,7 +801,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事",
+   "title_en": "Care in the Ordinary",
+   "text_en": "I love how much care you put into an everyday meal or a small task. You make ordinary life a little richer."
   },
   {
    "id": "TY068",
@@ -679,7 +813,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事",
+   "title_en": "Stay Curious",
+   "text_en": "Your curiosity is contagious. Talking with you makes me notice things I'd otherwise walk right past."
   },
   {
    "id": "TY069",
@@ -689,7 +825,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管",
+   "title_en": "A Good Laugh",
+   "text_en": "You always seem to find something funny when the mood gets heavy. Thank you for making things feel a little lighter."
   },
   {
    "id": "TY070",
@@ -699,7 +837,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管",
+   "title_en": "Kind and Firm",
+   "text_en": "I admire the way you consider other people's feelings without compromising what matters to you. That's not an easy balance to find."
   },
   {
    "id": "TY071",
@@ -709,7 +849,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管",
+   "title_en": "Owning Your Mistakes",
+   "text_en": "I appreciate that you can say you're sorry and talk things through. With you, honesty matters more than saving face."
   },
   {
    "id": "TY072",
@@ -719,7 +861,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事",
+   "title_en": "When Your Eyes Light Up",
+   "text_en": "I love watching your eyes light up when you talk about something you're passionate about. That joy is wonderful to see."
   },
   {
    "id": "TY073",
@@ -729,7 +873,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "A Promise Means Something",
+   "text_en": "I admire that you don't make promises lightly. When you say you'll do something, you mean it."
   },
   {
    "id": "TY074",
@@ -739,7 +885,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管",
+   "title_en": "Seeing the Good in Others",
+   "text_en": "You notice what's good in people and aren't afraid to tell them. I love how you help others see the best in themselves."
   },
   {
    "id": "TY075",
@@ -749,7 +897,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事",
+   "title_en": "Your Own Kind of Happy",
+   "text_en": "I admire that you don't chase every trend. You've found a way of living that feels right for you, and it suits you beautifully."
   },
   {
    "id": "TY076",
@@ -759,7 +909,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管",
+   "title_en": "Always Learning",
+   "text_en": "I admire that you're comfortable saying “I don't know” and curious enough to ask. There's real strength in that."
   },
   {
    "id": "TY077",
@@ -769,7 +921,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管",
+   "title_en": "Everyday Kindness",
+   "text_en": "I've noticed how kindly you treat strangers, even when no one's watching. Those small acts say a lot about you."
   },
   {
    "id": "TY078",
@@ -779,7 +933,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管",
+   "title_en": "A Different Perspective",
+   "text_en": "Thank you for sharing the way you see things, even when it's different from mine. You've helped me rethink so much."
   },
   {
    "id": "TY079",
@@ -789,7 +945,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Straight with Me",
+   "text_en": "I appreciate how clear and honest you are. It's a relief not having to guess what someone really means."
   },
   {
    "id": "TY080",
@@ -799,7 +957,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Making Room for Others",
+   "text_en": "You can shine without taking the spotlight away from anyone else. I admire that generosity."
   },
   {
    "id": "TY081",
@@ -809,7 +969,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管",
+   "title_en": "Finding a Way Together",
+   "text_en": "Thank you for working through the tricky stuff with me. Together, we made something difficult feel doable."
   },
   {
    "id": "TY082",
@@ -819,7 +981,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Someone I Can Count On",
+   "text_en": "Working with you reminds me I don't have to carry everything alone. Thank you for being someone I can count on."
   },
   {
    "id": "TY083",
@@ -829,7 +993,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Going the Extra Mile",
+   "text_en": "You noticed what still needed doing and took care of it before anyone asked. That extra effort made a real difference."
   },
   {
    "id": "TY084",
@@ -839,7 +1005,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "同事|主管"
+   "audiences": "同事|主管",
+   "title_en": "Learning From You",
+   "text_en": "Thank you for sharing what you know and being open to other ideas. I've learned so much from working with you."
   },
   {
    "id": "TY085",
@@ -849,7 +1017,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "All That You've Done",
+   "text_en": "I've seen how much time and effort you've put into this. I hope you know how deeply it's appreciated."
   },
   {
    "id": "TY086",
@@ -859,7 +1029,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "同事|主管"
+   "audiences": "同事|主管",
+   "title_en": "A Thoughtful Handoff",
+   "text_en": "Thank you for explaining the background and leaving clear next steps. You've made it so much easier for the next person to pick things up."
   },
   {
    "id": "TY087",
@@ -869,7 +1041,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Solutions, Not Blame",
+   "text_en": "When something goes wrong, you focus on finding a solution rather than pointing fingers. It makes hard problems easier to face together."
   },
   {
    "id": "TY088",
@@ -879,7 +1053,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Stepping In",
+   "text_en": "When things got hectic, you spotted where help was needed and stepped in. It made a difference to all of us."
   },
   {
    "id": "TY089",
@@ -889,7 +1065,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Keeping Your Word",
+   "text_en": "You follow through on what you promise, and you let us know when plans change. That reliability makes working together feel easy."
   },
   {
    "id": "TY090",
@@ -899,7 +1077,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Making Ideas Better",
+   "text_en": "Thank you for bringing a different point of view and being willing to talk it through. We found a better way because of it."
   },
   {
    "id": "TY091",
@@ -909,7 +1089,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "同事|主管"
+   "audiences": "同事|主管",
+   "title_en": "Giving Credit",
+   "text_en": "Thank you for acknowledging everyone's contribution when you share the results. It means a lot to see people's work get the credit it deserves."
   },
   {
    "id": "TY092",
@@ -919,7 +1101,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Showing Me How",
+   "text_en": "Thank you for taking the time to explain something you already know so well. Your patience saved me a lot of trial and error."
   },
   {
    "id": "TY093",
@@ -929,7 +1113,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Catching It Early",
+   "text_en": "You noticed the little problem before it became a big one. Thank you for speaking up when it mattered."
   },
   {
    "id": "TY094",
@@ -939,7 +1125,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Open to a Better Idea",
+   "text_en": "Even after putting so much work into something, you're willing to hear a different suggestion. What we make together is better for it."
   },
   {
    "id": "TY095",
@@ -949,7 +1137,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Grace Under Pressure",
+   "text_en": "Even when time is tight, you take a moment to communicate with care. Thank you for making busy days less stressful."
   },
   {
    "id": "TY096",
@@ -959,7 +1149,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Behind the Scenes",
+   "text_en": "You take care of so much that rarely gets noticed. Things run smoothly because of the work you do."
   },
   {
    "id": "TY097",
@@ -969,7 +1161,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Playing to Our Strengths",
+   "text_en": "Thank you for bringing our different strengths together. We don't have to be good at everything to do something great as a team."
   },
   {
    "id": "TY098",
@@ -979,7 +1173,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "Sharing What You Know",
+   "text_en": "You could keep useful information to yourself, but you share it freely. Thank you for helping all of us get better."
   },
   {
    "id": "TY099",
@@ -989,7 +1185,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "同事|主管"
+   "audiences": "同事|主管",
+   "title_en": "Finishing Well",
+   "text_en": "Thank you for taking care of the loose ends when everyone else was ready to move on. Your attention made the work truly complete."
   },
   {
    "id": "TY100",
@@ -999,7 +1197,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V2.0 原始卡片",
-   "audiences": "同事|主管"
+   "audiences": "同事|主管",
+   "title_en": "Through the Busy Season",
+   "text_en": "Even during our busiest days, you kept checking in and looking out for the team. I'm grateful we got through it together."
   },
   {
    "id": "TY101",
@@ -1009,7 +1209,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|父母|家人"
+   "audiences": "伴侶|父母|家人",
+   "title_en": "A Light Left On",
+   "text_en": "Thank you for leaving a light on when I got home late. Seeing that warm glow made all the day's worries feel a little farther away."
   },
   {
    "id": "TY102",
@@ -1019,7 +1221,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶"
+   "audiences": "伴侶",
+   "title_en": "Growing Old Together",
+   "text_en": "Thank you for slowing down and sharing this life with me. Growing older together is a gift I never want to take for granted."
   },
   {
    "id": "TY103",
@@ -1029,7 +1233,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|孩子|父母|家人|朋友"
+   "audiences": "伴侶|孩子|父母|家人|朋友",
+   "title_en": "After-Dinner Walks",
+   "text_en": "Thank you for those little walks after dinner. Talking about nothing in particular helps the worries of the day melt away."
   },
   {
    "id": "TY104",
@@ -1039,7 +1245,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "Holding My Hand",
+   "text_en": "Thank you for waiting with me in that hospital hallway. You didn't need to say much. Holding your hand made me less afraid."
   },
   {
    "id": "TY105",
@@ -1049,7 +1257,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|父母|家人"
+   "audiences": "伴侶|父母|家人",
+   "title_en": "Dinner Still Warm",
+   "text_en": "You knew I'd be home late and saved me a warm meal. That first bite felt like coming home in the best possible way."
   },
   {
    "id": "TY106",
@@ -1059,7 +1269,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "How Was Your Day, Really?",
+   "text_en": "The first thing you asked wasn't whether I'd finished everything, but how I was feeling. Thank you for caring about me, not just what I get done."
   },
   {
    "id": "TY107",
@@ -1069,7 +1281,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|父母|家人"
+   "audiences": "伴侶|父母|家人",
+   "title_en": "A Place for Everything",
+   "text_en": "Thank you for tidying up the things I always misplace and remembering to tell me where they are. Life feels a little less chaotic with you."
   },
   {
    "id": "TY108",
@@ -1079,7 +1293,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶"
+   "audiences": "伴侶",
+   "title_en": "Loving My People",
+   "text_en": "Thank you for treating the people I love like your own family. That kindness means more to me than I can say."
   },
   {
    "id": "TY109",
@@ -1089,7 +1305,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "You've Got This",
+   "text_en": "On the day I stepped into something new, your “You've got this” message made me feel braver than I expected. Thank you."
   },
   {
    "id": "TY110",
@@ -1099,7 +1317,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|父母|家人|朋友|同事|主管",
+   "title_en": "One More Practice Run",
+   "text_en": "Thank you for listening to me practice over and over and helping me improve. When I finally stepped onstage, I thought of you."
   },
   {
    "id": "TY111",
@@ -1109,7 +1329,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|父母|家人|朋友|同事"
+   "audiences": "伴侶|父母|家人|朋友|同事",
+   "title_en": "A Hand Up",
+   "text_en": "When I fell, you didn't ask what I'd done wrong. You simply offered me a hand. Thank you for being there."
   },
   {
    "id": "TY112",
@@ -1119,7 +1341,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|父母|家人|朋友"
+   "audiences": "伴侶|父母|家人|朋友",
+   "title_en": "Proud of Me",
+   "text_en": "Hearing you say you were proud of me meant so much. It made me feel that all those years of trying had been seen."
   },
   {
    "id": "TY113",
@@ -1129,7 +1353,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|父母|家人"
+   "audiences": "伴侶|父母|家人",
+   "title_en": "For All You Do at Home",
+   "text_en": "I see the quiet work you do for our family, even the things that never get mentioned. I'm more grateful for you than you know."
   },
   {
    "id": "TY114",
@@ -1139,7 +1365,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管",
+   "title_en": "That Quiet Focus",
+   "text_en": "I admire the care and concentration you bring to what you do. There's something reassuring about watching you give a task your full attention."
   },
   {
    "id": "TY115",
@@ -1149,7 +1377,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管",
+   "title_en": "Your Smile",
+   "text_en": "Your smile has a way of making the day feel lighter. Thank you for sharing so much of that joy with the people around you."
   },
   {
    "id": "TY116",
@@ -1159,7 +1389,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管"
+   "audiences": "伴侶|孩子|父母|家人|朋友|同事|主管",
+   "title_en": "Becoming More You",
+   "text_en": "It's such a joy to see you grow into someone you're happy to be. I'm truly happy for you."
   },
   {
    "id": "TY117",
@@ -1169,7 +1401,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "同事|主管"
+   "audiences": "同事|主管",
+   "title_en": "Speaking Up for Me",
+   "text_en": "Thank you for adding what I couldn't quite get across in that meeting. Your support helped my ideas be heard."
   },
   {
    "id": "TY118",
@@ -1179,7 +1413,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "同事|主管"
+   "audiences": "同事|主管",
+   "title_en": "A Friendly Face on Day One",
+   "text_en": "Thank you for showing me around and introducing me to everyone when I was new. You made an unfamiliar place feel welcoming."
   },
   {
    "id": "TY119",
@@ -1189,7 +1425,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "同事|主管"
+   "audiences": "同事|主管",
+   "title_en": "A Late-Night Pick-Me-Up",
+   "text_en": "Thank you for bringing us something warm to eat on that long night at work. It was exactly the little boost we needed."
   },
   {
    "id": "TY120",
@@ -1199,7 +1437,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "V3.0 新增",
-   "audiences": "同事|主管"
+   "audiences": "同事|主管",
+   "title_en": "Let's Do It Again",
+   "text_en": "I genuinely enjoyed working on this with you. Thank you for making it such a good experience. I'd happily team up again."
   },
   {
    "id": "TY121",
@@ -1209,7 +1449,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "My Own Good Company",
+   "text_en": "Eating alone, going for a walk, or just daydreaming can be good time, too. Thank you for learning to keep yourself company."
   },
   {
    "id": "TY122",
@@ -1219,7 +1461,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "Checking In with Myself",
+   "text_en": "When you're tired, pause and ask yourself, \"How are you doing today?\" Thank you for listening to your own voice."
   },
   {
    "id": "TY123",
@@ -1229,7 +1473,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "A Proper Meal",
+   "text_en": "However busy the day gets, save time for a real meal. Eat slowly and enjoy it. It's a small way to take care of yourself."
   },
   {
    "id": "TY124",
@@ -1239,7 +1485,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "Calling It a Night",
+   "text_en": "Thank you for not pushing past your limits today. The unfinished things can wait until tomorrow. It's okay to rest early."
   },
   {
    "id": "TY125",
@@ -1249,7 +1497,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "Gentle with Myself",
+   "text_en": "When you make a mistake, try speaking to yourself the way you'd comfort a friend, and simply say, \"It's okay.\""
   },
   {
    "id": "TY126",
@@ -1259,7 +1509,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己・孩子",
-   "audiences": "伴侶|孩子|家人|朋友|自己"
+   "audiences": "伴侶|孩子|家人|朋友|自己",
+   "title_en": "You've Tried So Hard",
+   "text_en": "You've worked so hard. Even if the results aren't here yet, all the care you've put in along the way still counts."
   },
   {
    "id": "TY127",
@@ -1269,7 +1521,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己・孩子",
-   "audiences": "孩子|朋友|自己"
+   "audiences": "孩子|朋友|自己",
+   "title_en": "One Small Step",
+   "text_en": "You don't have to go far all at once. One small step today still brings you closer to where you want to be."
   },
   {
    "id": "TY128",
@@ -1279,7 +1533,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "I Made It Through",
+   "text_en": "Those days you thought you'd never get through, you made it, one day at a time. Thank you for not giving up on yourself."
   },
   {
    "id": "TY129",
@@ -1289,7 +1545,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "Just as I Am",
+   "text_en": "You don't need to become someone better first. The you who gets tired and second-guesses things is worth loving right now."
   },
   {
    "id": "TY130",
@@ -1299,7 +1557,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己・孩子",
-   "audiences": "孩子|朋友|自己"
+   "audiences": "孩子|朋友|自己",
+   "title_en": "In Your Own Time",
+   "text_en": "It's okay if others move faster. You have your own pace and your own view along the way. Thank you for not rushing to be someone else."
   },
   {
    "id": "TY131",
@@ -1309,7 +1569,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "Done for Today",
+   "text_en": "That's enough work for today. Thank you for finishing what was yours to do. Let the rest of the day be for living."
   },
   {
    "id": "TY132",
@@ -1319,7 +1581,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Getting Back Up",
+   "text_en": "When you fall, you dust yourself off and get back up. That's what makes you so strong. I'll always be right here cheering you on."
   },
   {
    "id": "TY133",
@@ -1329,7 +1593,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子|朋友"
+   "audiences": "孩子|朋友",
+   "title_en": "Every First Time",
+   "text_en": "Every first time is a little scary, and you still chose to give it a try. I see your courage, every single time."
   },
   {
    "id": "TY134",
@@ -1339,7 +1605,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Getting There",
+   "text_en": "Learning something new takes time, and you're already better at it than you were yesterday. We can take it slow. There's no rush."
   },
   {
    "id": "TY135",
@@ -1349,7 +1617,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "More Than a Ranking",
+   "text_en": "Whatever place you finished, the effort and determination you showed in practice already make me so proud."
   },
   {
    "id": "TY136",
@@ -1359,7 +1629,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Go for It",
+   "text_en": "Whether it's drawing, dancing, or anything else you love, go ahead and give it a try. I'll be your biggest fan."
   },
   {
    "id": "TY137",
@@ -1369,7 +1641,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Cardboard Spaceships",
+   "text_en": "Thank you for turning a cardboard box into a spaceship and a cloud into a flying puppy. Your imagination makes every day more fun."
   },
   {
    "id": "TY138",
@@ -1379,7 +1653,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Gentle Hands",
+   "text_en": "Watching you lift up a fallen flower and carefully feed a stray cat, I love how gentle you are."
   },
   {
    "id": "TY139",
@@ -1389,7 +1665,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子|家人"
+   "audiences": "孩子|家人",
+   "title_en": "Telling Me How You Feel",
+   "text_en": "Thank you for telling me when you're angry, sad, or scared. Sharing what's in your heart takes real courage."
   },
   {
    "id": "TY140",
@@ -1399,7 +1677,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "One More Story",
+   "text_en": "Thank you for pulling me close at bedtime for one more story and one more chat. That time is my favorite part of the day."
   },
   {
    "id": "TY141",
@@ -1409,7 +1689,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Come Play with Me",
+   "text_en": "Thank you for inviting me to play. You reminded me how to laugh like I used to and brought back a simple kind of joy."
   },
   {
    "id": "TY142",
@@ -1419,7 +1701,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Sharing an Umbrella",
+   "text_en": "When a classmate forgot an umbrella, you shared yours all the way to the door. I love how thoughtful you are."
   },
   {
    "id": "TY143",
@@ -1429,7 +1713,297 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Room for Everyone",
+   "text_en": "I heard that when groups are formed, you invite classmates who don't have one yet. Thank you for making sure everyone has a place."
+  },
+  {
+   "id": "TY144",
+   "category": "陪伴",
+   "title": "陪自己一會兒",
+   "text": "今天不急著把所有事情做好。\n我願意留一點時間給自己，\n安靜地待一會兒。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN001（雙語新卡）",
+   "audiences": "自己",
+   "title_en": "A Moment for Myself",
+   "text_en": "I don't have to get everything done today. I can take a little time to simply be with myself."
+  },
+  {
+   "id": "TY145",
+   "category": "陪伴",
+   "title": "自己的好夥伴",
+   "text": "謝謝自己一路走到這裡。\n即使有些日子只能慢慢走，\n我也沒有丟下自己。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN002（雙語新卡）",
+   "audiences": "自己",
+   "title_en": "On My Own Side",
+   "text_en": "I've come a long way, even on the days I could only take small steps. I'm glad I've stuck with myself."
+  },
+  {
+   "id": "TY146",
+   "category": "陪伴",
+   "title": "我們的小時光",
+   "text": "我很喜歡和你一起看書、畫畫，\n或只是聊些好玩的事。\n這些小時光，對我來說很珍貴。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN003（雙語新卡）",
+   "audiences": "孩子",
+   "title_en": "Our Little Moments",
+   "text_en": "Reading together, drawing silly pictures, talking about your day — those little moments with you are some of my favorites."
+  },
+  {
+   "id": "TY147",
+   "category": "陪伴",
+   "title": "聽你說故事",
+   "text": "我喜歡聽你說那些\n大大小小的故事。\n謝謝你願意和我分享\n你眼中的世界。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN004（雙語新卡）",
+   "audiences": "孩子",
+   "title_en": "Through Your Eyes",
+   "text_en": "I love hearing your stories, big and small. Thank you for letting me see a little of the world through your eyes."
+  },
+  {
+   "id": "TY148",
+   "category": "陪伴",
+   "title": "熟悉的聲音",
+   "text": "每次聽到你熟悉的聲音，\n心裡總有一份踏實。\n謝謝你一直是\n我生活中的一部分。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN005（雙語新卡）",
+   "audiences": "父母",
+   "title_en": "A Familiar Voice",
+   "text_en": "There's something comforting about hearing your voice. I'm grateful you're such a familiar, wonderful part of my life."
+  },
+  {
+   "id": "TY149",
+   "category": "陪伴",
+   "title": "我們的平常",
+   "text": "我喜歡那些\n沒有特別安排的週末。\n和你一起吃早餐、聊聊天，\n就是我喜歡的生活。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN006（雙語新卡）",
+   "audiences": "伴侶",
+   "title_en": "Nothing on the Calendar",
+   "text_en": "Some of my favorite weekends are the ones with no plans. Breakfast with you and a long chat are more than enough."
+  },
+  {
+   "id": "TY150",
+   "category": "體貼",
+   "title": "分享你的快樂",
+   "text": "謝謝你把自己喜歡的\n小東西分享給我。\n看到你願意分享快樂，\n我也跟著開心。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN009（雙語新卡）",
+   "audiences": "孩子",
+   "title_en": "A Little Something to Share",
+   "text_en": "I loved that you wanted to share something you enjoy with me. It's wonderful seeing you find joy in sharing."
+  },
+  {
+   "id": "TY151",
+   "category": "體貼",
+   "title": "留意別人的需要",
+   "text": "我看見你發現有人需要幫忙，\n就用自己的方式伸出手。\n這份小小的善意很美好。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN010（雙語新卡）",
+   "audiences": "孩子",
+   "title_en": "A Small Act of Kindness",
+   "text_en": "I noticed you looking out for someone who needed a little help. That was such a thoughtful thing to do."
+  },
+  {
+   "id": "TY152",
+   "category": "體貼",
+   "title": "一直記得",
+   "text": "即使我已經長大，\n你還記得我喜歡的那道菜。\n謝謝你用這些小事，\n讓我感受到家的溫暖。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN011（雙語新卡）",
+   "audiences": "父母",
+   "title_en": "My Favorite Meal",
+   "text_en": "I'm all grown up, and you still remember my favorite meal. That little gesture always makes me feel at home."
+  },
+  {
+   "id": "TY153",
+   "category": "體貼",
+   "title": "一起照顧生活",
+   "text": "謝謝你願意主動分擔\n家裡的大小事。\n不是因為我開口，\n而是因為這是我們共同的生活。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN012（雙語新卡）",
+   "audiences": "伴侶",
+   "title_en": "Sharing the Load",
+   "text_en": "Thank you for noticing what needs doing at home and taking care of it without being asked. I love that we're in this together."
+  },
+  {
+   "id": "TY154",
+   "category": "鼓勵",
+   "title": "今天也算數",
+   "text": "即使今天只完成一點點，\n那也是我付出的努力。\n我不必把每一天都過得很出色。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN013（雙語新卡）",
+   "audiences": "自己",
+   "title_en": "Today Counts, Too",
+   "text_en": "Even if I only managed a little today, it still counts. Not every day has to be remarkable."
+  },
+  {
+   "id": "TY155",
+   "category": "鼓勵",
+   "title": "重新出發",
+   "text": "一次不如預期，\n不代表我沒有能力。\n我可以把學到的帶著，\n再給自己一個機會。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN014（雙語新卡）",
+   "audiences": "自己",
+   "title_en": "One More Chance",
+   "text_en": "One setback doesn't define what I'm capable of. I can take what I've learned and give myself another chance."
+  },
+  {
+   "id": "TY156",
+   "category": "鼓勵",
+   "title": "你的問題很棒",
+   "text": "謝謝你勇敢問出不懂的問題。\n好奇和提問，\n本來就是學習的一部分。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN018（雙語新卡）",
+   "audiences": "孩子",
+   "title_en": "Keep Asking Why",
+   "text_en": "I love that you're not afraid to ask questions. Being curious is one of the best ways to learn."
+  },
+  {
+   "id": "TY157",
+   "category": "欣賞",
+   "title": "不是只有成果",
+   "text": "我不只是完成了多少事情的人。\n我也有感受、喜好和夢想，\n這些都值得被珍惜。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN019（雙語新卡）",
+   "audiences": "自己",
+   "title_en": "More Than What I Do",
+   "text_en": "I'm more than the things I get done. My feelings, interests, and dreams deserve just as much care."
+  },
+  {
+   "id": "TY158",
+   "category": "欣賞",
+   "title": "看見自己的成長",
+   "text": "回頭看看，我已經學會了\n許多以前不會的事。\n謝謝自己願意一步一步成長。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN020（雙語新卡）",
+   "audiences": "自己",
+   "title_en": "Look How Far I've Come",
+   "text_en": "There are things I can do today that once felt impossible. I'm proud of myself for learning, one step at a time."
+  },
+  {
+   "id": "TY159",
+   "category": "欣賞",
+   "title": "你喜歡的自己",
+   "text": "我喜歡看你找到\n自己喜歡的事物。\n不必和任何人一樣，\n你可以慢慢認識真正的自己。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN022（雙語新卡）",
+   "audiences": "孩子",
+   "title_en": "Discovering Who You Are",
+   "text_en": "I love watching you discover what makes you happy. You don't have to be like anyone else. Take your time finding out who you are."
+  },
+  {
+   "id": "TY160",
+   "category": "欣賞",
+   "title": "屬於你的日子",
+   "text": "除了照顧家人，我也很喜歡\n看你享受自己的興趣。\n希望你一直保有\n屬於自己的快樂。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN023（雙語新卡）",
+   "audiences": "父母",
+   "title_en": "Joy That's Yours",
+   "text_en": "Beyond everything you do for our family, I love seeing you enjoy the things that make you happy. You deserve that joy."
+  },
+  {
+   "id": "TY161",
+   "category": "欣賞",
+   "title": "讓人安心的公平",
+   "text": "我欣賞你願意聽不同的聲音，\n也努力公平對待每個人。\n這讓我們更有信心表達想法。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN024（雙語新卡）",
+   "audiences": "主管",
+   "title_en": "Fairness That Matters",
+   "text_en": "I admire the way you listen to different viewpoints and make an effort to treat people fairly. It gives us confidence to speak up."
+  },
+  {
+   "id": "TY162",
+   "category": "合作",
+   "title": "學會求助",
+   "text": "謝謝自己願意承認\n有些事需要幫忙。\n接受別人的協助，\n也是一種照顧自己的方式。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN025（雙語新卡）",
+   "audiences": "自己",
+   "title_en": "Asking for Help",
+   "text_en": "I'm glad I've learned to ask for help instead of trying to do everything alone. Letting others in is a strength."
+  },
+  {
+   "id": "TY163",
+   "category": "合作",
+   "title": "分清楚責任",
+   "text": "我可以為自己的部分負責，\n也允許別人承擔他們的部分。\n不必把所有事情都攬在身上。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN026（雙語新卡）",
+   "audiences": "自己",
+   "title_en": "Doing My Part",
+   "text_en": "I can take responsibility for my part without taking on everyone else's. I don't have to carry it all."
+  },
+  {
+   "id": "TY164",
+   "category": "合作",
+   "title": "一起想辦法",
+   "text": "今天我們遇到小問題時，\n你願意一起想辦法。\n謝謝你分享你的點子，\n讓我們有了新的選擇。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN027（雙語新卡）",
+   "audiences": "孩子",
+   "title_en": "Let's Figure It Out",
+   "text_en": "I loved how you helped us think of a solution today. Your ideas gave us something new to try."
+  },
+  {
+   "id": "TY165",
+   "category": "合作",
+   "title": "輪流與分享",
+   "text": "我看見你願意輪流，\n也願意聽聽別人的想法。\n和別人一起玩、一起做事，\n你又多學了一些。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN028（雙語新卡）",
+   "audiences": "孩子",
+   "title_en": "Taking Turns",
+   "text_en": "I noticed how you took turns and listened to other people's ideas. It's lovely seeing you learn how to do things together."
+  },
+  {
+   "id": "TY166",
+   "category": "合作",
+   "title": "給我信任",
+   "text": "謝謝你不只是交付任務，\n也給我足夠的信任與空間去完成。\n這讓我有機會發揮自己的能力。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN029（雙語新卡）",
+   "audiences": "主管",
+   "title_en": "Room to Do My Best",
+   "text_en": "Thank you for trusting me to find my own way through a task. Having that room to work brings out the best in me."
+  },
+  {
+   "id": "TY167",
+   "category": "合作",
+   "title": "互相提醒",
+   "text": "謝謝你願意在我\n漏掉小細節時提醒我，\n也讓我能自在地提醒你。\n能互相照應的合作很難得。",
+   "enabled": true,
+   "created": "2026-12-04",
+   "note": "英文版 Excel NEW-EN030（雙語新卡）",
+   "audiences": "同事",
+   "title_en": "Looking Out for Each Other",
+   "text_en": "I appreciate that we can flag something the other person missed without making it awkward. It's good working with someone who has my back."
   }
  ]
 }

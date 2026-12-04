@@ -26,6 +26,8 @@ def shot(url, w, h, out):
         b = p.chromium.launch(channel='msedge')
         pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=2 if w < 700 else 1,
                         is_mobile=w < 700, has_touch=w < 700, service_workers='block')
+        # V3.5 起有首次語言選擇畫面：比較時直接以繁體中文（介面與卡片）開啟
+        pg.add_init_script("localStorage.setItem('ty.lang.v1', JSON.stringify({ui:'zh-Hant',card:'zh-Hant'}))")
         pg.goto(url, wait_until='networkidle')
         pg.evaluate('document.fonts.ready')
         pg.wait_for_timeout(800)

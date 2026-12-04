@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#82aba3">
-<meta name="description" content="把那些沒說出口的感謝，送給重要的人。">
+<meta name="description" content="把那些沒說出口的感謝，送給重要的人。A little appreciation can make someone's day.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="謝謝你">
@@ -17,70 +17,90 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>謝謝你，真好。</title>
 <link rel="stylesheet" href="style.css">
+<script>
+  // 還沒選過語言的使用者：在畫面出現前先標記，避免主頁面閃一下才出現歡迎畫面
+  try { if (!localStorage.getItem('ty.lang.v1')) document.documentElement.classList.add('first-run'); } catch (e) {}
+</script>
 </head>
 <body>
+<!-- 首次啟動：歡迎與語言選擇（選過語言後不再顯示） -->
+<div id="welcome" class="welcome" hidden>
+  <div class="welcome-box" role="dialog" aria-modal="true" aria-labelledby="w-brand">
+    <img class="welcome-logo" src="icons/icon-512.png" alt="" width="96" height="96">
+    <h1 id="w-brand" class="welcome-brand"></h1>
+    <p id="w-tagline" class="welcome-tagline"></p>
+    <p id="w-welcome" class="welcome-text"></p>
+    <p id="w-choose" class="welcome-choose"></p>
+    <div id="w-langs" class="welcome-langs" role="radiogroup" aria-labelledby="w-choose"></div>
+    <button id="w-start" class="welcome-start"></button>
+  </div>
+</div>
 <main>
   <header>
+    <button id="lang-btn" class="lang-btn" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></button>
     <small>WITH LOVE &amp; GRATITUDE</small>
-    <h1>謝謝你，真好。</h1>
-    <p>把那些沒說出口的感謝，送給重要的人。</p>
+    <h1 data-i18n="brand">謝謝你，真好。</h1>
+    <p data-i18n="tagline">把那些沒說出口的感謝，送給重要的人。</p>
   </header>
   <div class="layout">
     <section class="panel controls" id="controls">
       <!-- 抽卡列與張數列：桌機放在這裡（同 V2.0），手機由 app.js 移到卡片旁邊 -->
       <div class="row nav" id="nav">
-        <button class="secondary" id="prev" aria-label="上一張">‹ 上一張</button>
-        <button id="random">✦ 隨機抽卡</button>
-        <button class="secondary" id="next" aria-label="下一張">下一張 ›</button>
+        <button class="secondary" id="prev" data-i18n="prev" data-i18n-aria="prevAria">‹ 上一張</button>
+        <button id="random" data-i18n="random">✦ 隨機抽卡</button>
+        <button class="secondary" id="next" data-i18n="next" data-i18n-aria="nextAria">下一張 ›</button>
       </div>
       <div class="meta" id="meta">
         <span id="position" aria-live="polite"></span>
-        <button id="fav" aria-pressed="false" title="收藏這張卡片">♡ 收藏</button>
+        <button id="fav" aria-pressed="false" data-i18n-title="favTitle">♡ 收藏</button>
       </div>
-      <label for="audience">想送給誰</label>
-      <select id="audience">
-        <option value="">不限對象</option>
-        <option value="伴侶">伴侶</option>
-        <option value="孩子">孩子</option>
-        <option value="父母">父母</option>
-        <option value="家人">家人</option>
-        <option value="朋友">朋友</option>
-        <option value="同事">同事</option>
-        <option value="主管">主管</option>
-        <option value="自己">自己</option>
-      </select>
-      <label for="theme">感謝主題</label>
+      <label for="audience" data-i18n="audience">想送給誰</label>
+      <select id="audience"></select>
+      <label for="theme" data-i18n="theme">感謝主題</label>
       <select id="theme"></select>
-      <label for="who">收件人</label>
-      <input id="who" placeholder="選填，例如：親愛的媽媽" maxlength="32" autocomplete="off">
-      <label for="sender">署名</label>
-      <input id="sender" placeholder="選填，例如：一直感謝你的我" maxlength="32" autocomplete="off">
+      <label for="who" data-i18n="who">收件人</label>
+      <input id="who" data-i18n-ph="whoPh" placeholder="選填，例如：親愛的媽媽" maxlength="32" autocomplete="off">
+      <label for="sender" data-i18n="sender">署名</label>
+      <input id="sender" data-i18n-ph="senderPh" placeholder="選填，例如：一直感謝你的我" maxlength="32" autocomplete="off">
     </section>
     <section class="panel preview" id="preview">
-      <canvas id="card" width="1080" height="1440" aria-label="感謝卡預覽"></canvas>
+      <canvas id="card" width="1080" height="1440" data-i18n-aria="cardAria" aria-label="感謝卡預覽"></canvas>
       <div class="row">
-        <button id="share">分享圖片</button>
-        <button id="save" class="secondary">儲存 PNG</button>
+        <button id="share" data-i18n="share">分享圖片</button>
+        <button id="save" class="secondary" data-i18n="save">儲存 PNG</button>
       </div>
-      <button class="secondary wide" id="copy">複製卡片文字</button>
+      <button class="secondary wide" id="copy" data-i18n="copy">複製卡片文字</button>
       <p id="status" class="status" role="status"></p>
     </section>
   </div>
   <section id="check" class="panel check" hidden></section>
-  <footer>原創感謝文案・內容在目前網頁處理，不會自動上傳。<br>建議使用 Safari 或 Chrome 開啟。<span id="ver" hidden></span></footer>
+  <footer><span data-i18n="footer1">原創感謝文案・內容在目前網頁處理，不會自動上傳。</span><br><span data-i18n="footer2">建議使用 Safari 或 Chrome 開啟。</span><span id="ver" hidden></span></footer>
 </main>
+<!-- 語言設定：介面語言與卡片語言分開 -->
+<div id="langsheet" class="sheet" hidden>
+  <div class="sheet-box lang-box" role="dialog" aria-modal="true" aria-labelledby="ls-title">
+    <p id="ls-title" class="sheet-title" data-i18n="langSettings">語言設定</p>
+    <label for="ui-lang" data-i18n="uiLang">介面語言</label>
+    <select id="ui-lang"></select>
+    <label for="card-lang" data-i18n="cardLang">卡片語言</label>
+    <select id="card-lang"></select>
+    <p class="hint" data-i18n="cardLangHint">卡片語言決定圖片上的文字，可以和介面語言不同。</p>
+    <button id="ls-done" data-i18n="done">完成</button>
+  </div>
+</div>
 <div id="sheet" class="sheet" hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-    <p id="sheet-title" class="sheet-title">長按圖片即可儲存或分享</p>
-    <p class="hint" id="sheet-hint">iPhone：長按 →「加入照片」或「分享」。Android：長按 →「下載圖片」。</p>
-    <img id="sheet-img" alt="感謝卡圖片">
+    <p id="sheet-title" class="sheet-title" data-i18n="sheetTitle">長按圖片即可儲存或分享</p>
+    <p class="hint" id="sheet-hint" data-i18n="sheetHint">iPhone：長按 →「加入照片」或「分享」。Android：長按 →「下載圖片」。</p>
+    <img id="sheet-img" alt="">
     <div class="row">
-      <a id="sheet-dl" class="btn secondary" download="thank-you.png">下載檔案</a>
-      <button id="sheet-close">關閉</button>
+      <a id="sheet-dl" class="btn secondary" download="thank-you.png" data-i18n="download">下載檔案</a>
+      <button id="sheet-close" data-i18n="close">關閉</button>
     </div>
   </div>
 </div>
 <div id="toast" class="toast" hidden><span id="toast-text"></span><button id="toast-btn" hidden>更新</button></div>
+<script src="i18n.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>
