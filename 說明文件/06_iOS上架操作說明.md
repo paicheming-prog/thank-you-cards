@@ -74,7 +74,7 @@ App Store Connect → 你的 App →「1.0 準備提交」：
 
 | 欄位 | 填寫內容 |
 |---|---|
-| 截圖（6.9 吋） | 上傳 `說明文件/AppStore截圖/` 的 4 張（1320×2868） |
+| 截圖（6.9 吋） | 上傳 `說明文件/AppStore截圖/` 的 4 張（1320×2868）；英文版頁面用 `AppStore截圖/English/` |
 | 宣傳文字 | 把那些沒說出口的感謝，送給重要的人。 |
 | 描述 | 見下方 |
 | 關鍵字 | 感謝卡,謝謝,卡片,感恩,祝福,伴侶,家人,朋友,同事,鼓勵 |
@@ -86,7 +86,8 @@ App Store Connect → 你的 App →「1.0 準備提交」：
 | 價格 | 免費 |
 | 隱私權政策網址 | https://paicheming-prog.github.io/thank-you-cards/privacy.html |
 | App 隱私權 | 「資料收集」選「**否，我們不會從此 App 收集資料**」 |
-| 審查備註 | 本 App 不需登入。所有卡片內建、可離線使用；提供原生分享、存入照片、每日本機提醒。 |
+| 審查備註 | 本 App 不需登入。所有卡片內建、可離線使用；提供原生分享、存入照片、每日本機提醒；支援繁體中文與英文（右上角地球按鈕切換）。 |
+| 供應國家 | 「價格與供應狀況」→ 取消勾選**中國大陸**（不需提供安全性評估與 AIGC 聲明） |
 | 建置版本 | 選 TestFlight 上測試過的版本 |
 
 **描述（可直接貼上）：**
@@ -94,7 +95,8 @@ App Store Connect → 你的 App →「1.0 準備提交」：
 ```
 「謝謝你，真好。」幫你把說不出口的感謝，變成一張溫柔的卡片。
 
-・超過 140 張原創感謝文案，分成陪伴、體貼、鼓勵、欣賞、合作五大主題
+・超過 160 張原創感謝文案，分成陪伴、體貼、鼓勵、欣賞、合作五大主題
+・支援繁體中文與英文，介面語言和卡片語言可以分開選
 ・選擇想送給誰：伴侶、孩子、父母、家人、朋友、同事、主管，或努力的自己
 ・隨機抽卡、上一張／下一張，左右滑動挑選
 ・寫上收件人與署名，一鍵分享到 LINE、訊息或 Email，或存進照片
@@ -112,3 +114,29 @@ App Store Connect → 你的 App →「1.0 準備提交」：
 - **改卡片**：照舊在 Google 試算表「cards」修改，網站和 App（連網時）都會自動更新，不用重新上架。
 - **改程式或要把新卡內建到 App**：請 Claude 修改後，在 Codemagic 對 `ios-app`（或合併後的 `main`）重新 Start new build，
   再到 App Store Connect 建立新版本送審。
+
+---
+
+## 英文版 App Store 頁面（之後加：App Store Connect → 右上角語言選單「英文（美國）」）
+
+| 欄位 | 內容 |
+|---|---|
+| 名稱 | Glad You're Here（品牌名稱尚待確認是否與既有 App／商標衝突） |
+| 副標題 | Thank-you cards that say it well |
+| 宣傳文字 | A little appreciation can make someone's day. |
+| 關鍵字 | thank you,gratitude,card,appreciation,kindness,family,friend,partner,coworker,note |
+
+**Description:**
+
+```
+Glad You're Here helps you turn the thanks you haven't said yet into a gentle, beautiful card.
+
+- 160+ original thank-you messages in five themes: Being there, Thoughtfulness, Encouragement, Admiration and Teamwork
+- Pick who it's for: a partner, child, parents, family, a friend, a colleague, a manager, or yourself
+- Draw a random card, or browse and swipe through them
+- Add a name and a sign-off, then share it in Messages, LINE or email, or save it to Photos
+- Save your favorites and find recently used cards
+- Daily thank-you reminder at a time you choose
+- English and Traditional Chinese, with separate settings for the app and the card
+- Works offline. No sign-up, no ads, and no personal data collected
+```
