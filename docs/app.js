@@ -228,7 +228,10 @@ function apply(result, source, updated) {
 
 async function init() {
   $('ver').textContent = 'V' + VERSION;
-  if (NATIVE) { await NATIVE.ready; fav = new Set(store.get(LS.fav, [])); recent = store.get(LS.recent, []); lang = I18N.load() || lang; }
+  if (NATIVE) {
+    await NATIVE.ready; fav = new Set(store.get(LS.fav, [])); recent = store.get(LS.recent, []); lang = I18N.load() || lang;
+    if (I18N.load()) document.documentElement.classList.remove('first-run');   // 語言設定由原生端還原後才讀到
+  }
   applyUI();
   const saved = store.get(LS.state, {});
   aud = AUD_CODES.includes(saved.aud) ? saved.aud : ''; $('audience').value = aud;
