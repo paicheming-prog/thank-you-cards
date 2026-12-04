@@ -141,6 +141,16 @@
 - 只有超過 18 字的行才會被自動切開：均衡切成等長幾段，行首不放「，。、！？；：」等標點，最後一段至少 3 字。
 - 不可改成「擠到下一行」的逐字換行（V2.0 的「說／完。」孤字問題）。
 
+## 正式 App Icon（使用者 2026-12-04 指定，不可任意替換）
+- 圖案：「療癒系愛心信封卡片」（綠底、微笑卡片、信封、愛心、黃色光芒）。原圖 `brand/app-icon-source.png`（使用者提供，勿修改）；
+  處理後母版 `brand/app-icon-1024.png`。更換或修改圖示前必須先取得使用者同意。
+- 只用 `python tools/make_icons.py` 產生（不重繪、不改色、不加字；去白邊、四角補同色背景、不預先裁圓角、不透明無 Alpha）：
+  `docs/icons/` icon-1024（App Store）、icon-512、icon-192、apple-touch-icon（180）、favicon-32、favicon-16、maskable-512（圖案縮 78% 在安全圓內）、og.png；
+  `docs/favicon.ico`；ios-app 分支另寫入 `app/assets/icon-only.png` 與 `app/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png`。
+- 網頁引用一律加版本參數（目前 `?v=2`：index.html、privacy.html、support.html、manifest.webmanifest）；換圖示時參數 +1，並同步 sw.js／config.js 版本。
+- 首次啟動歡迎畫面的品牌圖示用 `icons/icon-512.png`（CSS 圓角顯示）。新舊比較圖：`說明文件/版面比較/圖示_新舊比較.png`。
+- iPhone 已加到主畫面的舊捷徑不會自動換圖示（iOS 限制），需刪除後重新「加入主畫面」。
+
 ## 不可任意變更的介面（使用者已決定）
 - 保留：網站名稱、視覺風格、卡片比例、五大分類與色系、主題選卡、隨機抽卡、對象篩選、收件人與署名選填、PNG 匯出、手機分享、複製卡片文字。
 - 篩選規則：想送給誰（第一層）× 感謝主題（第二層）。主題選單即時顯示可用張數、0 張的主題停用；原主題無卡時自動切到全部卡片；
