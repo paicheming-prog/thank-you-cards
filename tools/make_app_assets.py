@@ -1,19 +1,42 @@
-"""產生 iOS App 圖示與啟動畫面原始圖（app/assets/），沿用 make_icons.py 的網站圖示設計。
-用法：python tools/make_app_assets.py  → 再到 app/ 執行 npm run assets（產生 Xcode 需要的各尺寸）
+"""產生 iOS App 圖示與啟動畫面原始圖（app/assets/）。
+用法：python tools/make_app_assets.py
+App 圖示：直接使用正式 App Icon 母版 brand/app-icon-1024.png（由 tools/make_icons.py 產生，見 CLAUDE.md「正式 App Icon」）。
+啟動畫面：米白底＋卡面葉子圖樣＋「謝謝你，真好。」。
 """
+import shutil
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-src = (ROOT / 'tools' / 'make_icons.py').read_text(encoding='utf-8')
-exec(src.split('\nicon(192)')[0])   # 只載入圖示繪製函式（icon、sprig、色碼），不重寫網站圖示
+SAGE, INK = (130, 171, 163), (53, 71, 63)
+FONT = 'C:/Windows/Fonts/NotoSerifTC-VF.ttf'
+
+
+def quad(p0, p1, p2, n=40):
+    return [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0],
+             (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]) for t in (i / n for i in range(n + 1))]
+
+
+def sprig(d, cx, cy, s, width, color):
+    """與卡面相同的葉子圖樣（座標取自 app.js draw()）"""
+    T = lambda x, y: (cx + x * s, cy + y * s)
+    paths = [[(-85, 22), (0, 38), (86, -43)],
+             [(-40, 22), (-80, -42), (-32, -31)], [(-32, -31), (-5, -8), (-40, 22)],
+             [(13, 8), (-8, -60), (46, -47)], [(46, -47), (68, -17), (13, 8)],
+             [(18, 7), (84, 34), (96, -10)], [(96, -10), (66, -24), (18, 7)]]
+    for a, b, c in paths:
+        d.line(quad(T(*a), T(*b), T(*c)), fill=color, width=width, joint='curve')
+        for x, y in (T(*a), T(*c)):
+            r = width / 2
+            d.ellipse([x - r, y - r, x + r, y + r], fill=color)
+
 
 OUT = ROOT / 'app' / 'assets'
 OUT.mkdir(parents=True, exist_ok=True)
 BG = (246, 245, 240)
 
-# App Store 圖示：1024×1024、不透明、不自行加圓角（iOS 會自動裁切）
-icon(1024).convert('RGB').save(OUT / 'icon-only.png')
+# App Store 圖示：正式 App Icon 母版（1024×1024、不透明、不自行加圓角，iOS 會自動裁切）
+shutil.copyfile(ROOT / 'brand' / 'app-icon-1024.png', OUT / 'icon-only.png')
 
 # 啟動畫面：2732×2732，米白底，中央為卡片葉子圖樣與「謝謝你，真好。」（與網站頁首同色）
 S = 2732
