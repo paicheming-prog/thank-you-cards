@@ -1,4 +1,4 @@
-"""正式 App Icon（粉彩漸層愛心卡片，使用者 2026-12-04 指定）→ 產生網站、PWA、iOS 所有圖示與分享預覽圖。
+"""正式 App Icon（粉彩微笑愛心卡片，使用者 2026-12-04 指定）→ 產生網站、PWA、iOS 所有圖示與分享預覽圖。
 需要 Pillow：python -m pip install pillow
 用法：python tools/make_icons.py
 
