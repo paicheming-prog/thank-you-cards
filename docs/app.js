@@ -335,7 +335,7 @@ function draw() {
   ctx.fillStyle = border; ctx.fillRect(0, 0, 1080, 1440); rr(54, 54, 972, 1332, 30, paper);
   ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.strokeRect(85, 85, 910, 1270); ctx.globalAlpha = .45; ctx.strokeRect(94, 94, 892, 1252); ctx.globalAlpha = 1;
   const ink = '#35473F';
-  text('S O M E T H I N G   T O   T H A N K   Y O U   F O R', 540, aud ? 122 : 175, '20px ' + sans, ink);
+  text('S O M E T H I N G   T O   T H A N K   Y O U   F O R', 540, 175, '20px ' + sans, ink);
   const h = current.title; let hs = 58; while (hs > 27 && (ctx.font = `600 ${hs}px ${serif}`, ctx.measureText(h).width > 780)) hs--;
   text(h, 540, 258, `600 ${hs}px ${serif}`, ink);
   ctx.strokeStyle = border; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(425, 321); ctx.lineTo(655, 321); ctx.stroke();
@@ -343,9 +343,11 @@ function draw() {
   ctx.moveTo(-85, 22); ctx.quadraticCurveTo(0, 38, 86, -43); ctx.moveTo(-40, 22); ctx.quadraticCurveTo(-80, -42, -32, -31); ctx.quadraticCurveTo(-5, -8, -40, 22);
   ctx.moveTo(13, 8); ctx.quadraticCurveTo(-8, -60, 46, -47); ctx.quadraticCurveTo(68, -17, 13, 8); ctx.moveTo(18, 7); ctx.quadraticCurveTo(84, 34, 96, -10); ctx.quadraticCurveTo(66, -24, 18, 7);
   ctx.stroke(); ctx.restore();
-  if (aud) drawTag(tagLabel(aud), border, ink);
-  const msg = current.text, sender = $('sender').value.trim();
-  let fs = 54, lines = [], lh = 0; const top = 535, bottom = 1110;
+  // 「想送給誰」只用來篩選卡片，不印在卡面上（使用者 2026-12-04 決定）；drawTag 保留備用
+  // 收件人（選填，自行填寫）：沿用 V2.0 位置與字級（34px、y=520，內文區上緣改為 585）
+  const who = $('who').value.trim(), msg = current.text, sender = $('sender').value.trim();
+  if (who) { let z = 34; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(who).width > 780)) z--; text(who, 540, 520, `${z}px ${sans}`, ink); }
+  let fs = 54, lines = [], lh = 0; const top = who ? 585 : 535, bottom = 1110;
   // 字級沿用 V2.0（54px 起、放不下才縮）。V3 只改「換行方式」：
   // 1) 稍長的句子先微縮保持原本分行（每行 ≤14 字 54px、≤16 字 ≥49px、17–18 字約 43–46px），不把詞語切斷；
   // 2) 更長的句子才均衡斷行，不讓標點或最後一兩個字單獨成行。
@@ -440,10 +442,10 @@ $('save').onclick = save;
 $('share').onclick = share;
 $('copy').onclick = async () => {
   if (!current) return;
-  const s = [aud ? tagLabel(aud) : '', current.title, current.text, $('sender').value].filter(Boolean).join('\n\n');
+  const s = [$('who').value, current.title, current.text, $('sender').value].filter(Boolean).join('\n\n');
   if (await copyText(s)) { markUsed(); status('已複製卡片文字。'); } else status('目前瀏覽器無法複製文字，請使用圖片分享或儲存。');
 };
-$('sender').addEventListener('input', draw);
+['who', 'sender'].forEach(k => $(k).addEventListener('input', draw));
 $('audience').onchange = () => {
   aud = $('audience').value;
   const id = current && current.id, who = aud ? `「${aud}」` : '';

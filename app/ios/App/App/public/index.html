@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant" class="native">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#82aba3">
+<meta name="description" content="把那些沒說出口的感謝，送給重要的人。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="謝謝你">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="謝謝你，真好。">
+<meta property="og:description" content="把那些沒說出口的感謝，送給重要的人。">
+<meta property="og:image" content="icons/og.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>謝謝你，真好。</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <small>WITH LOVE &amp; GRATITUDE</small>
+    <h1>謝謝你，真好。</h1>
+    <p>把那些沒說出口的感謝，送給重要的人。</p>
+  </header>
+  <div class="layout">
+    <section class="panel controls" id="controls">
+      <!-- 抽卡列與張數列：桌機放在這裡（同 V2.0），手機由 app.js 移到卡片旁邊 -->
+      <div class="row nav" id="nav">
+        <button class="secondary" id="prev" aria-label="上一張">‹ 上一張</button>
+        <button id="random">✦ 隨機抽卡</button>
+        <button class="secondary" id="next" aria-label="下一張">下一張 ›</button>
+      </div>
+      <div class="meta" id="meta">
+        <span id="position" aria-live="polite"></span>
+        <button id="fav" aria-pressed="false" title="收藏這張卡片">♡ 收藏</button>
+      </div>
+      <label for="audience">想送給誰</label>
+      <select id="audience">
+        <option value="">不限對象</option>
+        <option value="伴侶">伴侶</option>
+        <option value="孩子">孩子</option>
+        <option value="父母">父母</option>
+        <option value="家人">家人</option>
+        <option value="朋友">朋友</option>
+        <option value="同事">同事</option>
+        <option value="主管">主管</option>
+        <option value="自己">自己</option>
+      </select>
+      <label for="theme">感謝主題</label>
+      <select id="theme"></select>
+      <label for="sender">署名</label>
+      <input id="sender" placeholder="選填，例如：一直感謝你的我" maxlength="32" autocomplete="off">
+    </section>
+    <section class="panel preview" id="preview">
+      <canvas id="card" width="1080" height="1440" aria-label="感謝卡預覽"></canvas>
+      <div class="row">
+        <button id="share">分享圖片</button>
+        <button id="save" class="secondary">儲存 PNG</button>
+      </div>
+      <button class="secondary wide" id="copy">複製卡片文字</button>
+      <p id="status" class="status" role="status"></p>
+    </section>
+  </div>
+  <section id="check" class="panel check" hidden></section>
+  <footer>原創感謝文案・內容在目前網頁處理，不會自動上傳。<br>建議使用 Safari 或 Chrome 開啟。<span id="ver" hidden></span></footer>
+</main>
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <p id="sheet-title" class="sheet-title">長按圖片即可儲存或分享</p>
+    <p class="hint" id="sheet-hint">iPhone：長按 →「加入照片」或「分享」。Android：長按 →「下載圖片」。</p>
+    <img id="sheet-img" alt="感謝卡圖片">
+    <div class="row">
+      <a id="sheet-dl" class="btn secondary" download="thank-you.png">下載檔案</a>
+      <button id="sheet-close">關閉</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden><span id="toast-text"></span><button id="toast-btn" hidden>更新</button></div>
+<script src="native.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

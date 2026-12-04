@@ -1,5 +1,5 @@
 // Service worker：離線使用 + 版本更新。修改網站程式時，請同步修改 VERSION（與 config.js 的 version 相同）。
-const VERSION = '3.3.0';
+const VERSION = '3.3.1';
 const CACHE = 'ty-shell-' + VERSION;
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'cards.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
