@@ -6,3 +6,11 @@ gratitude-card-100.zip
 .claude/settings.local.json
 __pycache__/
 ~$*
+
+# iOS App 產生的檔案（各分支都不提交）
+app/node_modules/
+app/www/
+app/ios/App/App/public/
+app/ios/App/App/capacitor.config.json
+app/ios/App/App/config.xml
+app/ios/capacitor-cordova-ios-plugins/
