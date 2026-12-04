@@ -1449,7 +1449,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "My Own Good Company",
+   "text_en": "Eating alone, going for a walk, or just daydreaming can be good time, too. Thank you for learning to keep yourself company."
   },
   {
    "id": "TY122",
@@ -1459,7 +1461,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "Checking In with Myself",
+   "text_en": "When you're tired, pause and ask yourself, \"How are you doing today?\" Thank you for listening to your own voice."
   },
   {
    "id": "TY123",
@@ -1469,7 +1473,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "A Proper Meal",
+   "text_en": "However busy the day gets, save time for a real meal. Eat slowly and enjoy it. It's a small way to take care of yourself."
   },
   {
    "id": "TY124",
@@ -1479,7 +1485,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "Calling It a Night",
+   "text_en": "Thank you for not pushing past your limits today. The unfinished things can wait until tomorrow. It's okay to rest early."
   },
   {
    "id": "TY125",
@@ -1489,7 +1497,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "Gentle with Myself",
+   "text_en": "When you make a mistake, try speaking to yourself the way you'd comfort a friend, and simply say, \"It's okay.\""
   },
   {
    "id": "TY126",
@@ -1499,7 +1509,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己・孩子",
-   "audiences": "伴侶|孩子|家人|朋友|自己"
+   "audiences": "伴侶|孩子|家人|朋友|自己",
+   "title_en": "You've Tried So Hard",
+   "text_en": "You've worked so hard. Even if the results aren't here yet, all the care you've put in along the way still counts."
   },
   {
    "id": "TY127",
@@ -1509,7 +1521,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己・孩子",
-   "audiences": "孩子|朋友|自己"
+   "audiences": "孩子|朋友|自己",
+   "title_en": "One Small Step",
+   "text_en": "You don't have to go far all at once. One small step today still brings you closer to where you want to be."
   },
   {
    "id": "TY128",
@@ -1519,7 +1533,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "I Made It Through",
+   "text_en": "Those days you thought you'd never get through, you made it, one day at a time. Thank you for not giving up on yourself."
   },
   {
    "id": "TY129",
@@ -1529,7 +1545,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "Just as I Am",
+   "text_en": "You don't need to become someone better first. The you who gets tired and second-guesses things is worth loving right now."
   },
   {
    "id": "TY130",
@@ -1539,7 +1557,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己・孩子",
-   "audiences": "孩子|朋友|自己"
+   "audiences": "孩子|朋友|自己",
+   "title_en": "In Your Own Time",
+   "text_en": "It's okay if others move faster. You have your own pace and your own view along the way. Thank you for not rushing to be someone else."
   },
   {
    "id": "TY131",
@@ -1549,7 +1569,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：自己",
-   "audiences": "自己"
+   "audiences": "自己",
+   "title_en": "Done for Today",
+   "text_en": "That's enough work for today. Thank you for finishing what was yours to do. Let the rest of the day be for living."
   },
   {
    "id": "TY132",
@@ -1559,7 +1581,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Getting Back Up",
+   "text_en": "When you fall, you dust yourself off and get back up. That's what makes you so strong. I'll always be right here cheering you on."
   },
   {
    "id": "TY133",
@@ -1569,7 +1593,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子|朋友"
+   "audiences": "孩子|朋友",
+   "title_en": "Every First Time",
+   "text_en": "Every first time is a little scary, and you still chose to give it a try. I see your courage, every single time."
   },
   {
    "id": "TY134",
@@ -1579,7 +1605,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Getting There",
+   "text_en": "Learning something new takes time, and you're already better at it than you were yesterday. We can take it slow. There's no rush."
   },
   {
    "id": "TY135",
@@ -1589,7 +1617,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "More Than a Ranking",
+   "text_en": "Whatever place you finished, the effort and determination you showed in practice already make me so proud."
   },
   {
    "id": "TY136",
@@ -1599,7 +1629,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Go for It",
+   "text_en": "Whether it's drawing, dancing, or anything else you love, go ahead and give it a try. I'll be your biggest fan."
   },
   {
    "id": "TY137",
@@ -1609,7 +1641,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Cardboard Spaceships",
+   "text_en": "Thank you for turning a cardboard box into a spaceship and a cloud into a flying puppy. Your imagination makes every day more fun."
   },
   {
    "id": "TY138",
@@ -1619,7 +1653,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Gentle Hands",
+   "text_en": "Watching you lift up a fallen flower and carefully feed a stray cat, I love how gentle you are."
   },
   {
    "id": "TY139",
@@ -1629,7 +1665,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子|家人"
+   "audiences": "孩子|家人",
+   "title_en": "Telling Me How You Feel",
+   "text_en": "Thank you for telling me when you're angry, sad, or scared. Sharing what's in your heart takes real courage."
   },
   {
    "id": "TY140",
@@ -1639,7 +1677,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "One More Story",
+   "text_en": "Thank you for pulling me close at bedtime for one more story and one more chat. That time is my favorite part of the day."
   },
   {
    "id": "TY141",
@@ -1649,7 +1689,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Come Play with Me",
+   "text_en": "Thank you for inviting me to play. You reminded me how to laugh like I used to and brought back a simple kind of joy."
   },
   {
    "id": "TY142",
@@ -1659,7 +1701,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Sharing an Umbrella",
+   "text_en": "When a classmate forgot an umbrella, you shared yours all the way to the door. I love how thoughtful you are."
   },
   {
    "id": "TY143",
@@ -1669,7 +1713,9 @@
    "enabled": true,
    "created": "2026-12-03",
    "note": "補足對象：孩子",
-   "audiences": "孩子"
+   "audiences": "孩子",
+   "title_en": "Room for Everyone",
+   "text_en": "I heard that when groups are formed, you invite classmates who don't have one yet. Thank you for making sure everyone has a place."
   },
   {
    "id": "TY144",
