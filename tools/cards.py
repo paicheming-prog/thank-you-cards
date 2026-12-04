@@ -5,6 +5,9 @@
   python tools/cards.py pull <CSV網址或檔案>      從 Google 試算表（發佈的 CSV）同步回 docs/cards.json（備份/內建資料）
   python tools/cards.py add <新卡片.csv>          把新卡片（欄位同試算表）檢查後加入 docs/cards.json，並輸出 data/new_cards_*.csv 供貼到試算表
   python tools/cards.py nextid                   顯示下一個可用卡片編號
+  python tools/cards.py import-en <檔案.xlsx|csv>  依卡片編號匯入英文標題／文案（title_en、text_en 或「英文標題」「英文文案」欄），不動中文與其他欄位
+
+多語言欄位：繁中原文在「標題」「文案」；其他語言用 title_<代碼>、text_<代碼>（例：title_en、text_en），以卡片編號對應。
 """
 import csv, io, json, re, sys, datetime, urllib.request
 from pathlib import Path
@@ -14,13 +17,16 @@ JSON = ROOT / 'docs' / 'cards.json'
 DATA = ROOT / 'data'
 CATEGORIES = ['陪伴', '體貼', '鼓勵', '欣賞', '合作']
 COLUMNS = [('id', '卡片編號'), ('category', '分類'), ('title', '標題'), ('text', '文案'),
-           ('enabled', '啟用'), ('created', '建立日期'), ('note', '備註'), ('audiences', '適用對象')]
+           ('enabled', '啟用'), ('created', '建立日期'), ('note', '備註'), ('audiences', '適用對象'),
+           ('title_en', 'title_en'), ('text_en', 'text_en')]
+LANG_FIELDS = ['title_en', 'text_en']
 # 適用對象：固定 8 個完整標籤，以半形「|」分隔，可多選；比對時以完整標籤為準
 AUDIENCES = ['伴侶', '孩子', '父母', '家人', '朋友', '同事', '主管', '自己']
 ALIASES = {'卡片編號': 'id', '編號': 'id', '分類': 'category', '標題': 'title', '中文標題': 'title',
            '文案': 'text', '中文文案': 'text', '啟用': 'enabled', '啟用狀態': 'enabled', '建立日期': 'created', '備註': 'note',
-           '適用對象': 'audiences', '對象': 'audiences'}
+           '適用對象': 'audiences', '對象': 'audiences', '英文標題': 'title_en', '英文文案': 'text_en'}
 TITLE_MAX, LINE_MAX, LINES_MAX = 10, 16, 4
+EN_TITLE_MAX, EN_TEXT_MAX = 28, 150   # 英文：網站以完整單字自動換行，字級不低於 34px
 
 sys.stdout.reconfigure(encoding='utf-8')
 
@@ -46,6 +52,10 @@ def to_bool(v):
 def norm_text(t):
     t = str(t or '').replace('\r', '').replace('\\n', '\n').replace('｜', '\n')
     return '\n'.join(s.strip() for s in t.split('\n') if s.strip())
+
+
+def norm_en(t):
+    return ' '.join(str(t or '').split()) if t is not None else ''
 
 
 def parse_aud(v):
@@ -98,6 +108,16 @@ def check(cards, existing=()):
         if c['title'] in titles and titles[c['title']] != cid:
             warnings.append(f'{cid}：標題「{c["title"]}」與 {titles[c["title"]]} 相同')
         titles.setdefault(c['title'], cid)
+        te, xe = c.get('title_en', ''), c.get('text_en', '')
+        if bool(te) != bool(xe):
+            errors.append(f'{cid}：英文標題與英文文案要一起填')
+        elif te:
+            if len(te) > EN_TITLE_MAX:
+                warnings.append(f'{cid}：英文標題 {len(te)} 字元（建議 ≤{EN_TITLE_MAX}）')
+            if len(xe) > EN_TEXT_MAX:
+                warnings.append(f'{cid}：英文文案 {len(xe)} 字元（建議 ≤{EN_TEXT_MAX}，太長會縮小字級）')
+            if re.search(r'[㐀-鿿]', te + xe):
+                errors.append(f'{cid}：英文欄位含中文字')
     return errors, warnings
 
 
@@ -124,7 +144,8 @@ def read_csv_rows(text):
         out.append(dict(id=d.get('id', '').strip(), category=d.get('category', '').strip(), title=d.get('title', '').strip(),
                         text=norm_text(d.get('text', '')), enabled=to_bool(d.get('enabled', 'TRUE')),
                         created=d.get('created', '').strip(), note=d.get('note', '').strip(),
-                        audiences='|'.join(parse_aud(d.get('audiences', '')))))
+                        audiences='|'.join(parse_aud(d.get('audiences', ''))),
+                        **{k: norm_en(d[k]) for k in LANG_FIELDS if k in d}))
     return out
 
 
@@ -186,6 +207,11 @@ def main(argv):
         new = read_csv_rows(read_source(argv[2]))
         if not report(*check(new)):
             print('試算表有錯誤，未覆寫 cards.json'); return 1
+        old = {c['id']: c for c in cards}
+        for c in new:   # 試算表還沒有英文欄時，保留 cards.json 既有的英文
+            for k in LANG_FIELDS:
+                if k not in c and old.get(c['id'], {}).get(k):
+                    c[k] = old[c['id']][k]
         doc['cards'] = new; save(doc)
         print(f'已同步 {len(new)} 筆到 docs/cards.json'); return 0
     if cmd == 'add':
@@ -200,6 +226,27 @@ def main(argv):
         out = DATA / f'new_cards_{datetime.date.today():%Y%m%d}_{new[0]["id"]}-{new[-1]["id"]}.csv'
         write_csv(new, out)
         print(f'已加入 {len(new)} 張（{new[0]["id"]}–{new[-1]["id"]}），試算表用檔案：{out.relative_to(ROOT)}'); return 0
+    if cmd == 'import-en':
+        src = Path(argv[2])
+        if src.suffix.lower() in ('.xlsx', '.xlsm'):
+            from openpyxl import load_workbook
+            ws = load_workbook(src, data_only=True).worksheets[0]
+            rows = [['' if v is None else str(v) for v in r] for r in ws.iter_rows(values_only=True)]
+        else:
+            rows = list(csv.reader(io.StringIO(src.read_text(encoding='utf-8-sig'))))
+        head = [ALIASES.get(str(h).strip(), str(h).strip().lower()) for h in rows[0]]
+        if not {'id', 'title_en', 'text_en'} <= set(head):
+            print('檔案需要「卡片編號」「英文標題」「英文文案」（或 title_en、text_en）欄位'); return 1
+        by = {c['id']: c for c in cards}; done, skip = [], []
+        for r in rows[1:]:
+            d = dict(zip(head, r)); cid = d.get('id', '').strip()
+            if cid not in by:
+                skip.append(cid); continue
+            by[cid]['title_en'] = norm_en(d['title_en']); by[cid]['text_en'] = norm_en(d['text_en']); done.append(cid)
+        if not report(*check(cards)):
+            print('有錯誤，未寫入'); return 1
+        save(doc)
+        print(f'已更新 {len(done)} 張英文；資料庫中沒有的編號（未匯入）：{"、".join(x for x in skip if x) or "無"}'); return 0
     if cmd == 'nextid':
         print(next_id(cards)); return 0
     print(__doc__); return 2
