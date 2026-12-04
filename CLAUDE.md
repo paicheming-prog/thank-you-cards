@@ -152,12 +152,12 @@
 - 不可改成「擠到下一行」的逐字換行（V2.0 的「說／完。」孤字問題）。
 
 ## 正式 App Icon（使用者 2026-12-04 指定，不可任意替換）
-- 圖案：「療癒系愛心信封卡片」（綠底、微笑卡片、信封、愛心、黃色光芒）。原圖 `brand/app-icon-source.png`（使用者提供，勿修改）；
+- 圖案：粉彩漸層愛心卡片（薄荷綠→藍→紫→粉的漸層底、白色對折卡片、珊瑚粉心形線條、黃色光芒；原檔名「ChatGPT 圖像 2026年12月4日 下午02_00_23-2」）。原圖 `brand/app-icon-source.png`（使用者提供，勿修改）；
   處理後母版 `brand/app-icon-1024.png`。更換或修改圖示前必須先取得使用者同意。
 - 只用 `python tools/make_icons.py` 產生（不重繪、不改色、不加字；去白邊、四角補同色背景、不預先裁圓角、不透明無 Alpha）：
   `docs/icons/` icon-1024（App Store）、icon-512、icon-192、apple-touch-icon（180）、favicon-32、favicon-16、maskable-512（圖案縮 78% 在安全圓內）、og.png；
   `docs/favicon.ico`；ios-app 分支另寫入 `app/assets/icon-only.png` 與 `app/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png`。
-- 網頁引用一律加版本參數（目前 `?v=2`：index.html、privacy.html、support.html、manifest.webmanifest）；換圖示時參數 +1，並同步 sw.js／config.js 版本。
+- 網頁引用一律加版本參數（目前 `?v=3`：index.html、privacy.html、support.html、manifest.webmanifest）；換圖示時參數 +1，並同步 sw.js／config.js 版本。
 - 首次啟動歡迎畫面的品牌圖示用 `icons/icon-512.png`（CSS 圓角顯示）。新舊比較圖：`說明文件/版面比較/圖示_新舊比較.png`。
 - iPhone 已加到主畫面的舊捷徑不會自動換圖示（iOS 限制），需刪除後重新「加入主畫面」。
 
