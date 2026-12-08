@@ -40,6 +40,7 @@ with sync_playwright() as p:
     ctx.add_init_script(MOCK)
     pg = ctx.new_page()
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    ext = []; ctx.on('request', lambda q: 'localhost' not in q.url and not q.url.startswith('data:') and ext.append(q.url))
     pg.goto(URL, wait_until='networkidle'); pg.wait_for_timeout(1200)
     r = {}
     r['welcome'] = pg.is_visible('#welcome')
@@ -58,7 +59,8 @@ with sync_playwright() as p:
     # 分享 / 存照片
     pg.click('#share'); pg.wait_for_timeout(300); r['shareStatus'] = pg.inner_text('#status')
     pg.click('#save'); pg.wait_for_timeout(300); r['saveStatus'] = pg.inner_text('#status')
-    r['sheetHidden'] = pg.evaluate("document.getElementById('sheet').hidden")
+    # App 版已移除網站專用元素（長按存圖視窗、新版本提示、?check 檢查頁）
+    r['webOnlyRemoved'] = pg.evaluate("['sheet','toast','check'].every(id => !document.getElementById(id))")
     # 每日提醒
     pg.check('#remind-on'); pg.wait_for_timeout(300)
     pg.fill('#remind-time', '08:30'); pg.dispatch_event('#remind-time', 'change'); pg.wait_for_timeout(300)
@@ -84,6 +86,7 @@ with sync_playwright() as p:
     off.on('console', lambda m: m.type == 'error' and errs.append('offline console: ' + m.text))
     off.goto(URL, wait_until='load'); off.wait_for_timeout(4000)
     r['offlineCount'] = off.evaluate("[...document.querySelectorAll('#theme option')].map(o => o.textContent)[0] || '（沒有選項）'")
+    r['externalRequests'] = ext   # App 不應連到任何外部網址（卡片全部內建）
     r['errors'] = errs
     b.close()
 print(json.dumps(r, ensure_ascii=False, indent=1))

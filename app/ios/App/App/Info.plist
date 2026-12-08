@@ -7,6 +7,7 @@
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>zh-Hant</string>
+		<string>en</string>
 	</array>
 	<key>CFBundleAllowMixedLocalizations</key>
 	<true/>
@@ -29,7 +30,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>需要「加入照片」權限，才能把你製作的感謝卡圖片存進相簿。App 不會讀取你的照片。</string>
+	<string>需要「加入照片」權限，才能把你製作的感謝卡圖片存進相簿。App 不會讀取你的照片。Photos access (add only) is used to save your thank-you card image. The app never reads your photos.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
