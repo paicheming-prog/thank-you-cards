@@ -75,7 +75,7 @@
       <p id="status" class="status" role="status"></p>
     </section>
   </div>
-  <section id="check" class="panel check" hidden></section>
+  <!-- WEB-ONLY --><section id="check" class="panel check" hidden></section><!-- /WEB-ONLY -->
   <footer><span data-i18n="footer1">原創感謝文案・內容在目前網頁處理，不會自動上傳。</span><br><span data-i18n="footer2">建議使用 Safari 或 Chrome 開啟。</span><span id="ver" hidden></span></footer>
 </main>
 <!-- 語言設定：介面語言與卡片語言分開 -->
@@ -90,6 +90,7 @@
     <button id="ls-done" data-i18n="done">完成</button>
   </div>
 </div>
+<!-- WEB-ONLY：手機瀏覽器的「長按存圖」視窗與 PWA 新版本提示（App 打包時移除） -->
 <div id="sheet" class="sheet" hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
     <p id="sheet-title" class="sheet-title" data-i18n="sheetTitle">長按圖片即可儲存或分享</p>
@@ -102,6 +103,7 @@
   </div>
 </div>
 <div id="toast" class="toast" hidden><span id="toast-text"></span><button id="toast-btn" hidden>更新</button></div>
+<!-- /WEB-ONLY -->
 <script src="i18n.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
