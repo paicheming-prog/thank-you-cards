@@ -194,6 +194,7 @@ async function loadBuiltin() {
   const j = await res.json();
   return { raw: j.cards, updated: j.updated || '', parsed: validate(j.cards) };
 }
+/* WEB-ONLY */
 async function loadSheet() {
   const url = CFG.sheetCsvUrl + (CFG.sheetCsvUrl.includes('?') ? '&' : '?') + 't=' + Date.now();
   const res = await fetchWithTimeout(url, (CFG.sheetTimeoutSec || 8) * 1000, { cache: 'no-store' });
@@ -202,6 +203,7 @@ async function loadSheet() {
   if (/^\s*</.test(text)) throw new Error('試算表回傳的不是 CSV（請確認已「發佈到網路」並選擇 CSV）');
   return rowsToObjects(parseCSV(text));
 }
+/* /WEB-ONLY */
 // 試算表尚未加上「適用對象」或某語言欄位時，暫用內建 cards.json 的資料（同一張卡以編號對應）
 function fillFromBuiltin(result) {
   if (!builtin) return;
@@ -236,20 +238,24 @@ async function init() {
   const saved = store.get(LS.state, {});
   aud = AUD_CODES.includes(saved.aud) ? saved.aud : ''; $('audience').value = aud;
   // 1) 先用最近一次成功同步的試算表資料（若有），否則用內建 cards.json，讓畫面立刻可用
-  const cache = CFG.sheetCsvUrl ? store.get(LS.cache, null) : null;
+  //    iOS App 只用內建 cards.json（App 打包時會移除 WEB-ONLY 區塊；卡片隨 App 版本更新）
   let usedCache = false;
   try { builtin = await loadBuiltin(); } catch (e) { console.warn('內建 cards.json 讀取失敗', e); }
+  /* WEB-ONLY */
+  const cache = CFG.sheetCsvUrl ? store.get(LS.cache, null) : null;
   if (cache && cache.url === CFG.sheetCsvUrl && Array.isArray(cache.raw)) {
     const v = validate(cache.raw);
     if (v.cards.length) { apply(v, '最近同步', cache.time); usedCache = true; }
   }
+  /* /WEB-ONLY */
   if (!usedCache) {
     if (builtin) apply(validate(builtin.raw), '內建', builtin.updated);
     else { status(S.loadFail); return; }
   }
   setupThemeOptions(toTheme(saved.listKey) || saved.listKey);
   restore({ listKey: toTheme(saved.listKey) || saved.listKey, cardId: saved.cardId });
-  // 2) 背景讀取 Google 試算表，成功就更新並存到本機
+  /* WEB-ONLY */
+  // 2) 背景讀取 Google 試算表，成功就更新並存到本機（只有網站版）
   if (CFG.sheetCsvUrl) {
     try {
       const raw = await loadSheet();
@@ -271,6 +277,7 @@ async function init() {
     }
   }
   if (new URLSearchParams(location.search).has('check')) showCheck();
+  /* /WEB-ONLY */
 }
 
 /* ---------- 範圍與導覽 ---------- */
@@ -471,9 +478,10 @@ function markUsed() {
 
 /* ---------- 分享 / 儲存 / 複製 ---------- */
 function status(s) { $('status').textContent = s; }
+function filename() { return `thank-you-${current.id}${lang.card === BASE_LANG ? '' : '-' + lang.card}.png`; }
+/* WEB-ONLY */
 const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isMobile = isIOS || /Android/i.test(navigator.userAgent);
-function filename() { return `thank-you-${current.id}${lang.card === BASE_LANG ? '' : '-' + lang.card}.png`; }
 function openSheet() {
   const url = canvas.toDataURL('image/png');
   $('sheet-img').src = url; $('sheet-dl').href = url; $('sheet-dl').download = filename();
@@ -483,16 +491,19 @@ function download() {
   const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = filename();
   document.body.append(a); a.click(); a.remove();
 }
+/* /WEB-ONLY */
 async function save() {
   if (NATIVE) {
     try { await NATIVE.saveToPhotos(canvas.toDataURL('image/png')); markUsed(); status(S.savedPhotos); }
     catch (e) { console.warn(e); status(S.saveFail); }
     return;
   }
+  /* WEB-ONLY */
   markUsed();
   // 手機上直接下載會存進「檔案」而不是相簿，因此改顯示圖片讓使用者長按存到相簿
   if (isMobile) { openSheet(); status(''); }
   else { download(); status(S.downloaded); }
+  /* /WEB-ONLY */
 }
 async function share() {
   if (!current) return;
@@ -501,6 +512,7 @@ async function share() {
     catch (e) { console.warn(e); status(S.shareFailApp); }
     return;
   }
+  /* WEB-ONLY */
   if (!file) await new Promise(r => canvas.toBlob(b => { file = new File([b], filename(), { type: 'image/png' }); r(); }, 'image/png'));
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -512,6 +524,7 @@ async function share() {
   } catch (e) {
     if (e.name !== 'AbortError') { save(); status(S.shareFail); }
   }
+  /* /WEB-ONLY */
 }
 async function copyText(s) {
   if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(s); return true; } catch (e) {} }
@@ -573,7 +586,8 @@ function afterLangChange(cardChanged) {
   else { setupThemeOptions(listKey); show(pos); }
 }
 
-/* ---------- 維護用檢查頁（網址加 ?check） ---------- */
+/* ---------- 維護用檢查頁（網址加 ?check，只有網站版） ---------- */
+/* WEB-ONLY */
 function showCheck() {
   const el = $('check'); el.hidden = false;
   const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
@@ -589,6 +603,7 @@ function showCheck() {
   <p class="warn">${report.warnings.length ? report.warnings.map(esc).join('<br>') : '✓ 沒有警告'}</p>
   <table><tr><th>編號</th><th>主題</th><th>標題</th><th>文案</th>${OTHER_LANGS.map(l => `<th>${l}</th>`).join('')}<th>適用對象</th></tr>${cards.map(c => `<tr><td>${esc(c.id)}</td><td>${esc(c.category)}</td><td>${esc(c.t[BASE_LANG].title)}</td><td>${esc(c.t[BASE_LANG].text).replace(/\n/g, '<br>')}</td>${OTHER_LANGS.map(l => `<td>${c.t[l] ? `<b>${esc(c.t[l].title)}</b><br>${esc(c.t[l].text).replace(/\n/g, '<br>')}` : '<span class="err">（缺）</span>'}${c.aud[l] ? `<br><small>對象：${esc(c.aud[l].map(a => zh.aud[a]).join('｜'))}</small>` : ''}</td>`).join('')}<td>${esc(c.audiences.map(a => zh.aud[a]).join('｜'))}</td></tr>`).join('')}</table>`;
 }
+/* /WEB-ONLY */
 
 /* ---------- 事件 ---------- */
 $('theme').onchange = () => setList($('theme').value);
@@ -619,10 +634,12 @@ $('ls-done').onclick = () => { $('langsheet').hidden = true; };
 $('ui-lang').onchange = () => setLang({ ui: $('ui-lang').value, card: lang.card });
 $('card-lang').onchange = () => setLang({ ui: lang.ui, card: $('card-lang').value });
 $('langsheet').addEventListener('click', e => { if (e.target === $('langsheet')) $('langsheet').hidden = true; });
+/* WEB-ONLY */
 $('sheet-close').onclick = () => { $('sheet').hidden = true; };
 $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').hidden = true; });
+/* /WEB-ONLY */
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { $('sheet').hidden = true; $('langsheet').hidden = true; return; }
+  if (e.key === 'Escape') { if ($('sheet')) $('sheet').hidden = true; $('langsheet').hidden = true; return; }
   if (e.target.matches('input,select,textarea') || !$('welcome').hidden) return;
   if (e.key === 'ArrowLeft') show(pos - 1); else if (e.key === 'ArrowRight') show(pos + 1);
 });
@@ -636,7 +653,8 @@ canvas.addEventListener('touchend', e => {
 }, { passive: true });
 if (document.fonts) document.fonts.ready.then(draw);
 
-/* ---------- PWA：離線快取與版本更新提示 ---------- */
+/* ---------- PWA：離線快取與版本更新提示（只有網站版） ---------- */
+/* WEB-ONLY */
 function toast(msg, btn, onClick) {
   $('toast-text').textContent = msg; $('toast').hidden = false;
   const b = $('toast-btn'); b.hidden = !btn; if (btn) { b.textContent = btn; b.onclick = onClick; }
@@ -655,6 +673,7 @@ if (!NATIVE && 'serviceWorker' in navigator && location.protocol !== 'file:') {
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
   }).catch(e => console.warn('Service worker 註冊失敗', e));
 }
+/* /WEB-ONLY */
 
 // 第一次使用（或從舊版更新、還沒選過語言）：先顯示歡迎與語言選擇；既有收藏與紀錄不受影響
 if (!I18N.load() && !NATIVE) showWelcome();
