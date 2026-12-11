@@ -45,7 +45,14 @@ with sync_playwright() as p:
     r = {}
     r['welcome'] = pg.is_visible('#welcome')
     pg.screenshot(path=str(out / 'app_welcome.png'))
-    pg.click('#w-start'); pg.wait_for_timeout(500)
+    pg.click('#w-start'); pg.wait_for_timeout(800)
+    # V3.6：選完語言接著選卡片風格（兩張實際卡面預覽）→ 選經典
+    r['styleSheetOnFirstRun'] = pg.is_visible('#stylesheet')
+    pg.screenshot(path=str(out / 'app_style_pick.png'))
+    pg.click('.style-opt[data-style="classic"]'); pg.wait_for_timeout(1000)
+    pg.click('#ss-done'); pg.wait_for_timeout(300)
+    r['stylePref'] = pg.evaluate("window.__prefs['ty.style.v1']")
+    r['classicLayout'] = pg.evaluate("document.getElementById('card').dataset.layout")
     r['langPref'] = pg.evaluate("window.__prefs['ty.lang.v1']")
     r['native'] = pg.evaluate('!!window.TY_NATIVE && window.TY_NATIVE.platform')
     r['htmlClass'] = pg.evaluate('document.documentElement.className')
@@ -70,6 +77,7 @@ with sync_playwright() as p:
     # 重開 App（清掉 localStorage，模擬 iOS 清除 WebView 資料）→ 收藏應從 Preferences 還原
     pg.evaluate('localStorage.clear()'); pg.reload(wait_until='networkidle'); pg.wait_for_timeout(1500)
     r['favAfterRestore'] = pg.inner_text('#fav')
+    r['styleAfterRestore'] = [pg.inner_text('#style-btn'), pg.evaluate("document.getElementById('card').dataset.layout")]
     r['remindAfterRestore'] = pg.evaluate("[document.getElementById('remind-on').checked, document.getElementById('remind-time').value]")
     r['welcomeAfterRestore'] = pg.is_visible('#welcome')
     r['mainVisibleAfterRestore'] = pg.evaluate("getComputedStyle(document.querySelector('main')).visibility")
