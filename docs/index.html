@@ -72,6 +72,9 @@
         <button id="save" class="secondary" data-i18n="save">儲存 PNG</button>
       </div>
       <button class="secondary wide" id="copy" data-i18n="copy">複製卡片文字</button>
+      <!-- 卡片風格：一次性新功能提示（既有使用者）與切換入口 -->
+      <div id="style-intro" class="style-intro" hidden><span data-i18n="styleIntro">新功能：經典卡片風格</span><button id="si-open" type="button" data-i18n="styleIntroBtn">看看</button><button id="si-close" type="button" class="si-close" data-i18n-aria="close" aria-label="關閉">×</button></div>
+      <button class="wide style-btn" id="style-btn" type="button">卡片風格・簡約</button>
       <p id="status" class="status" role="status"></p>
     </section>
   </div>
@@ -90,6 +93,18 @@
     <button id="ls-done" data-i18n="done">完成</button>
   </div>
 </div>
+<!-- 卡片風格選擇：兩張實際卡面預覽（目前這張卡、相同文案） -->
+<div id="stylesheet" class="sheet" hidden>
+  <div class="sheet-box style-box" role="dialog" aria-modal="true" aria-labelledby="ss-title">
+    <p id="ss-title" class="sheet-title" data-i18n="style">卡片風格</p>
+    <p class="hint" data-i18n="styleHint">兩種風格使用相同的卡片文字，隨時可以切換。</p>
+    <div class="style-opts" role="radiogroup" aria-labelledby="ss-title">
+      <button type="button" class="style-opt" role="radio" data-style="simple"><canvas id="ss-cv-simple" width="540" height="720" aria-hidden="true"></canvas><span class="so-name" data-i18n="styleSimple">簡約</span><span class="so-desc" data-i18n="styleSimpleDesc">簡單純粹，讓心意自然呈現。</span></button>
+      <button type="button" class="style-opt" role="radio" data-style="classic"><canvas id="ss-cv-classic" width="540" height="720" aria-hidden="true"></canvas><span class="so-name" data-i18n="styleClassic">經典</span><span class="so-desc" data-i18n="styleClassicDesc">以藝術承載文字，讓每一份感謝值得收藏。</span></button>
+    </div>
+    <button id="ss-done" data-i18n="done">完成</button>
+  </div>
+</div>
 <!-- WEB-ONLY：手機瀏覽器的「長按存圖」視窗與 PWA 新版本提示（App 打包時移除） -->
 <div id="sheet" class="sheet" hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
@@ -105,6 +120,7 @@
 <div id="toast" class="toast" hidden><span id="toast-text"></span><button id="toast-btn" hidden>更新</button></div>
 <!-- /WEB-ONLY -->
 <script src="i18n.js"></script>
+<script src="card-styles.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>

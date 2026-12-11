@@ -32,7 +32,8 @@ const RECENT_MAX = 30;
 // App（iOS）版才有的原生功能轉接（app/src/native.js）；網站上為 null，行為不變
 const NATIVE = window.TY_NATIVE || null;
 const $ = s => document.getElementById(s);
-const canvas = $('card'), ctx = canvas.getContext('2d');
+const canvas = $('card'), mainCtx = canvas.getContext('2d');
+let ctx = mainCtx;          // 繪圖目標：平常是卡片 canvas；畫風格預覽時暫時換成預覽用 canvas
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (NATIVE) NATIVE.persist(k, v); }
@@ -52,6 +53,11 @@ let current = null;
 let file = null, revision = 0;
 let fav = new Set(store.get(LS.fav, []));
 let recent = store.get(LS.recent, []);
+// 卡片風格（simple 簡約＝原有設計、classic 經典）：沒有設定時一律簡約，既有使用者外觀不變
+const STY = window.TY_STYLES;
+const readStyle = () => { const v = store.get(STY.STYLE_KEY, null); return STY.supported(v) ? v : 'simple'; };
+let style = readStyle();
+let drawn = Promise.resolve();   // 目前卡面繪製完成（經典風格需先載入背景）；分享、儲存前會等它
 
 /* ---------- 介面語言 ---------- */
 function applyUI() {
@@ -67,6 +73,7 @@ function applyUI() {
   a.innerHTML = ''; a.add(new Option(S.anyone, ''));
   for (const c of AUD_CODES) a.add(new Option(S.aud[c], c));
   a.value = prev;
+  updateStyleButton();
 }
 const tx = (c, l = lang.card) => c.t[l];                 // 卡片在某語言的文案（沒有則 undefined）
 const audOf = (c, l = lang.card) => (c.aud[l] && c.aud[l].length ? c.aud[l] : c.audiences);
@@ -231,7 +238,7 @@ function apply(result, source, updated) {
 async function init() {
   $('ver').textContent = 'V' + VERSION;
   if (NATIVE) {
-    await NATIVE.ready; fav = new Set(store.get(LS.fav, [])); recent = store.get(LS.recent, []); lang = I18N.load() || lang;
+    await NATIVE.ready; fav = new Set(store.get(LS.fav, [])); recent = store.get(LS.recent, []); lang = I18N.load() || lang; style = readStyle();
     if (I18N.load()) document.documentElement.classList.remove('first-run');   // 語言設定由原生端還原後才讀到
   }
   applyUI();
@@ -432,8 +439,29 @@ function layoutBody(msg, T, top, bottom) {
 function draw() {
   if (!current) return;
   const rev = ++revision; file = null;
-  const L = lang.card, T = typeFor(L), c = tx(current, L);
-  const [border, paper] = PALETTE[current.theme];
+  const who = $('who').value.trim(), sender = $('sender').value.trim();
+  updateStyleButton();
+  if (style === 'classic') {
+    drawn = STY.ready('classic', current.theme)
+      .then(([bg]) => { if (rev === revision) { paintClassic(current, lang.card, who, sender, bg); finish(rev); } })
+      .catch(e => { console.warn(e); if (rev === revision) { paintSimple(current, lang.card, who, sender); finish(rev); status(S.classicFail); } });
+    return;
+  }
+  paintSimple(current, lang.card, who, sender); finish(rev); drawn = Promise.resolve();
+}
+function finish(rev) {
+  // 預先產生 PNG，讓 iPhone 在點「分享」的當下就能直接分享（避免使用者手勢逾時）
+  canvas.toBlob(b => { if (b && rev === revision) file = new File([b], filename(), { type: 'image/png' }); }, 'image/png');
+}
+function paintClassic(card, L, who, sender, bg) {
+  const T = typeFor(L), c = tx(card, L);
+  const r = STY.drawClassic(ctx, { theme: card.theme, lang: L, title: c.title, text: c.text, who, sender, wrap: T.wrap }, bg);
+  if (ctx === mainCtx) canvas.dataset.layout = `classic/${r.fs}/${r.lines.length}`;   // 測試用
+}
+// Simple（簡約）：原有 V2.0 版型，內容與 V3.5 完全相同
+function paintSimple(card, L, who, sender) {
+  const T = typeFor(L), c = tx(card, L);
+  const [border, paper] = PALETTE[card.theme];
   ctx.fillStyle = border; ctx.fillRect(0, 0, 1080, 1440); rr(54, 54, 972, 1332, 30, paper);
   ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.strokeRect(85, 85, 910, 1270); ctx.globalAlpha = .45; ctx.strokeRect(94, 94, 892, 1252); ctx.globalAlpha = 1;
   const ink = '#35473F';
@@ -447,16 +475,13 @@ function draw() {
   ctx.stroke(); ctx.restore();
   // 「想送給誰」只用來篩選卡片，不印在卡面上（使用者 2026-12-04 決定）
   // 收件人（選填，自行填寫）：沿用 V2.0 位置與字級（34px、y=520，內文區上緣改為 585）
-  const who = $('who').value.trim(), sender = $('sender').value.trim();
   if (who) { let z = 34; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(who).width > 780)) z--; text(who, 540, 520, `${z}px ${sans}`, ink); }
   const top = who ? 585 : 535, bottom = 1110;
   const { fs, lines } = layoutBody(c.text, T, top, bottom), lh = fs * T.lh;
-  canvas.dataset.layout = `${fs}/${lines.length}/${hs}`;   // 測試用：內文字級／行數／標題字級
+  if (ctx === mainCtx) canvas.dataset.layout = `${fs}/${lines.length}/${hs}`;   // 測試用：內文字級／行數／標題字級
   let y = (top + bottom - (lines.length - 1) * lh) / 2; lines.forEach(l => { text(l, 540, y, `${fs}px ${T.serif}`, ink); y += lh; });
   if (sender) { let z = 32; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(sender).width > 780)) z--; text(sender, 540, 1190, `${z}px ${sans}`, ink); }
   text('W I T H   L O V E   &   G R A T I T U D E', 540, 1285, '21px ' + sans, ink);
-  // 預先產生 PNG，讓 iPhone 在點「分享」的當下就能直接分享（避免使用者手勢逾時）
-  canvas.toBlob(b => { if (b && rev === revision) file = new File([b], filename(), { type: 'image/png' }); }, 'image/png');
 }
 
 /* ---------- 收藏 / 最近使用 ---------- */
@@ -493,6 +518,7 @@ function download() {
 }
 /* /WEB-ONLY */
 async function save() {
+  await drawn;
   if (NATIVE) {
     try { await NATIVE.saveToPhotos(canvas.toDataURL('image/png')); markUsed(); status(S.savedPhotos); }
     catch (e) { console.warn(e); status(S.saveFail); }
@@ -507,6 +533,7 @@ async function save() {
 }
 async function share() {
   if (!current) return;
+  await drawn;
   if (NATIVE) {
     try { if (await NATIVE.shareImage(canvas.toDataURL('image/png'), filename())) { markUsed(); status(S.shared); } }
     catch (e) { console.warn(e); status(S.shareFailApp); }
@@ -560,6 +587,7 @@ function showWelcome() {
     if (NATIVE) NATIVE.persist(I18N.LANG_KEY, lang);
     $('welcome').hidden = true; document.documentElement.classList.remove('first-run');
     afterLangChange(true);
+    booted.then(() => openStyleSheet(true));   // 首次使用：選完語言接著選卡片風格
   };
 }
 function openLangSheet() {
@@ -584,6 +612,53 @@ function afterLangChange(cardChanged) {
   if (!cards.length) return;
   if (cardChanged) { const key = listFor(listKey).length ? listKey : 'all'; setupThemeOptions(key); setList(key, id); }
   else { setupThemeOptions(listKey); show(pos); }
+}
+
+/* ---------- 卡片風格（簡約／經典） ---------- */
+const STYLE_INTRO_KEY = 'ty.styleIntro.v1';
+let onboarding = false;
+const styleName = st => st === 'classic' ? S.styleClassic : S.styleSimple;
+function updateStyleButton() { $('style-btn').textContent = S.styleBtn(styleName(style)); }
+// 在預覽用的小 canvas 畫出目前這張卡的某個風格（與正式卡面同一套繪圖程式，文字、收件人、署名都相同）
+async function paintPreview(cv, st) {
+  if (!current) return;
+  const card = current, L = lang.card, who = $('who').value.trim(), sender = $('sender').value.trim();
+  let bg = null;
+  if (st === 'classic') { try { [bg] = await STY.ready('classic', card.theme); } catch (e) { console.warn(e); return; } }
+  const saved = ctx; ctx = cv.getContext('2d');
+  try {
+    ctx.setTransform(cv.width / 1080, 0, 0, cv.height / 1440, 0, 0);
+    if (st === 'classic') paintClassic(card, L, who, sender, bg); else paintSimple(card, L, who, sender);
+  } finally { ctx = saved; }
+}
+function renderStylePick() {
+  document.querySelectorAll('.style-opt').forEach(b => b.setAttribute('aria-checked', b.dataset.style === style));
+}
+function openStyleSheet(first) {
+  onboarding = !!first;
+  $('ss-done').textContent = first ? S.start : S.done;
+  $('style-intro').hidden = true;
+  STY.preload();
+  for (const st of STY.STYLES) paintPreview($('ss-cv-' + st), st);
+  renderStylePick();
+  $('stylesheet').hidden = false;
+}
+function closeStyleSheet() {
+  $('stylesheet').hidden = true;
+  if (onboarding) { store.set(STY.STYLE_KEY, style); onboarding = false; }   // 首次使用：記下選擇（含簡約）
+}
+// 切換風格：只換卡面外觀，目前的卡片、語言、對象、主題、收件人、署名、收藏都不變
+function setStyle(st) {
+  if (!STY.supported(st)) return;
+  const changed = st !== style;
+  style = st; store.set(STY.STYLE_KEY, st); renderStylePick();
+  if (changed) { draw(); status(S.styleChanged(styleName(st))); }
+}
+// 既有使用者更新後：維持簡約，只顯示一次「新功能」提示
+function maybeStyleIntro() {
+  if (!I18N.load() || store.get(STY.STYLE_KEY, null) !== null || store.get(STYLE_INTRO_KEY, false)) return;
+  store.set(STYLE_INTRO_KEY, true);
+  $('style-intro').hidden = false;
 }
 
 /* ---------- 維護用檢查頁（網址加 ?check，只有網站版） ---------- */
@@ -631,6 +706,12 @@ $('audience').onchange = () => {
 };
 $('lang-btn').onclick = openLangSheet;
 $('ls-done').onclick = () => { $('langsheet').hidden = true; };
+$('style-btn').onclick = () => openStyleSheet(false);
+document.querySelectorAll('.style-opt').forEach(b => { b.onclick = () => setStyle(b.dataset.style); });
+$('ss-done').onclick = closeStyleSheet;
+$('stylesheet').addEventListener('click', e => { if (e.target === $('stylesheet')) closeStyleSheet(); });
+$('si-open').onclick = () => openStyleSheet(false);
+$('si-close').onclick = () => { $('style-intro').hidden = true; };
 $('ui-lang').onchange = () => setLang({ ui: $('ui-lang').value, card: lang.card });
 $('card-lang').onchange = () => setLang({ ui: lang.ui, card: $('card-lang').value });
 $('langsheet').addEventListener('click', e => { if (e.target === $('langsheet')) $('langsheet').hidden = true; });
@@ -639,8 +720,8 @@ $('sheet-close').onclick = () => { $('sheet').hidden = true; };
 $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').hidden = true; });
 /* /WEB-ONLY */
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if ($('sheet')) $('sheet').hidden = true; $('langsheet').hidden = true; return; }
-  if (e.target.matches('input,select,textarea') || !$('welcome').hidden) return;
+  if (e.key === 'Escape') { if ($('sheet')) $('sheet').hidden = true; $('langsheet').hidden = true; if (!$('stylesheet').hidden) closeStyleSheet(); return; }
+  if (e.target.matches('input,select,textarea') || !$('welcome').hidden || !$('stylesheet').hidden) return;
   if (e.key === 'ArrowLeft') show(pos - 1); else if (e.key === 'ArrowRight') show(pos + 1);
 });
 // 卡片左右滑動切換
@@ -677,5 +758,6 @@ if (!NATIVE && 'serviceWorker' in navigator && location.protocol !== 'file:') {
 
 // 第一次使用（或從舊版更新、還沒選過語言）：先顯示歡迎與語言選擇；既有收藏與紀錄不受影響
 if (!I18N.load() && !NATIVE) showWelcome();
-init().then(() => { if (NATIVE && !I18N.load()) showWelcome(); });
+const booted = init();
+booted.then(() => { if (NATIVE && !I18N.load()) showWelcome(); else maybeStyleIntro(); });
 })();
