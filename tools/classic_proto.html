@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>Classic 原型</title>
+<style>
+@font-face{font-family:"Great Vibes";src:url("../docs/fonts/GreatVibes-Regular.ttf") format("truetype");font-display:block}
+body{margin:0;background:#ddd}canvas{display:block}
+</style></head>
+<body>
+<canvas id="c" width="1080" height="1440"></canvas>
+<script src="../docs/i18n.js"></script>
+<script src="../docs/card-styles.js"></script>
+<script>
+// 原型頁（不在網站內）：用真實卡片資料，以 card-styles.js 的 Classic 繪製。換行沿用 app.js 的中英文規則（同一份演算法）。
+const ctx = document.getElementById('c').getContext('2d');
+const NO_START = '，。、！？；：,.!?;:」』）》〉…—～', PUNCT_BREAK = '，、。！？；：';
+function wrapZh(str, max, font) {
+  ctx.font = font; const W = s => ctx.measureText(s).width; const out = [];
+  for (const part of str.split('\n')) {
+    const ch = Array.from(part);
+    if (W(part) <= max) { out.push(part); continue; }
+    for (let n = Math.ceil(W(part) / max); n <= ch.length; n++) {
+      const segs = []; let start = 0, ok = true;
+      for (let k = 1; k < n && ok; k++) {
+        const ideal = start + (ch.length - start) / (n - k + 1); let best = -1, bestScore = Infinity;
+        for (let b = start + 2; b <= ch.length - 2; b++) {
+          if (W(ch.slice(start, b).join('')) > max) break;
+          if (NO_START.includes(ch[b])) continue;
+          const score = Math.abs(b - ideal) - (PUNCT_BREAK.includes(ch[b - 1]) ? 1.5 : 0);
+          if (score < bestScore) { bestScore = score; best = b; }
+        }
+        if (best < 0) ok = false; else { segs.push(ch.slice(start, best).join('')); start = best; }
+      }
+      const rest = ch.slice(start).join('');
+      if (ok && W(rest) <= max && Array.from(rest.replace(/[，。、！？；：]/g, '')).length >= 3) { out.push(...segs, rest); break; }
+      if (n === ch.length) { let line = ''; for (const c of ch) { if (line && W(line + c) > max) { out.push(line); line = c; } else line += c; } out.push(line); }
+    }
+  }
+  return out;
+}
+function wrapEn(str, max, font) {
+  ctx.font = font; const W = s => ctx.measureText(s).width; const out = [];
+  for (const part of str.split('\n')) {
+    if (W(part) <= max) { out.push(part); continue; }
+    const words = part.split(/\s+/);
+    const greedy = w => { const ls = []; let line = ''; for (const wd of words) { const t = line ? line + ' ' + wd : wd; if (line && W(t) > w) { ls.push(line); line = wd; } else line = t; } ls.push(line); return ls; };
+    const n = greedy(max).length; let lo = max * 0.5, hi = max;
+    for (let k = 0; k < 14; k++) { const mid = (lo + hi) / 2; if (greedy(mid).length > n) lo = mid; else hi = mid; }
+    let ls = greedy(hi);
+    if (ls.length > 1 && !/\s/.test(ls[ls.length - 1])) { const prev = ls[ls.length - 2].split(' '); if (prev.length > 2) { const m = prev.pop(); ls[ls.length - 2] = prev.join(' '); ls[ls.length - 1] = m + ' ' + ls[ls.length - 1]; } }
+    for (let i = 0; i < ls.length - 1; i++) { const ws = ls[i].split(' '), last = ws[ws.length - 1]; if (ws.length > 2 && /^[AaI]$/.test(last) && W(last + ' ' + ls[i + 1]) <= max) { ws.pop(); ls[i] = ws.join(' '); ls[i + 1] = last + ' ' + ls[i + 1]; } }
+    if (ls.some(l => W(l) > max)) ls = greedy(max);
+    out.push(...ls);
+  }
+  return out;
+}
+TY_STYLES.CLASSIC.base = '../docs/';
+const TH = Object.fromEntries(Object.entries(TY_I18N.THEMES).map(([k, v]) => [v, k]));
+let cards = null;
+window.render = async (id, lang, who, sender) => {
+  if (!cards) cards = (await (await fetch('../docs/cards.json')).json()).cards;
+  const c = cards.find(x => x.id === id), theme = TH[c.category];
+  await TY_STYLES.ready('classic', theme);
+  const bg = await TY_STYLES.loadBg(theme);
+  const zh = lang === 'zh-Hant';
+  const r = TY_STYLES.drawClassic(ctx, { theme, lang, title: zh ? c.title : c.title_en, text: zh ? c.text : c.text_en,
+    who, sender, tagLabel: c.category, wrap: zh ? wrapZh : wrapEn }, bg);
+  return `${r.fs}px / ${r.lines.length} lines`;
+};
+</script>
+</body></html>
