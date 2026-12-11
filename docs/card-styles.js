@@ -15,17 +15,16 @@ const CLASSIC = {
   inkBody: '#3B3732',                      // 主文案墨色（暖炭灰）
   gold: '#B8913E',                         // 細線、點綴
   themes: {
-    presence:       { bg: 'classic/presence.jpg',       ink: '#2F6A4F', script: 'Together',   en: 'Companionship' },
-    thoughtfulness: { bg: 'classic/thoughtfulness.jpg', ink: '#AD4458', script: 'Care',       en: 'Thoughtfulness' },
-    encouragement:  { bg: 'classic/encouragement.jpg',  ink: '#2B5A9C', script: 'Encourage',  en: 'Encouragement' },
-    appreciation:   { bg: 'classic/appreciation.jpg',   ink: '#9C6B12', script: 'Appreciate', en: 'Appreciation', area: { cx: 560, textW: 620 } },       // 左側葉片：文字區略右移
-    teamwork:       { bg: 'classic/teamwork.jpg',       ink: '#664A98', script: 'Co-create',  en: 'Togetherness', area: { cx: 590, textW: 560, top: 420, bottom: 990 } }   // 左下植物較寬：文字區右移、略窄、略往上
+    presence:       { bg: 'classic/presence.jpg',       ink: '#2F6A4F', script: 'Together' },
+    thoughtfulness: { bg: 'classic/thoughtfulness.jpg', ink: '#AD4458', script: 'Care' },
+    encouragement:  { bg: 'classic/encouragement.jpg',  ink: '#2B5A9C', script: 'Encourage' },
+    appreciation:   { bg: 'classic/appreciation.jpg',   ink: '#9C6B12', script: 'Appreciate', area: { cx: 560, textW: 620 } },       // 左側葉片：文字區略右移
+    teamwork:       { bg: 'classic/teamwork.jpg',       ink: '#664A98', script: 'Co-create', area: { cx: 590, textW: 560, top: 420, bottom: 990 } }   // 左下植物較寬：文字區右移、略窄、略往上
   },
   // 版面（1080×1440 座標）。文字區避開五張背景的彩色圖形（實測五張共同的淺色區域約 x 200–880、y 400–1080）
   layout: {
     cx: 545, textW: 630,                   // 主文字區：置中，寬 630（左側有植物圖形的背景也不碰到文字）
     top: 440, bottom: 1060,                // 文字群組（收件人→標題→主文案→署名）在此範圍垂直置中
-    tagRight: 862, tagY: 336,              // 右上分類標籤（右緣、中心 y）
     scriptRight: 930, scriptY: 1236        // 右下英文藝術字（右緣、基線附近中心 y）
   },
   type: {
@@ -62,22 +61,13 @@ function ready(style, theme) {
 function preload() { Object.keys(CLASSIC.themes).forEach(t => loadBg(t).catch(() => {})); loadFonts(); }
 
 /* ---------- 文字工具 ---------- */
-function spaced(ctx, str, x, y, spacing, align) {
-  // 字距（canvas letterSpacing 在舊版 Safari 不支援，改為逐字繪製）
-  const chars = Array.from(str), ws = chars.map(c => ctx.measureText(c).width);
-  const total = ws.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
-  let cx = align === 'right' ? x - total : align === 'center' ? x - total / 2 : x;
-  ctx.textAlign = 'left';
-  chars.forEach((c, i) => { ctx.fillText(c, cx, y); cx += ws[i] + spacing; });
-  return total;
-}
 function fitFont(ctx, str, weight, size, min, family, max) {
   let s = size; while (s > min && (ctx.font = `${weight} ${s}px ${family}`, ctx.measureText(str).width > max)) s--;
   return s;
 }
 
 /* ---------- Classic 繪製 ----------
- * o = { theme, lang, title, text, who, sender, tagLabel, wrap(str, max, font) → lines }
+ * o = { theme, lang, title, text, who, sender, wrap(str, max, font) → lines }
  * 回傳 { fs, lines } 供測試記錄。背景須先以 ready() 載入。 */
 function drawClassic(ctx, o, bgImage) {
   const th = CLASSIC.themes[o.theme], L = Object.assign({}, CLASSIC.layout, th.area), T = CLASSIC.type[o.lang] || CLASSIC.type.en, sans = CLASSIC.sans;
@@ -85,19 +75,9 @@ function drawClassic(ctx, o, bgImage) {
   ctx.textBaseline = 'middle';
   ctx.drawImage(bgImage, 0, 0, 1080, 1440);
 
-  // 1) 右上分類標籤：細框膠囊、半透明米白底，確保在背景圖形上也清楚
-  const isZh = o.lang === 'zh-Hant';
-  const tag = isZh ? o.tagLabel : th.en.toUpperCase();
-  ctx.font = `${isZh ? 500 : 600} ${isZh ? 28 : 20}px ${sans}`;
-  const sp = isZh ? 8 : 4.5;
-  const tw = Array.from(tag).reduce((a, c) => a + ctx.measureText(c).width, 0) + sp * (Array.from(tag).length - 1);
-  const ph = 50, pw = tw + 52, px = L.tagRight - pw;
-  ctx.fillStyle = 'rgba(255,251,243,.78)'; ctx.strokeStyle = th.ink; ctx.globalAlpha = 1; ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(px, L.tagY - ph / 2, pw, ph, ph / 2) : ctx.rect(px, L.tagY - ph / 2, pw, ph);
-  ctx.fill(); ctx.globalAlpha = .55; ctx.stroke(); ctx.globalAlpha = 1;
-  ctx.fillStyle = th.ink; spaced(ctx, tag, px + 26, L.tagY + 1, sp, 'left');
+  // 卡面不顯示主題分類標籤（使用者 2026-12-11 決定）
 
-  // 2) 文字群組：收件人 → 情境標題 → 金色短線 → 主文案 → 署名，整組垂直置中
+  // 1) 文字群組：收件人 → 情境標題 → 金色短線 → 主文案 → 署名，整組垂直置中
   const who = (o.who || '').trim(), sender = (o.sender || '').trim();
   const whoSize = who ? fitFont(ctx, who, 400, 32, 22, sans, L.textW) : 0;
   const titleSize = fitFont(ctx, o.title, T.titleWeight, T.title, 24, T.serif, L.textW);
@@ -131,7 +111,7 @@ function drawClassic(ctx, o, bgImage) {
   y += bodyH;
   if (sender) { ctx.font = `400 ${senderSize}px ${sans}`; ctx.fillStyle = CLASSIC.inkBody; ctx.globalAlpha = .82; ctx.fillText('— ' + sender, L.cx, y + gapSender + senderSize / 2); ctx.globalAlpha = 1; }
 
-  // 3) 右下英文藝術字（Great Vibes）
+  // 2) 右下英文藝術字（Great Vibes）
   ctx.font = `${CLASSIC.scriptSize}px ${CLASSIC.script}`; ctx.fillStyle = th.ink; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
   ctx.shadowColor = 'rgba(255,250,240,.85)'; ctx.shadowBlur = 18;
   ctx.fillText(th.script, L.scriptRight, L.scriptY);

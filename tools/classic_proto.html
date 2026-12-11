@@ -62,7 +62,7 @@ window.render = async (id, lang, who, sender) => {
   const bg = await TY_STYLES.loadBg(theme);
   const zh = lang === 'zh-Hant';
   const r = TY_STYLES.drawClassic(ctx, { theme, lang, title: zh ? c.title : c.title_en, text: zh ? c.text : c.text_en,
-    who, sender, tagLabel: c.category, wrap: zh ? wrapZh : wrapEn }, bg);
+    who, sender, wrap: zh ? wrapZh : wrapEn }, bg);
   return `${r.fs}px / ${r.lines.length} lines`;
 };
 </script>
