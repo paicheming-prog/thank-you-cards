@@ -70,7 +70,13 @@ const STR = {
     allCount: n => `顯示全部 ${n} 張卡片。`,
     cardsUpdated: n => `卡片已更新，目前共 ${n} 張。`,
     loadFail: '卡片資料讀取失敗，請檢查網路後重新整理。',
-    cardLangChanged: name => `卡片語言：${name}。`
+    cardLangChanged: name => `卡片語言：${name}。`,
+    style: '卡片風格', styleHint: '兩種風格使用相同的卡片文字，隨時可以切換。',
+    styleSimple: '簡約', styleSimpleDesc: '簡單純粹，讓心意自然呈現。',
+    styleClassic: '經典', styleClassicDesc: '以藝術承載文字，讓每一份感謝值得收藏。',
+    styleBtn: name => `卡片風格・${name}`, styleChanged: name => `已換成「${name}」風格。`,
+    styleIntro: '新功能：經典卡片風格', styleIntroBtn: '看看',
+    classicFail: '經典風格的背景載入失敗，暫時以簡約風格顯示，請連上網路後再試一次。'
   },
   en: {
     htmlLang: 'en',
@@ -124,7 +130,13 @@ const STR = {
     allCount: n => `Showing all ${n} cards.`,
     cardsUpdated: n => `Cards updated. ${n} cards available.`,
     loadFail: "Couldn't load the cards. Please check your connection and reload.",
-    cardLangChanged: name => `Card language: ${name}.`
+    cardLangChanged: name => `Card language: ${name}.`,
+    style: 'Card Style', styleHint: 'Both styles use the same card text. You can switch anytime.',
+    styleSimple: 'Simple', styleSimpleDesc: 'Simple, timeless, and heartfelt.',
+    styleClassic: 'Classic', styleClassicDesc: 'Artfully designed, thoughtfully expressed.',
+    styleBtn: name => `Card style · ${name}`, styleChanged: name => `Card style: ${name}.`,
+    styleIntro: 'New: Classic card style', styleIntroBtn: 'Take a look',
+    classicFail: "Couldn't load the Classic background, so the Simple style is shown. Please connect to the internet and try again."
   }
 };
 

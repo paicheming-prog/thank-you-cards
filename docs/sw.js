@@ -1,9 +1,9 @@
 // Service worker：離線使用 + 版本更新。修改網站程式時，請同步修改 VERSION（與 config.js 的 version 相同）。
-const VERSION = '3.5.5';
+const VERSION = '3.6.0';
 const CACHE = 'ty-shell-' + VERSION;
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'i18n.js', 'config.js', 'cards.json', 'manifest.webmanifest',
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'i18n.js', 'card-styles.js', 'config.js', 'cards.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/maskable-512.png',
-  'icons/favicon-32.png', 'icons/favicon-16.png', 'favicon.ico'];
+  'icons/favicon-32.png', 'icons/favicon-16.png', 'favicon.ico', 'fonts/GreatVibes-Regular.ttf'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))));
