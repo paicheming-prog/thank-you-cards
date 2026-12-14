@@ -116,8 +116,8 @@ thank you,gratitude,appreciation,card,kind words,greeting,note,family,friend,cow
 
 ---
 
-## 三、桌面圖示下方的英文名稱（選擇性，要改程式）
-目前 iPhone 桌面圖示下方顯示「謝謝你，真好。」。英文手機也想顯示英文的話，要在 1.1 程式裡加設定，名稱最好 12 個字元內，否則會被截斷：
-- `Glad You're…`（直接用 Glad You're Here，會被截斷）
-- `Thank You`
-- `Glad Cards`
+## 三、桌面圖示下方的名稱（2026-12-14 決定，已加入 1.1 程式）
+- iPhone 語言是中文 → 「謝謝你真好」（不變）
+- iPhone 語言是英文（或英文排在其他語言前面）→ 「**Glad U here**」
+- 已放在 App 分支 `feature/classic-ios-app`（`app/ios/App/App/en.lproj`、`zh-Hant.lproj` 的 InfoPlist.strings）。
+- 商店頁的名稱仍是 Glad You're Here（商店頁和桌面名稱是分開的）。
