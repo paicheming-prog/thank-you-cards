@@ -28,8 +28,8 @@ const CLASSIC = {
     scriptRight: 930, scriptY: 1236        // 右下英文藝術字（右緣、基線附近中心 y）
   },
   type: {
-    'zh-Hant': { serif: '"Noto Serif TC","Songti TC","PMingLiU",serif', titleWeight: 600, title: 38, body: 46, keepMin: 38, bodyMin: 30, lh: 1.75 },
-    en:        { serif: 'Georgia,"Times New Roman","Noto Serif",serif', titleWeight: 400, title: 38, body: 46, keepMin: 36, bodyMin: 30, lh: 1.5 }
+    'zh-Hant': { serif: '"Noto Serif TC","Songti TC","PMingLiU",serif', titleWeight: 600, title: 54, body: 46, keepMin: 38, bodyMin: 30, lh: 1.75 },
+    en:        { serif: 'Georgia,"Times New Roman","Noto Serif",serif', titleWeight: 400, title: 54, body: 46, keepMin: 36, bodyMin: 30, lh: 1.5 }
   },
   sans: '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif',
   script: '"Great Vibes"', scriptSize: 92
@@ -70,6 +70,8 @@ function sizeType(T, size) {
   if (T.titleMin) t.titleMin = Math.round(T.titleMin * Math.min(ts, 1));
   if (sz.body === 's') { t.body = Math.round(T.body * .8); t.keepMin = Math.round(T.keepMin * .8); t.bodyMin = Math.round(T.bodyMin * .8); }
   if (sz.body === 'l') { t.body = Math.round(T.body * 1.15); t.keepMin = Math.round(T.body * 1.06); t.lh = Math.max(1.4, T.lh * .9); }   // 大字：行距略收，讓字能放大
+  // 標題一定比內文大（使用者 2026-12-15 決定）：至少是內文起始字級的 1.08 倍
+  t.title = Math.max(t.title, Math.round(t.body * 1.08));
   return t;
 }
 // 大字若因空間不足反而比原設計小，就改用原設計（大字永遠不會比中字小）
