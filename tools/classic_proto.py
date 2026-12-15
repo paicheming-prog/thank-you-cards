@@ -57,7 +57,7 @@ def main():
             if len(sys.argv) > 1 and sys.argv[1] == 'all':     # 全部卡片 × 中英文：只回報字級與是否壓到圖形
                 import json, collections
                 ids = [c['id'] for c in json.loads((ROOT / 'docs' / 'cards.json').read_text(encoding='utf-8'))['cards'] if c.get('enabled', True)]
-                tmp = OUT / '_tmp.png'; bad = []; sizes = collections.Counter()
+                tmp = Path(__import__('tempfile').gettempdir()) / 'ty_classic_tmp.png'; bad = []; sizes = collections.Counter()
                 for cid in ids:
                     for lang, who, sender in (('zh-Hant', '親愛的媽媽', '永遠愛你的小寶'), ('en', 'Dear Sam', 'With love, Alex')):
                         info = pg.evaluate('([a,b,c,d]) => render(a,b,c,d)', [cid, lang, who, sender])
