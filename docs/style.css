@@ -79,6 +79,8 @@ html.native .sheet{padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px 
 @font-face{font-family:"Great Vibes";src:url("fonts/GreatVibes-Regular.ttf") format("truetype");font-display:swap}
 .style-btn{background:transparent;color:#3e6659;border:1px solid #d6ddd5;margin-top:10px;font-weight:600}
 .preview>.style-btn{width:100%;max-width:410px}
+.style-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:410px;margin:0 auto}
+.style-row .style-btn{width:100%;padding-left:8px;padding-right:8px}
 .style-intro{display:flex;align-items:center;gap:8px;width:100%;max-width:410px;margin:10px auto 0;padding:8px 8px 8px 14px;background:#f2f6f2;border:1px solid #dfe8e1;border-radius:12px;font-size:14px;color:#3e6659;text-align:left}
 .style-intro[hidden]{display:none}
 .style-intro span{flex:1}
@@ -106,5 +108,6 @@ html.native .sheet{padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px 
 .size-row output{text-align:right;font-weight:400;color:#6b7770;font-variant-numeric:tabular-nums}
 .sz-note{font-size:13px;color:#8a6a2c;min-height:0;margin:6px 0 0}
 .sz-note:empty{display:none}
-.sz-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.sz-actions{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin:12px 0}
+.sz-actions button[hidden]{display:none}
 .sz-actions button:disabled{opacity:.45}
