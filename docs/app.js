@@ -614,7 +614,11 @@ function sizeNote() {
 }
 function setSizeVal(part, v) {
   v = LAY.clampSize(part, +v);
-  sizes = Object.assign({}, sizes, { [style]: Object.assign({}, sizes[style], { [part]: v }) });
+  const next = Object.assign({}, sizes[style], { [part]: v });
+  // 標題一律比內文大（至少 4px）：拉動其中一條時，另一條跟著移動（畫面上看得到，不偷偷改）
+  const t = next.title || sizeOf(style, 'title'), b = next.body || sizeOf(style, 'body');
+  if (t < b + 4) { if (part === 'body') next.title = LAY.clampSize('title', b + 4); else next.body = LAY.clampSize('body', t - 4); }
+  sizes = Object.assign({}, sizes, { [style]: next });
   store.set(SIZE_KEY, sizes);
   draw(); renderSizePanel(); renderStylePick();
 }
