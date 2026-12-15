@@ -54,7 +54,8 @@ await build({
   outfile: join(www, 'native.js'),
   bundle: true, format: 'iife', target: ['safari16'], minify: true, legalComments: 'none'
 });
-for (const f of ['index.html', 'app.js', 'i18n.js', 'config.js', 'cards.json', 'native.js', 'privacy.html', 'support.html'])
+for (const f of ['index.html', 'app.js', 'i18n.js', 'card-layout.js', 'card-styles.js', 'config.js', 'cards.json', 'native.js', 'privacy.html', 'support.html',
+                 'classic/presence.jpg', 'classic/thoughtfulness.jpg', 'classic/encouragement.jpg', 'classic/appreciation.jpg', 'classic/teamwork.jpg', 'fonts/GreatVibes-Regular.ttf'])
   if (!existsSync(join(www, f))) throw new Error('www 缺少 ' + f);
 
 // 4) 檢查：App 內不得留有遠端資料來源或網站專用功能

@@ -53,6 +53,13 @@ with sync_playwright() as p:
     pg.click('#ss-done'); pg.wait_for_timeout(300)
     r['stylePref'] = pg.evaluate("window.__prefs['ty.style.v1']")
     r['classicLayout'] = pg.evaluate("document.getElementById('card').dataset.layout")
+    # V3.7：卡面文字大小滑桿（經典），設定存到原生 Preferences
+    pg.click('#style-btn'); pg.wait_for_timeout(500); pg.click('#sz-open'); pg.wait_for_timeout(500)
+    pg.evaluate("(() => { const s = document.getElementById('sz-body'); s.value = 52; s.dispatchEvent(new Event('input')); })()"); pg.wait_for_timeout(500)
+    pg.screenshot(path=str(out / 'app_text_size.png'))
+    pg.click('#ss-done'); pg.wait_for_timeout(300)
+    r['textSizePref'] = pg.evaluate("window.__prefs['ty.textSize.v2']")
+    r['textSizeLayout'] = pg.evaluate("document.getElementById('card').dataset.layout")
     r['langPref'] = pg.evaluate("window.__prefs['ty.lang.v1']")
     r['native'] = pg.evaluate('!!window.TY_NATIVE && window.TY_NATIVE.platform')
     r['htmlClass'] = pg.evaluate('document.documentElement.className')
@@ -77,6 +84,7 @@ with sync_playwright() as p:
     # 重開 App（清掉 localStorage，模擬 iOS 清除 WebView 資料）→ 收藏應從 Preferences 還原
     pg.evaluate('localStorage.clear()'); pg.reload(wait_until='networkidle'); pg.wait_for_timeout(1500)
     r['favAfterRestore'] = pg.inner_text('#fav')
+    r['textSizeAfterRestore'] = pg.evaluate("document.getElementById('card').dataset.layout")
     r['styleAfterRestore'] = [pg.inner_text('#style-btn'), pg.evaluate("document.getElementById('card').dataset.layout")]
     r['remindAfterRestore'] = pg.evaluate("[document.getElementById('remind-on').checked, document.getElementById('remind-time').value]")
     r['welcomeAfterRestore'] = pg.is_visible('#welcome')
