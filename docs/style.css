@@ -94,3 +94,12 @@ html.native .sheet{padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px 
 .style-opt[aria-checked="true"]{border-color:#82aba3;box-shadow:0 0 0 1px #82aba3}
 .style-opt[aria-checked="true"] .so-name::after{content:" ✓";color:#50766b}
 .style-box #ss-done{width:100%}
+
+/* ===== V3.7 卡面文字大小（在卡片風格視窗內）===== */
+.size-box{border-top:1px solid #e3e6dc;padding-top:12px;margin-bottom:16px}
+.size-title{font-size:14px;font-weight:650;margin:0 0 8px}
+.size-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-size:14px}
+.size-seg{display:flex;border:1px solid #d6ddd5;border-radius:10px;overflow:hidden;flex:none}
+.size-seg button{background:#fffefa;color:#3e6659;border:0;border-radius:0;padding:8px 18px;font-size:15px;font-weight:600;min-width:52px}
+.size-seg button+button{border-left:1px solid #d6ddd5}
+.size-seg button[aria-checked="true"]{background:#50766b;color:#fff}

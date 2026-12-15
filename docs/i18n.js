@@ -75,6 +75,7 @@ const STR = {
     styleSimple: '簡約', styleSimpleDesc: '簡單純粹，讓心意自然呈現。',
     styleClassic: '經典', styleClassicDesc: '以藝術承載文字，讓每一份感謝值得收藏。',
     styleBtn: name => `卡片風格・${name}`, styleChanged: name => `已換成「${name}」風格。`,
+    textSize: '卡面文字大小', titleSize: '標題', bodySize: '內文', sizeS: '小', sizeM: '中', sizeL: '大',
     styleIntro: '新功能：經典卡片風格', styleIntroBtn: '看看',
     classicFail: '經典風格的背景載入失敗，暫時以簡約風格顯示，請連上網路後再試一次。'
   },
@@ -135,6 +136,7 @@ const STR = {
     styleSimple: 'Simple', styleSimpleDesc: 'Simple, timeless, and heartfelt.',
     styleClassic: 'Classic', styleClassicDesc: 'Artfully designed, thoughtfully expressed.',
     styleBtn: name => `Card style · ${name}`, styleChanged: name => `Card style: ${name}.`,
+    textSize: 'Text size on card', titleSize: 'Title', bodySize: 'Message', sizeS: 'S', sizeM: 'M', sizeL: 'L',
     styleIntro: 'New: Classic card style', styleIntroBtn: 'Take a look',
     classicFail: "Couldn't load the Classic background, so the Simple style is shown. Please connect to the internet and try again."
   }

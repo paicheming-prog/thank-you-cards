@@ -60,6 +60,21 @@ function ready(style, theme) {
 }
 function preload() { Object.keys(CLASSIC.themes).forEach(t => loadBg(t).catch(() => {})); loadFonts(); }
 
+/* ---------- 卡面文字大小（標題、內文各自 小／中／大；中＝原本設計） ---------- */
+const SIZES = ['s', 'm', 'l'], SIZE_KEY = 'ty.textSize.v1';
+const TITLE_SCALE = { s: .85, m: 1, l: 1.2 };
+// 依使用者設定調整字級範圍。大字：至少比原設計大約 6%，原本分行放不下時才重新均衡換行
+function sizeType(T, size) {
+  const sz = size || {}, t = Object.assign({}, T), ts = TITLE_SCALE[sz.title] || 1;
+  t.title = Math.round(T.title * ts);
+  if (T.titleMin) t.titleMin = Math.round(T.titleMin * Math.min(ts, 1));
+  if (sz.body === 's') { t.body = Math.round(T.body * .8); t.keepMin = Math.round(T.keepMin * .8); t.bodyMin = Math.round(T.bodyMin * .8); }
+  if (sz.body === 'l') { t.body = Math.round(T.body * 1.15); t.keepMin = Math.round(T.body * 1.06); t.lh = Math.max(1.4, T.lh * .9); }   // 大字：行距略收，讓字能放大
+  return t;
+}
+// 大字若因空間不足反而比原設計小，就改用原設計（大字永遠不會比中字小）
+function pickLarge(size, large, medium) { return size && size.body === 'l' && medium.fs >= large.fs ? medium : large; }
+
 /* ---------- 文字工具 ---------- */
 function fitFont(ctx, str, weight, size, min, family, max) {
   let s = size; while (s > min && (ctx.font = `${weight} ${s}px ${family}`, ctx.measureText(str).width > max)) s--;
@@ -70,7 +85,7 @@ function fitFont(ctx, str, weight, size, min, family, max) {
  * o = { theme, lang, title, text, who, sender, wrap(str, max, font) → lines }
  * 回傳 { fs, lines } 供測試記錄。背景須先以 ready() 載入。 */
 function drawClassic(ctx, o, bgImage) {
-  const th = CLASSIC.themes[o.theme], L = Object.assign({}, CLASSIC.layout, th.area), T = CLASSIC.type[o.lang] || CLASSIC.type.en, sans = CLASSIC.sans;
+  const th = CLASSIC.themes[o.theme], L = Object.assign({}, CLASSIC.layout, th.area), T0 = CLASSIC.type[o.lang] || CLASSIC.type.en, T = sizeType(T0, o.size), sans = CLASSIC.sans;
   ctx.save();
   ctx.textBaseline = 'middle';
   ctx.drawImage(bgImage, 0, 0, 1080, 1440);
@@ -87,14 +102,15 @@ function drawClassic(ctx, o, bgImage) {
   const room = L.bottom - L.top - fixed;
   // 主文案：先保留原本分行並在 body→keepMin 間縮小；放不下才自動換行（不低於 bodyMin）
   const want = o.text.split('\n').length;
-  let fs, lines;
-  for (fs = T.body; fs >= T.keepMin; fs--) {
-    lines = o.wrap(o.text, L.textW, `${fs}px ${T.serif}`);
-    if (lines.length === want && lines.length * fs * T.lh <= room) break;
-  }
-  if (fs < T.keepMin) {
-    for (fs = T.body; ; fs--) { lines = o.wrap(o.text, L.textW, `${fs}px ${T.serif}`); if (lines.length * fs * T.lh <= room || fs <= T.bodyMin) break; }
-  }
+  const fit = U => {
+    let fs, lines;
+    for (fs = U.body; fs >= U.keepMin; fs--) {
+      lines = o.wrap(o.text, L.textW, `${fs}px ${U.serif}`);
+      if (lines.length === want && lines.length * fs * U.lh <= room) return { fs, lines };
+    }
+    for (fs = U.body; ; fs--) { lines = o.wrap(o.text, L.textW, `${fs}px ${U.serif}`); if (lines.length * fs * U.lh <= room || fs <= U.bodyMin) return { fs, lines }; }
+  };
+  const { fs, lines } = pickLarge(o.size, fit(T), o.size && o.size.body === 'l' ? fit(T0) : { fs: 0 });
   const lh = fs * T.lh, bodyH = (lines.length - 1) * lh + fs;
   const total = fixed + bodyH;
   let y = L.top + (L.bottom - L.top - total) / 2;
@@ -120,6 +136,6 @@ function drawClassic(ctx, o, bgImage) {
   return { fs, lines };
 }
 
-window.TY_STYLES = { STYLES, STYLE_KEY, CLASSIC, ready, preload, loadBg, drawClassic,
+window.TY_STYLES = { STYLES, STYLE_KEY, SIZES, SIZE_KEY, sizeType, pickLarge, CLASSIC, ready, preload, loadBg, drawClassic,
   supported: s => STYLES.includes(s) };
 })();

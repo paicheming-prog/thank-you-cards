@@ -55,6 +55,8 @@ let fav = new Set(store.get(LS.fav, []));
 let recent = store.get(LS.recent, []);
 // 卡片風格（simple 簡約＝原有設計、classic 經典）：沒有設定時一律簡約，既有使用者外觀不變
 const STY = window.TY_STYLES;
+const readSize = () => { const v = store.get(STY.SIZE_KEY, null) || {}; return { title: STY.SIZES.includes(v.title) ? v.title : 'm', body: STY.SIZES.includes(v.body) ? v.body : 'm' }; };
+let size = readSize();
 const readStyle = () => { const v = store.get(STY.STYLE_KEY, null); return STY.supported(v) ? v : 'simple'; };
 let style = readStyle();
 let drawn = Promise.resolve();   // 目前卡面繪製完成（經典風格需先載入背景）；分享、儲存前會等它
@@ -238,7 +240,7 @@ function apply(result, source, updated) {
 async function init() {
   $('ver').textContent = 'V' + VERSION;
   if (NATIVE) {
-    await NATIVE.ready; fav = new Set(store.get(LS.fav, [])); recent = store.get(LS.recent, []); lang = I18N.load() || lang; style = readStyle();
+    await NATIVE.ready; fav = new Set(store.get(LS.fav, [])); recent = store.get(LS.recent, []); lang = I18N.load() || lang; style = readStyle(); size = readSize();
     if (I18N.load()) document.documentElement.classList.remove('first-run');   // 語言設定由原生端還原後才讀到
   }
   applyUI();
@@ -455,12 +457,12 @@ function finish(rev) {
 }
 function paintClassic(card, L, who, sender, bg) {
   const T = typeFor(L), c = tx(card, L);
-  const r = STY.drawClassic(ctx, { theme: card.theme, lang: L, title: c.title, text: c.text, who, sender, wrap: T.wrap }, bg);
+  const r = STY.drawClassic(ctx, { theme: card.theme, lang: L, title: c.title, text: c.text, who, sender, wrap: T.wrap, size }, bg);
   if (ctx === mainCtx) canvas.dataset.layout = `classic/${r.fs}/${r.lines.length}`;   // 測試用
 }
 // Simple（簡約）：原有 V2.0 版型，內容與 V3.5 完全相同
 function paintSimple(card, L, who, sender) {
-  const T = typeFor(L), c = tx(card, L);
+  const T0 = typeFor(L), T = STY.sizeType(T0, size), c = tx(card, L);
   const [border, paper] = PALETTE[card.theme];
   ctx.fillStyle = border; ctx.fillRect(0, 0, 1080, 1440); rr(54, 54, 972, 1332, 30, paper);
   ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.strokeRect(85, 85, 910, 1270); ctx.globalAlpha = .45; ctx.strokeRect(94, 94, 892, 1252); ctx.globalAlpha = 1;
@@ -477,7 +479,7 @@ function paintSimple(card, L, who, sender) {
   // 收件人（選填，自行填寫）：沿用 V2.0 位置與字級（34px、y=520，內文區上緣改為 585）
   if (who) { let z = 34; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(who).width > 780)) z--; text(who, 540, 520, `${z}px ${sans}`, ink); }
   const top = who ? 585 : 535, bottom = 1110;
-  const { fs, lines } = layoutBody(c.text, T, top, bottom), lh = fs * T.lh;
+  const { fs, lines } = STY.pickLarge(size, layoutBody(c.text, T, top, bottom), size.body === 'l' ? layoutBody(c.text, T0, top, bottom) : { fs: 0 }), lh = fs * T.lh;
   if (ctx === mainCtx) canvas.dataset.layout = `${fs}/${lines.length}/${hs}`;   // 測試用：內文字級／行數／標題字級
   let y = (top + bottom - (lines.length - 1) * lh) / 2; lines.forEach(l => { text(l, 540, y, `${fs}px ${T.serif}`, ink); y += lh; });
   if (sender) { let z = 32; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(sender).width > 780)) z--; text(sender, 540, 1190, `${z}px ${sans}`, ink); }
@@ -633,6 +635,13 @@ async function paintPreview(cv, st) {
 }
 function renderStylePick() {
   document.querySelectorAll('.style-opt').forEach(b => b.setAttribute('aria-checked', b.dataset.style === style));
+  document.querySelectorAll('.size-seg button').forEach(b => b.setAttribute('aria-checked', size[b.parentNode.dataset.part] === b.dataset.v));
+}
+// 文字大小：標題、內文各自 小／中／大，卡面與兩張預覽立即更新；設定存在裝置上
+function setSize(part, v) {
+  if (!STY.SIZES.includes(v) || size[part] === v) return;
+  size = Object.assign({}, size, { [part]: v }); store.set(STY.SIZE_KEY, size); renderStylePick();
+  draw(); for (const st of STY.STYLES) paintPreview($('ss-cv-' + st), st);
 }
 function openStyleSheet(first) {
   onboarding = !!first;
@@ -681,6 +690,7 @@ function showCheck() {
 /* /WEB-ONLY */
 
 /* ---------- 事件 ---------- */
+document.querySelectorAll('.size-seg button').forEach(b => { b.onclick = () => setSize(b.parentNode.dataset.part, b.dataset.v); });
 $('theme').onchange = () => setList($('theme').value);
 $('prev').onclick = () => { show(pos - 1); status(''); };
 $('next').onclick = () => { show(pos + 1); status(''); };
@@ -757,6 +767,17 @@ if (!NATIVE && 'serviceWorker' in navigator && location.protocol !== 'file:') {
 /* /WEB-ONLY */
 
 // 第一次使用（或從舊版更新、還沒選過語言）：先顯示歡迎與語言選擇；既有收藏與紀錄不受影響
+/* WEB-ONLY */
+// 維護用（網址加 ?test）：讓 tools/ 的測試程式直接指定卡片、語言、風格、文字大小繪製卡面
+if (/[?&]test\b/.test(location.search)) window.TY_TEST = {
+  count: () => cards.length, ids: L => cards.filter(c => c.t[L]).map(c => c.id),
+  async render(id, L, st, sz, who, sender) {
+    lang = Object.assign({}, lang, { card: L }); style = st; size = sz; current = cards.find(c => c.id === id);
+    $('who').value = who || ''; $('sender').value = sender || ''; draw(); await drawn;
+    return [canvas.toDataURL('image/png'), canvas.dataset.layout];
+  }
+};
+/* /WEB-ONLY */
 if (!I18N.load() && !NATIVE) showWelcome();
 const booted = init();
 booted.then(() => { if (NATIVE && !I18N.load()) showWelcome(); else maybeStyleIntro(); });
