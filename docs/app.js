@@ -635,7 +635,7 @@ function openStyleSheet(first) {
   $('ss-done').textContent = first ? S.start : S.done;
   $('style-intro').hidden = true;
   STY.preload();
-  $('ss-main').hidden = false; $('ss-size').hidden = true;
+  $('ss-main').hidden = false; $('ss-size').hidden = true; $('sz-back').hidden = false;
   for (const st of STY.STYLES) paintPreview($('ss-cv-' + st), st);
   renderStylePick();
   $('stylesheet').hidden = false;
@@ -708,6 +708,8 @@ $('audience').onchange = () => {
 $('lang-btn').onclick = openLangSheet;
 $('ls-done').onclick = () => { $('langsheet').hidden = true; };
 $('style-btn').onclick = () => openStyleSheet(false);
+// 主畫面「文字大小」：直接打開文字大小頁（不必先進卡片風格）
+$('size-btn').onclick = () => { openStyleSheet(false); showSizePanel(true); $('sz-back').hidden = true; };
 document.querySelectorAll('.style-opt').forEach(b => { b.onclick = () => setStyle(b.dataset.style); });
 $('ss-done').onclick = closeStyleSheet;
 $('stylesheet').addEventListener('click', e => { if (e.target === $('stylesheet')) closeStyleSheet(); });
