@@ -32,7 +32,8 @@ const RECENT_MAX = 30;
 // App（iOS）版才有的原生功能轉接（app/src/native.js）；網站上為 null，行為不變
 const NATIVE = window.TY_NATIVE || null;
 const $ = s => document.getElementById(s);
-const canvas = $('card'), ctx = canvas.getContext('2d');
+const canvas = $('card'), mainCtx = canvas.getContext('2d');
+let ctx = mainCtx;          // 繪圖目標：平常是卡片 canvas；畫風格預覽時暫時換成預覽用 canvas
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (NATIVE) NATIVE.persist(k, v); }
@@ -52,6 +53,21 @@ let current = null;
 let file = null, revision = 0;
 let fav = new Set(store.get(LS.fav, []));
 let recent = store.get(LS.recent, []);
+// 卡片風格（simple 簡約＝原有設計、classic 經典）：沒有設定時一律簡約，既有使用者外觀不變
+const STY = window.TY_STYLES;
+const LAY = window.TY_LAYOUT;
+// 卡面字級（標題 44–84、內文 36–68，每次 2px）：簡約、經典分開儲存；null＝該風格的推薦字級
+const SIZE_KEY = 'ty.textSize.v2';
+const readSizes = () => {
+  const v = store.get(SIZE_KEY, null) || {};
+  const one = x => ({ title: x && x.title ? LAY.clampSize('title', x.title) : null, body: x && x.body ? LAY.clampSize('body', x.body) : null });
+  return { simple: one(v.simple), classic: one(v.classic) };
+};
+let sizes = readSizes();
+let lastLayout = null;                 // 目前卡面的實際字級（放不下而縮小時用來提示）
+const readStyle = () => { const v = store.get(STY.STYLE_KEY, null); return STY.supported(v) ? v : 'simple'; };
+let style = readStyle();
+let drawn = Promise.resolve();   // 目前卡面繪製完成（經典風格需先載入背景）；分享、儲存前會等它
 
 /* ---------- 介面語言 ---------- */
 function applyUI() {
@@ -67,6 +83,7 @@ function applyUI() {
   a.innerHTML = ''; a.add(new Option(S.anyone, ''));
   for (const c of AUD_CODES) a.add(new Option(S.aud[c], c));
   a.value = prev;
+  updateStyleButton();
 }
 const tx = (c, l = lang.card) => c.t[l];                 // 卡片在某語言的文案（沒有則 undefined）
 const audOf = (c, l = lang.card) => (c.aud[l] && c.aud[l].length ? c.aud[l] : c.audiences);
@@ -231,7 +248,7 @@ function apply(result, source, updated) {
 async function init() {
   $('ver').textContent = 'V' + VERSION;
   if (NATIVE) {
-    await NATIVE.ready; fav = new Set(store.get(LS.fav, [])); recent = store.get(LS.recent, []); lang = I18N.load() || lang;
+    await NATIVE.ready; fav = new Set(store.get(LS.fav, [])); recent = store.get(LS.recent, []); lang = I18N.load() || lang; style = readStyle(); sizes = readSizes();
     if (I18N.load()) document.documentElement.classList.remove('first-run');   // 語言設定由原生端還原後才讀到
   }
   applyUI();
@@ -352,111 +369,84 @@ function drawRandom() {
   status(reshuffled && hadDeck ? S.reshuffled : '');
 }
 
-/* ---------- 卡面繪製（與 V2.0 相同的版型） ---------- */
-// 中文換行：每一行（文案中的手動分行）若放不下，就切成寬度相近的幾段；
-// 不讓「，。、！？」等標點出現在行首，也不讓最後一段只剩 1–2 個字。
-const NO_START = '，。、！？；：,.!?;:」』）》〉…—～';
-const PUNCT_BREAK = '，、。！？；：';
-function wrapZh(str, max, font) {
-  ctx.font = font;
-  const W = s => ctx.measureText(s).width;
-  const out = [];
-  for (const part of str.split('\n')) {
-    const ch = Array.from(part);
-    if (W(part) <= max) { out.push(part); continue; }
-    for (let n = Math.ceil(W(part) / max); n <= ch.length; n++) {
-      const segs = []; let start = 0, ok = true;
-      for (let k = 1; k < n && ok; k++) {
-        const ideal = start + (ch.length - start) / (n - k + 1);
-        let best = -1, bestScore = Infinity;
-        for (let b = start + 2; b <= ch.length - 2; b++) {
-          if (W(ch.slice(start, b).join('')) > max) break;
-          if (NO_START.includes(ch[b])) continue;
-          const score = Math.abs(b - ideal) - (PUNCT_BREAK.includes(ch[b - 1]) ? 1.5 : 0);
-          if (score < bestScore) { bestScore = score; best = b; }
-        }
-        if (best < 0) ok = false; else { segs.push(ch.slice(start, best).join('')); start = best; }
-      }
-      const rest = ch.slice(start).join('');
-      if (ok && W(rest) <= max && Array.from(rest.replace(/[，。、！？；：]/g, '')).length >= 3) { out.push(...segs, rest); break; }
-      if (n === ch.length) { let line = ''; for (const c of ch) { if (line && W(line + c) > max) { out.push(line); line = c; } else line += c; } out.push(line); } // 保底：逐字換行
-    }
-  }
-  return out;
-}
-// 英文換行：以完整單字為單位，均衡斷行（各行長度接近），最後一行不只剩一個單字
-function wrapEn(str, max, font) {
-  ctx.font = font;
-  const W = s => ctx.measureText(s).width;
-  const out = [];
-  for (const part of str.split('\n')) {
-    if (W(part) <= max) { out.push(part); continue; }
-    const words = part.split(/\s+/);
-    const greedy = w => { const ls = []; let line = ''; for (const wd of words) { const t = line ? line + ' ' + wd : wd; if (line && W(t) > w) { ls.push(line); line = wd; } else line = t; } ls.push(line); return ls; };
-    const n = greedy(max).length;
-    let lo = max * 0.5, hi = max;                           // 找出仍維持 n 行的最窄寬度 → 各行長度最平均
-    for (let k = 0; k < 14; k++) { const mid = (lo + hi) / 2; if (greedy(mid).length > n) lo = mid; else hi = mid; }
-    let ls = greedy(hi);
-    if (ls.length > 1 && !/\s/.test(ls[ls.length - 1])) {    // 避免最後一行只剩一個單字
-      const prev = ls[ls.length - 2].split(' ');
-      if (prev.length > 2) { const moved = prev.pop(); ls[ls.length - 2] = prev.join(' '); ls[ls.length - 1] = moved + ' ' + ls[ls.length - 1]; }
-    }
-    for (let i = 0; i < ls.length - 1; i++) {                // 行尾不留單一字母的字（I、a），移到下一行開頭
-      const ws = ls[i].split(' '), last = ws[ws.length - 1];
-      if (ws.length > 2 && /^[AaI]$/.test(last) && W(last + ' ' + ls[i + 1]) <= max) { ws.pop(); ls[i] = ws.join(' '); ls[i + 1] = last + ' ' + ls[i + 1]; }
-    }
-    if (ls.some(l => W(l) > max)) ls = greedy(max);
-    out.push(...ls);
-  }
-  return out;
-}
+/* ---------- 卡面繪製 ---------- */
+// 換行與字級計算在 card-layout.js（簡約、經典共用；依實際字寬與語意斷句，見該檔說明）
+const wrapZh = (str, max, font) => LAY.wrapZh(ctx, str, max, font);
+const wrapEn = (str, max, font) => LAY.wrapEn(ctx, str, max, font);
 const sans = '"PingFang TC","Microsoft JhengHei",sans-serif';
 // 各語言卡面排版規則（卡片尺寸、色彩、元素位置共用；只有字體、字級範圍、行高、換行方式不同）
 const TYPE = {
   'zh-Hant': { serif: '"Noto Serif TC","Songti TC","PMingLiU",serif', titleWeight: 600, title: 58, titleMin: 27,
-               body: 54, keepMin: 43, bodyMin: 20, lh: 1.53, wrap: wrapZh },
+               body: 54, lh: 1.53, titleLh: 1.25, wrap: wrapZh },
   en: { serif: 'Georgia,"Times New Roman","Noto Serif",serif', titleWeight: 400, title: 60, titleMin: 34,
-        body: 50, keepMin: 40, bodyMin: 34, lh: 1.42, wrap: wrapEn }
+        body: 50, lh: 1.42, titleLh: 1.2, wrap: wrapEn }
 };
 const typeFor = l => TYPE[l] || TYPE.en;
 function text(t, x, y, font, color) { ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y); }
 function rr(x, y, w, h, r, color) { ctx.fillStyle = color; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); } ctx.fill(); }
-// 卡面文字配置：先在 body→keepMin 間縮小、保持文案原本的分行；放不下才自動換行（不低於 bodyMin，不無限縮小）
-function layoutBody(msg, T, top, bottom) {
-  const want = msg.split('\n').length;
-  for (let f = T.body; f >= T.keepMin; f--) { const l = T.wrap(msg, 790, `${f}px ${T.serif}`); if (l.length === want && l.length * f * T.lh <= bottom - top) return { fs: f, lines: l }; }
-  let fs = T.body, lines;
-  do { lines = T.wrap(msg, 790, `${fs}px ${T.serif}`); if (lines.length * fs * T.lh <= bottom - top || fs <= T.bodyMin) break; fs--; } while (true);
-  return { fs, lines };
-}
+// 推薦字級（恢復預設用）與目前使用的字級
+const recommended = (st, L) => st === 'classic' ? (STY.CLASSIC.type[L] || STY.CLASSIC.type.en) : typeFor(L);
+const sizeOf = (st, part, L = lang.card) => sizes[st][part] || recommended(st, L)[part];
 function draw() {
   if (!current) return;
   const rev = ++revision; file = null;
-  const L = lang.card, T = typeFor(L), c = tx(current, L);
-  const [border, paper] = PALETTE[current.theme];
+  const who = $('who').value.trim(), sender = $('sender').value.trim();
+  updateStyleButton();
+  if (style === 'classic') {
+    drawn = STY.ready('classic', current.theme)
+      .then(([bg]) => { if (rev === revision) { paintClassic(current, lang.card, who, sender, bg); finish(rev); } })
+      .catch(e => { console.warn(e); if (rev === revision) { paintSimple(current, lang.card, who, sender); finish(rev); status(S.classicFail); } });
+    return;
+  }
+  paintSimple(current, lang.card, who, sender); finish(rev); drawn = Promise.resolve();
+}
+function finish(rev) {
+  $('size-note').textContent = lastLayout && lastLayout.reduced ? S.sizeReduced(lastLayout.ts, lastLayout.fs) : '';
+  // 預先產生 PNG，讓 iPhone 在點「分享」的當下就能直接分享（避免使用者手勢逾時）
+  canvas.toBlob(b => { if (b && rev === revision) file = new File([b], filename(), { type: 'image/png' }); }, 'image/png');
+}
+function paintClassic(card, L, who, sender, bg) {
+  const c = tx(card, L);
+  const r = STY.drawClassic(ctx, { theme: card.theme, lang: L, title: c.title, text: c.text, who, sender,
+    titleSize: sizeOf('classic', 'title', L), bodySize: sizeOf('classic', 'body', L) }, bg);
+  if (ctx === mainCtx) { canvas.dataset.layout = `classic/${r.fs}/${r.lines.length}/${r.ts}`; lastLayout = r; }   // 測試用＋縮小提示
+}
+// Simple（簡約）：V2.0 版型與配色；V3.7 起文字依實際高度排列
+//   標題中心約在卡片高度 18%（y≈262）→ 分隔線 → 植物插畫 → 收件人 → 內文（區塊中心約 55%，y≈795）→ 署名 y=1190
+const SIMPLE = { titleCy: 262, titleTop: 205, titleW: 780, bodyW: 790, bodyCy: 795, whoY: 520, senderY: 1190 };
+function paintSimple(card, L, who, sender) {
+  const T = typeFor(L), c = tx(card, L), SZ = LAY.SIZE, P = SIMPLE;
+  const [border, paper] = PALETTE[card.theme];
   ctx.fillStyle = border; ctx.fillRect(0, 0, 1080, 1440); rr(54, 54, 972, 1332, 30, paper);
   ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.strokeRect(85, 85, 910, 1270); ctx.globalAlpha = .45; ctx.strokeRect(94, 94, 892, 1252); ctx.globalAlpha = 1;
   const ink = '#35473F';
   text('S O M E T H I N G   T O   T H A N K   Y O U   F O R', 540, 175, '20px ' + sans, ink);
-  const h = c.title; let hs = T.title; while (hs > T.titleMin && (ctx.font = `${T.titleWeight} ${hs}px ${T.serif}`, ctx.measureText(h).width > 780)) hs--;
-  text(h, 540, 258, `${T.titleWeight} ${hs}px ${T.serif}`, ink);
-  ctx.strokeStyle = border; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(425, 321); ctx.lineTo(655, 321); ctx.stroke();
-  ctx.save(); ctx.translate(540, 422); ctx.strokeStyle = border; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath();
+  // 標題（最多 2 行）
+  const tl = LAY.fit(ctx, { text: c.title, lang: L, family: T.serif, weight: T.titleWeight, size: sizeOf('simple', 'title', L),
+    min: SZ.title.min, step: SZ.title.step, width: P.titleW, maxH: 260, lh: T.titleLh, maxLines: 2 });
+  const tTop = Math.max(P.titleTop, P.titleCy - tl.h / 2), tlh = tl.fs * T.titleLh;
+  tl.lines.forEach((l, i) => text(l, 540, tTop + tl.fs / 2 + i * tlh, `${T.titleWeight} ${tl.fs}px ${T.serif}`, ink));
+  const ruleY = tTop + tl.h + 30;
+  ctx.strokeStyle = border; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(425, ruleY); ctx.lineTo(655, ruleY); ctx.stroke();
+  const plantY = ruleY + 101;
+  ctx.save(); ctx.translate(540, plantY); ctx.strokeStyle = border; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath();
   ctx.moveTo(-85, 22); ctx.quadraticCurveTo(0, 38, 86, -43); ctx.moveTo(-40, 22); ctx.quadraticCurveTo(-80, -42, -32, -31); ctx.quadraticCurveTo(-5, -8, -40, 22);
   ctx.moveTo(13, 8); ctx.quadraticCurveTo(-8, -60, 46, -47); ctx.quadraticCurveTo(68, -17, 13, 8); ctx.moveTo(18, 7); ctx.quadraticCurveTo(84, 34, 96, -10); ctx.quadraticCurveTo(66, -24, 18, 7);
   ctx.stroke(); ctx.restore();
+  const shift = plantY - 422;                    // 標題變高時，下方元素一起往下
   // 「想送給誰」只用來篩選卡片，不印在卡面上（使用者 2026-12-04 決定）
-  // 收件人（選填，自行填寫）：沿用 V2.0 位置與字級（34px、y=520，內文區上緣改為 585）
-  const who = $('who').value.trim(), sender = $('sender').value.trim();
-  if (who) { let z = 34; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(who).width > 780)) z--; text(who, 540, 520, `${z}px ${sans}`, ink); }
-  const top = who ? 585 : 535, bottom = 1110;
-  const { fs, lines } = layoutBody(c.text, T, top, bottom), lh = fs * T.lh;
-  canvas.dataset.layout = `${fs}/${lines.length}/${hs}`;   // 測試用：內文字級／行數／標題字級
-  let y = (top + bottom - (lines.length - 1) * lh) / 2; lines.forEach(l => { text(l, 540, y, `${fs}px ${T.serif}`, ink); y += lh; });
-  if (sender) { let z = 32; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(sender).width > 780)) z--; text(sender, 540, 1190, `${z}px ${sans}`, ink); }
+  // 收件人（選填）：34px，預設 y=520
+  const whoY = P.whoY + shift;
+  if (who) { let z = 34; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(who).width > 780)) z--; text(who, 540, whoY, `${z}px ${sans}`, ink); }
+  const top = (who ? whoY + 65 : whoY + 15), bottom = sender ? P.senderY - 66 : 1200;
+  const bd = LAY.fit(ctx, { text: c.text, lang: L, family: T.serif, size: sizeOf('simple', 'body', L),
+    min: SZ.body.min, step: SZ.body.step, width: P.bodyW, maxH: bottom - top, lh: T.lh });
+  const fs = bd.fs, lines = bd.lines, lh = fs * T.lh;
+  let y0 = Math.min(Math.max(P.bodyCy - bd.h / 2, top), bottom - bd.h);
+  if (ctx === mainCtx) { canvas.dataset.layout = `${fs}/${lines.length}/${tl.fs}`; lastLayout = { fs, ts: tl.fs, reduced: bd.reduced || tl.reduced, overflow: bd.overflow || tl.overflow }; }   // 測試用：內文字級／行數／標題字級
+  lines.forEach((l, i) => text(l, 540, y0 + fs / 2 + i * lh, `${fs}px ${T.serif}`, ink));
+  if (sender) { let z = 32; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(sender).width > 780)) z--; text(sender, 540, P.senderY, `${z}px ${sans}`, ink); }
   text('W I T H   L O V E   &   G R A T I T U D E', 540, 1285, '21px ' + sans, ink);
-  // 預先產生 PNG，讓 iPhone 在點「分享」的當下就能直接分享（避免使用者手勢逾時）
-  canvas.toBlob(b => { if (b && rev === revision) file = new File([b], filename(), { type: 'image/png' }); }, 'image/png');
 }
 
 /* ---------- 收藏 / 最近使用 ---------- */
@@ -493,6 +483,7 @@ function download() {
 }
 /* /WEB-ONLY */
 async function save() {
+  await drawn;
   if (NATIVE) {
     try { await NATIVE.saveToPhotos(canvas.toDataURL('image/png')); markUsed(); status(S.savedPhotos); }
     catch (e) { console.warn(e); status(S.saveFail); }
@@ -507,6 +498,7 @@ async function save() {
 }
 async function share() {
   if (!current) return;
+  await drawn;
   if (NATIVE) {
     try { if (await NATIVE.shareImage(canvas.toDataURL('image/png'), filename())) { markUsed(); status(S.shared); } }
     catch (e) { console.warn(e); status(S.shareFailApp); }
@@ -560,6 +552,7 @@ function showWelcome() {
     if (NATIVE) NATIVE.persist(I18N.LANG_KEY, lang);
     $('welcome').hidden = true; document.documentElement.classList.remove('first-run');
     afterLangChange(true);
+    booted.then(() => openStyleSheet(true));   // 首次使用：選完語言接著選卡片風格
   };
 }
 function openLangSheet() {
@@ -586,6 +579,85 @@ function afterLangChange(cardChanged) {
   else { setupThemeOptions(listKey); show(pos); }
 }
 
+/* ---------- 卡片風格（簡約／經典） ---------- */
+const STYLE_INTRO_KEY = 'ty.styleIntro.v1';
+let onboarding = false;
+const styleName = st => st === 'classic' ? S.styleClassic : S.styleSimple;
+function updateStyleButton() { $('style-btn').textContent = S.styleBtn(styleName(style)); }
+// 在預覽用的小 canvas 畫出目前這張卡的某個風格（與正式卡面同一套繪圖程式，文字、收件人、署名都相同）
+async function paintPreview(cv, st) {
+  if (!current) return;
+  const card = current, L = lang.card, who = $('who').value.trim(), sender = $('sender').value.trim();
+  let bg = null;
+  if (st === 'classic') { try { [bg] = await STY.ready('classic', card.theme); } catch (e) { console.warn(e); return; } }
+  const saved = ctx; ctx = cv.getContext('2d');
+  try {
+    ctx.setTransform(cv.width / 1080, 0, 0, cv.height / 1440, 0, 0);
+    if (st === 'classic') paintClassic(card, L, who, sender, bg); else paintSimple(card, L, who, sender);
+  } finally { ctx = saved; }
+}
+function renderStylePick() {
+  document.querySelectorAll('.style-opt').forEach(b => b.setAttribute('aria-checked', b.dataset.style === style));
+  const n = $('sz-open-v'); if (n) n.textContent = S.sizeSummary(sizeOf(style, 'title'), sizeOf(style, 'body'));
+}
+/* ---------- 卡面文字大小（滑桿＋即時預覽；簡約、經典分開儲存） ---------- */
+function renderSizePanel() {
+  for (const part of ['title', 'body']) { const v = sizeOf(style, part); $('sz-' + part).value = v; $('sz-' + part + '-v').textContent = v + ' px'; }
+  $('sz-style').textContent = styleName(style);
+  $('sz-reset').disabled = !(sizes[style].title || sizes[style].body);
+  Promise.all([drawn, paintPreview($('sz-cv'), style)]).then(sizeNote);
+}
+// 放不下而縮小時，明確告訴使用者這張卡實際用的字級（不偷偷縮小）
+function sizeNote() {
+  const r = lastLayout;
+  $('sz-note').textContent = r && r.reduced ? S.sizeReduced(r.ts, r.fs) : '';
+}
+function setSizeVal(part, v) {
+  v = LAY.clampSize(part, +v);
+  const next = Object.assign({}, sizes[style], { [part]: v });
+  // 標題一律比內文大（至少 4px）：拉動其中一條時，另一條跟著移動（畫面上看得到，不偷偷改）
+  const t = next.title || sizeOf(style, 'title'), b = next.body || sizeOf(style, 'body');
+  if (t < b + 4) { if (part === 'body') next.title = LAY.clampSize('title', b + 4); else next.body = LAY.clampSize('body', t - 4); }
+  sizes = Object.assign({}, sizes, { [style]: next });
+  store.set(SIZE_KEY, sizes);
+  draw(); renderSizePanel(); renderStylePick();
+}
+function resetSize() {
+  sizes = Object.assign({}, sizes, { [style]: { title: null, body: null } }); store.set(SIZE_KEY, sizes);
+  draw(); renderSizePanel(); renderStylePick(); status(S.sizeResetDone(styleName(style)));
+}
+function showSizePanel(on) {
+  $('ss-main').hidden = on; $('ss-size').hidden = !on;
+  if (on) renderSizePanel(); else for (const st of STY.STYLES) paintPreview($('ss-cv-' + st), st);
+}
+function openStyleSheet(first) {
+  onboarding = !!first;
+  $('ss-done').textContent = first ? S.start : S.done;
+  $('style-intro').hidden = true;
+  STY.preload();
+  $('ss-main').hidden = false; $('ss-size').hidden = true;
+  for (const st of STY.STYLES) paintPreview($('ss-cv-' + st), st);
+  renderStylePick();
+  $('stylesheet').hidden = false;
+}
+function closeStyleSheet() {
+  $('stylesheet').hidden = true;
+  if (onboarding) { store.set(STY.STYLE_KEY, style); onboarding = false; }   // 首次使用：記下選擇（含簡約）
+}
+// 切換風格：只換卡面外觀，目前的卡片、語言、對象、主題、收件人、署名、收藏都不變
+function setStyle(st) {
+  if (!STY.supported(st)) return;
+  const changed = st !== style;
+  style = st; store.set(STY.STYLE_KEY, st); renderStylePick();
+  if (changed) { draw(); status(S.styleChanged(styleName(st))); }
+}
+// 既有使用者更新後：維持簡約，只顯示一次「新功能」提示
+function maybeStyleIntro() {
+  if (!I18N.load() || store.get(STY.STYLE_KEY, null) !== null || store.get(STYLE_INTRO_KEY, false)) return;
+  store.set(STYLE_INTRO_KEY, true);
+  $('style-intro').hidden = false;
+}
+
 /* ---------- 維護用檢查頁（網址加 ?check，只有網站版） ---------- */
 /* WEB-ONLY */
 function showCheck() {
@@ -606,6 +678,10 @@ function showCheck() {
 /* /WEB-ONLY */
 
 /* ---------- 事件 ---------- */
+for (const part of ['title', 'body']) $('sz-' + part).oninput = e => setSizeVal(part, e.target.value);
+$('sz-open').onclick = () => showSizePanel(true);
+$('sz-back').onclick = () => showSizePanel(false);
+$('sz-reset').onclick = resetSize;
 $('theme').onchange = () => setList($('theme').value);
 $('prev').onclick = () => { show(pos - 1); status(''); };
 $('next').onclick = () => { show(pos + 1); status(''); };
@@ -631,6 +707,12 @@ $('audience').onchange = () => {
 };
 $('lang-btn').onclick = openLangSheet;
 $('ls-done').onclick = () => { $('langsheet').hidden = true; };
+$('style-btn').onclick = () => openStyleSheet(false);
+document.querySelectorAll('.style-opt').forEach(b => { b.onclick = () => setStyle(b.dataset.style); });
+$('ss-done').onclick = closeStyleSheet;
+$('stylesheet').addEventListener('click', e => { if (e.target === $('stylesheet')) closeStyleSheet(); });
+$('si-open').onclick = () => openStyleSheet(false);
+$('si-close').onclick = () => { $('style-intro').hidden = true; };
 $('ui-lang').onchange = () => setLang({ ui: $('ui-lang').value, card: lang.card });
 $('card-lang').onchange = () => setLang({ ui: lang.ui, card: $('card-lang').value });
 $('langsheet').addEventListener('click', e => { if (e.target === $('langsheet')) $('langsheet').hidden = true; });
@@ -639,8 +721,8 @@ $('sheet-close').onclick = () => { $('sheet').hidden = true; };
 $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').hidden = true; });
 /* /WEB-ONLY */
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if ($('sheet')) $('sheet').hidden = true; $('langsheet').hidden = true; return; }
-  if (e.target.matches('input,select,textarea') || !$('welcome').hidden) return;
+  if (e.key === 'Escape') { if ($('sheet')) $('sheet').hidden = true; $('langsheet').hidden = true; if (!$('stylesheet').hidden) closeStyleSheet(); return; }
+  if (e.target.matches('input,select,textarea') || !$('welcome').hidden || !$('stylesheet').hidden) return;
   if (e.key === 'ArrowLeft') show(pos - 1); else if (e.key === 'ArrowRight') show(pos + 1);
 });
 // 卡片左右滑動切換
@@ -676,6 +758,23 @@ if (!NATIVE && 'serviceWorker' in navigator && location.protocol !== 'file:') {
 /* /WEB-ONLY */
 
 // 第一次使用（或從舊版更新、還沒選過語言）：先顯示歡迎與語言選擇；既有收藏與紀錄不受影響
+/* WEB-ONLY */
+// 維護用（網址加 ?test）：讓 tools/ 的測試程式直接指定卡片、語言、風格、文字大小繪製卡面
+if (/[?&]test\b/.test(location.search)) window.TY_TEST = {
+  count: () => cards.length, ids: L => cards.filter(c => c.t[L]).map(c => c.id),
+  async render(id, L, st, sz, who, sender) {
+    lang = Object.assign({}, lang, { card: L }); style = st; sizes = Object.assign({}, sizes, { [st]: Object.assign({ title: null, body: null }, sz) }); current = cards.find(c => c.id === id);
+    $('who').value = who || ''; $('sender').value = sender || ''; draw(); await drawn;
+    return [canvas.toDataURL('image/png'), canvas.dataset.layout, lastLayout && lastLayout.reduced];
+  },
+  async layout(id, L, st, sz, who, sender) {             // 只排版不輸出圖片（全卡統計用）
+    lang = Object.assign({}, lang, { card: L }); style = st; sizes = Object.assign({}, sizes, { [st]: Object.assign({ title: null, body: null }, sz) }); current = cards.find(c => c.id === id);
+    $('who').value = who || ''; $('sender').value = sender || ''; draw(); await drawn;
+    return Object.assign({ layout: canvas.dataset.layout }, lastLayout);
+  }
+};
+/* /WEB-ONLY */
 if (!I18N.load() && !NATIVE) showWelcome();
-init().then(() => { if (NATIVE && !I18N.load()) showWelcome(); });
+const booted = init();
+booted.then(() => { if (NATIVE && !I18N.load()) showWelcome(); else maybeStyleIntro(); });
 })();
