@@ -94,3 +94,17 @@ html.native .sheet{padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px 
 .style-opt[aria-checked="true"]{border-color:#82aba3;box-shadow:0 0 0 1px #82aba3}
 .style-opt[aria-checked="true"] .so-name::after{content:" ✓";color:#50766b}
 .style-box #ss-done{width:100%}
+
+/* ===== V3.7 卡面文字大小（卡片風格視窗內的第二頁：大預覽＋滑桿）===== */
+.sz-open{display:flex;align-items:center;gap:8px;width:100%;background:#fffefa;color:#354840;border:1px solid #e3e6dc;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-weight:600;text-align:left}
+.sz-open span:first-child{flex:1}
+.sz-open #sz-open-v{font-weight:400;font-size:13px;color:#6b7770}
+#ss-size[hidden],#ss-main[hidden]{display:none}
+#sz-cv{display:block;width:min(100%,300px);height:auto;aspect-ratio:3/4;margin:10px auto 12px;border-radius:12px;box-shadow:0 6px 18px #263a3222}
+.size-row{display:grid;grid-template-columns:3em 1fr 4.2em;align-items:center;gap:10px;margin-top:6px;font-size:14px;font-weight:600}
+.size-row input[type=range]{width:100%;accent-color:#50766b;height:28px}
+.size-row output{text-align:right;font-weight:400;color:#6b7770;font-variant-numeric:tabular-nums}
+.sz-note{font-size:13px;color:#8a6a2c;min-height:0;margin:6px 0 0}
+.sz-note:empty{display:none}
+.sz-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.sz-actions button:disabled{opacity:.45}

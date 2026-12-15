@@ -1,0 +1,110 @@
+{
+ "simple/TY045/zh-Hant/預設": {
+  "old": "52/2/58",
+  "new": "54/3/58",
+  "reduced": false
+ },
+ "simple/TY001/zh-Hant/預設": {
+  "old": "49/3/58",
+  "new": "54/4/58",
+  "reduced": false
+ },
+ "simple/TY096/zh-Hant/預設": {
+  "old": "46/3/58",
+  "new": "54/4/58",
+  "reduced": false
+ },
+ "simple/TY021/zh-Hant/預設": {
+  "old": "43/3/58",
+  "new": "54/4/58",
+  "reduced": false
+ },
+ "simple/TY079/zh-Hant/預設": {
+  "old": "54/3/58",
+  "new": "54/3/58",
+  "reduced": false
+ },
+ "simple/TY106/en/預設": {
+  "old": "50/5/60",
+  "new": "50/5/60",
+  "reduced": false
+ },
+ "classic/TY001/zh-Hant/預設": {
+  "old": "classic/39/3",
+  "new": "classic/46/4/54",
+  "reduced": false
+ },
+ "classic/TY021/zh-Hant/預設": {
+  "old": "classic/46/4",
+  "new": "classic/46/4/54",
+  "reduced": false
+ },
+ "classic/TY044/zh-Hant/預設": {
+  "old": "classic/45/3",
+  "new": "classic/46/4/54",
+  "reduced": false
+ },
+ "classic/TY071/zh-Hant/預設": {
+  "old": "classic/41/3",
+  "new": "classic/46/5/54",
+  "reduced": false
+ },
+ "classic/TY086/zh-Hant/預設": {
+  "old": "classic/37/3",
+  "new": "classic/42/5/54",
+  "reduced": true
+ },
+ "classic/TY106/en/預設": {
+  "old": "classic/44/5",
+  "new": "classic/42/5/54",
+  "reduced": true
+ },
+ "simple/TY001/zh-Hant/最小 44/36": {
+  "layout": "36/3/44",
+  "reduced": false
+ },
+ "simple/TY001/zh-Hant/推薦": {
+  "layout": "54/4/58",
+  "reduced": false
+ },
+ "simple/TY001/zh-Hant/最大 84/68": {
+  "layout": "68/4/84",
+  "reduced": false
+ },
+ "classic/TY021/zh-Hant/最小 44/36": {
+  "layout": "classic/36/4/44",
+  "reduced": false
+ },
+ "classic/TY021/zh-Hant/推薦": {
+  "layout": "classic/46/4/54",
+  "reduced": false
+ },
+ "classic/TY021/zh-Hant/最大 84/68": {
+  "layout": "classic/54/4/84",
+  "reduced": true
+ },
+ "simple/TY106/en/最小 44/36": {
+  "layout": "36/3/44",
+  "reduced": false
+ },
+ "simple/TY106/en/推薦": {
+  "layout": "50/5/60",
+  "reduced": false
+ },
+ "simple/TY106/en/最大 84/68": {
+  "layout": "68/6/84",
+  "reduced": false
+ },
+ "classic/TY001/en/最小 44/36": {
+  "layout": "classic/36/3/44",
+  "reduced": false
+ },
+ "classic/TY001/en/推薦": {
+  "layout": "classic/46/4/54",
+  "reduced": false
+ },
+ "classic/TY001/en/最大 84/68": {
+  "layout": "classic/50/4/84",
+  "reduced": true
+ }
+}

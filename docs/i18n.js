@@ -75,6 +75,9 @@ const STR = {
     styleSimple: '簡約', styleSimpleDesc: '簡單純粹，讓心意自然呈現。',
     styleClassic: '經典', styleClassicDesc: '以藝術承載文字，讓每一份感謝值得收藏。',
     styleBtn: name => `卡片風格・${name}`, styleChanged: name => `已換成「${name}」風格。`,
+    textSize: '卡面文字大小', titleSize: '標題', bodySize: '內文', back: '‹ 返回', sizeReset: '恢復預設',
+    sizeSummary: (t, b) => `標題 ${t}・內文 ${b}`, sizeResetDone: name => `「${name}」已恢復推薦字級。`,
+    sizeReduced: (t, b) => `這張卡文字較多，以標題 ${t} px、內文 ${b} px 顯示，才能完整放進卡片。`,
     styleIntro: '新功能：經典卡片風格', styleIntroBtn: '看看',
     classicFail: '經典風格的背景載入失敗，暫時以簡約風格顯示，請連上網路後再試一次。'
   },
@@ -135,6 +138,9 @@ const STR = {
     styleSimple: 'Simple', styleSimpleDesc: 'Simple, timeless, and heartfelt.',
     styleClassic: 'Classic', styleClassicDesc: 'Artfully designed, thoughtfully expressed.',
     styleBtn: name => `Card style · ${name}`, styleChanged: name => `Card style: ${name}.`,
+    textSize: 'Text size on card', titleSize: 'Title', bodySize: 'Message', back: '‹ Back', sizeReset: 'Reset',
+    sizeSummary: (t, b) => `Title ${t} · Message ${b}`, sizeResetDone: name => `${name}: text size reset.`,
+    sizeReduced: (t, b) => `This card has more text, so it's shown at title ${t} px and message ${b} px to fit.`,
     styleIntro: 'New: Classic card style', styleIntroBtn: 'Take a look',
     classicFail: "Couldn't load the Classic background, so the Simple style is shown. Please connect to the internet and try again."
   }

@@ -15,11 +15,11 @@ const CLASSIC = {
   inkBody: '#3B3732',                      // 主文案墨色（暖炭灰）
   gold: '#B8913E',                         // 細線、點綴
   themes: {
-    presence:       { bg: 'classic/presence.jpg',       ink: '#2F6A4F', script: 'Together' },
+    presence:       { bg: 'classic/presence.jpg',       ink: '#2F6A4F', script: 'Together', area: { cx: 555, textW: 590 } },   // 左下花葉：文字區略窄
     thoughtfulness: { bg: 'classic/thoughtfulness.jpg', ink: '#AD4458', script: 'Care' },
     encouragement:  { bg: 'classic/encouragement.jpg',  ink: '#2B5A9C', script: 'Encourage' },
-    appreciation:   { bg: 'classic/appreciation.jpg',   ink: '#9C6B12', script: 'Appreciate', area: { cx: 560, textW: 620 } },       // 左側葉片：文字區略右移
-    teamwork:       { bg: 'classic/teamwork.jpg',       ink: '#664A98', script: 'Co-create', area: { cx: 590, textW: 560, top: 420, bottom: 990 } }   // 左下植物較寬：文字區右移、略窄、略往上
+    appreciation:   { bg: 'classic/appreciation.jpg',   ink: '#9C6B12', script: 'Appreciate', area: { cx: 585, textW: 600, top: 400, bottom: 1000 } },   // 左下葉片：文字區右移、整組略往上
+    teamwork:       { bg: 'classic/teamwork.jpg',       ink: '#664A98', script: 'Co-create', area: { cx: 590, textW: 560, top: 370, bottom: 1030 } }   // 左下植物較寬：文字區右移、略窄、略往上
   },
   // 版面（1080×1440 座標）。文字區避開五張背景的彩色圖形（實測五張共同的淺色區域約 x 200–880、y 400–1080）
   layout: {
@@ -28,8 +28,8 @@ const CLASSIC = {
     scriptRight: 930, scriptY: 1236        // 右下英文藝術字（右緣、基線附近中心 y）
   },
   type: {
-    'zh-Hant': { serif: '"Noto Serif TC","Songti TC","PMingLiU",serif', titleWeight: 600, title: 38, body: 46, keepMin: 38, bodyMin: 30, lh: 1.75 },
-    en:        { serif: 'Georgia,"Times New Roman","Noto Serif",serif', titleWeight: 400, title: 38, body: 46, keepMin: 36, bodyMin: 30, lh: 1.5 }
+    'zh-Hant': { serif: '"Noto Serif TC","Songti TC","PMingLiU",serif', titleWeight: 600, title: 54, body: 46, lh: 1.62, titleLh: 1.25 },
+    en:        { serif: 'Georgia,"Times New Roman","Noto Serif",serif', titleWeight: 400, title: 54, body: 46, lh: 1.45, titleLh: 1.2 }
   },
   sans: '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif',
   script: '"Great Vibes"', scriptSize: 92
@@ -67,40 +67,41 @@ function fitFont(ctx, str, weight, size, min, family, max) {
 }
 
 /* ---------- Classic 繪製 ----------
- * o = { theme, lang, title, text, who, sender, wrap(str, max, font) → lines }
- * 回傳 { fs, lines } 供測試記錄。背景須先以 ready() 載入。 */
+ * o = { theme, lang, title, text, who, sender, titleSize, bodySize }（字級省略＝推薦字級）
+ * 回傳 { fs, ts, lines, reduced } 供畫面提示與測試。背景須先以 ready() 載入。 */
 function drawClassic(ctx, o, bgImage) {
   const th = CLASSIC.themes[o.theme], L = Object.assign({}, CLASSIC.layout, th.area), T = CLASSIC.type[o.lang] || CLASSIC.type.en, sans = CLASSIC.sans;
+  const LAY = window.TY_LAYOUT, SZ = LAY.SIZE;
   ctx.save();
   ctx.textBaseline = 'middle';
   ctx.drawImage(bgImage, 0, 0, 1080, 1440);
 
   // 卡面不顯示主題分類標籤（使用者 2026-12-11 決定）
 
-  // 1) 文字群組：收件人 → 情境標題 → 金色短線 → 主文案 → 署名，整組垂直置中
+  // 1) 文字群組：收件人 → 情境標題 → 金色短線 → 主文案 → 署名，整組依實際高度垂直置中（每張背景各自的文字安全區）
   const who = (o.who || '').trim(), sender = (o.sender || '').trim();
   const whoSize = who ? fitFont(ctx, who, 400, 32, 22, sans, L.textW) : 0;
-  const titleSize = fitFont(ctx, o.title, T.titleWeight, T.title, 24, T.serif, L.textW);
   const senderSize = sender ? fitFont(ctx, sender, 400, 30, 22, sans, L.textW - 40) : 0;
-  const gapWho = 46, gapTitle = 34, gapRule = 50, gapSender = 52;
-  const fixed = (who ? whoSize + gapWho : 0) + titleSize + gapTitle + gapRule + (sender ? gapSender + senderSize : 0);
-  const room = L.bottom - L.top - fixed;
-  // 主文案：先保留原本分行並在 body→keepMin 間縮小；放不下才自動換行（不低於 bodyMin）
-  const want = o.text.split('\n').length;
-  let fs, lines;
-  for (fs = T.body; fs >= T.keepMin; fs--) {
-    lines = o.wrap(o.text, L.textW, `${fs}px ${T.serif}`);
-    if (lines.length === want && lines.length * fs * T.lh <= room) break;
+  const gapWho = 36, gapTitle = 28, gapRule = 42, gapSender = 42;
+  const H = L.bottom - L.top;
+  // 標題先依設定排；若內文縮到最小仍放不下，標題再每次縮 2px，直到整組放進文字安全區
+  let tl, bd, fixed;
+  for (let tsz = o.titleSize || T.title; ; tsz -= SZ.title.step) {
+    tl = LAY.fit(ctx, { text: o.title, lang: o.lang, family: T.serif, weight: T.titleWeight, size: tsz,
+      min: SZ.title.min, step: SZ.title.step, width: L.textW, maxH: H * .3, lh: T.titleLh, maxLines: 2 });
+    fixed = (who ? whoSize + gapWho : 0) + tl.h + gapTitle + gapRule + (sender ? gapSender + senderSize : 0);
+    bd = LAY.fit(ctx, { text: o.text, lang: o.lang, family: T.serif, size: o.bodySize || T.body,
+      min: SZ.body.min, step: SZ.body.step, width: L.textW, maxH: H - fixed, lh: T.lh });
+    if (!bd.overflow || tl.fs - SZ.title.step < SZ.title.min) break;
   }
-  if (fs < T.keepMin) {
-    for (fs = T.body; ; fs--) { lines = o.wrap(o.text, L.textW, `${fs}px ${T.serif}`); if (lines.length * fs * T.lh <= room || fs <= T.bodyMin) break; }
-  }
-  const lh = fs * T.lh, bodyH = (lines.length - 1) * lh + fs;
-  const total = fixed + bodyH;
-  let y = L.top + (L.bottom - L.top - total) / 2;
+  tl.reduced = tl.fs < (o.titleSize || T.title);
+  const fs = bd.fs, lines = bd.lines, lh = fs * T.lh;
+  const total = fixed + bd.h;
+  let y = L.top + Math.max(0, (H - total) / 2 - 8);          // 視覺校正：整組略為上移 8px
   ctx.textAlign = 'center';
   if (who) { ctx.font = `400 ${whoSize}px ${sans}`; ctx.fillStyle = CLASSIC.inkBody; ctx.globalAlpha = .82; ctx.fillText(who, L.cx, y + whoSize / 2); ctx.globalAlpha = 1; y += whoSize + gapWho; }
-  ctx.font = `${T.titleWeight} ${titleSize}px ${T.serif}`; ctx.fillStyle = th.ink; ctx.fillText(o.title, L.cx, y + titleSize / 2); y += titleSize + gapTitle;
+  ctx.font = `${T.titleWeight} ${tl.fs}px ${T.serif}`; ctx.fillStyle = th.ink;
+  tl.lines.forEach((l, i) => ctx.fillText(l, L.cx, y + tl.fs / 2 + i * tl.fs * T.titleLh)); y += tl.h + gapTitle;
   // 金色短線＋中央小菱形
   ctx.strokeStyle = CLASSIC.gold; ctx.fillStyle = CLASSIC.gold; ctx.lineWidth = 1.6; ctx.globalAlpha = .9;
   ctx.beginPath(); ctx.moveTo(L.cx - 70, y); ctx.lineTo(L.cx - 12, y); ctx.moveTo(L.cx + 12, y); ctx.lineTo(L.cx + 70, y); ctx.stroke();
@@ -108,7 +109,7 @@ function drawClassic(ctx, o, bgImage) {
   y += gapRule;
   ctx.font = `${fs}px ${T.serif}`; ctx.fillStyle = CLASSIC.inkBody;
   lines.forEach((l, i) => ctx.fillText(l, L.cx, y + fs / 2 + i * lh));
-  y += bodyH;
+  y += bd.h;
   if (sender) { ctx.font = `400 ${senderSize}px ${sans}`; ctx.fillStyle = CLASSIC.inkBody; ctx.globalAlpha = .82; ctx.fillText('— ' + sender, L.cx, y + gapSender + senderSize / 2); ctx.globalAlpha = 1; }
 
   // 2) 右下英文藝術字（Great Vibes）
@@ -117,7 +118,7 @@ function drawClassic(ctx, o, bgImage) {
   ctx.fillText(th.script, L.scriptRight, L.scriptY);
   ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
   ctx.restore();
-  return { fs, lines };
+  return { fs, ts: tl.fs, lines, titleLines: tl.lines, reduced: bd.reduced || tl.reduced, overflow: bd.overflow || tl.overflow };
 }
 
 window.TY_STYLES = { STYLES, STYLE_KEY, CLASSIC, ready, preload, loadBg, drawClassic,
