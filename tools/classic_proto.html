@@ -7,6 +7,7 @@ body{margin:0;background:#ddd}canvas{display:block}
 <body>
 <canvas id="c" width="1080" height="1440"></canvas>
 <script src="../docs/i18n.js"></script>
+<script src="../docs/card-layout.js"></script>
 <script src="../docs/card-styles.js"></script>
 <script>
 // 原型頁（不在網站內）：用真實卡片資料，以 card-styles.js 的 Classic 繪製。換行沿用 app.js 的中英文規則（同一份演算法）。
@@ -55,15 +56,15 @@ function wrapEn(str, max, font) {
 TY_STYLES.CLASSIC.base = '../docs/';
 const TH = Object.fromEntries(Object.entries(TY_I18N.THEMES).map(([k, v]) => [v, k]));
 let cards = null;
-window.render = async (id, lang, who, sender) => {
+window.render = async (id, lang, who, sender, ts, bs) => {
   if (!cards) cards = (await (await fetch('../docs/cards.json')).json()).cards;
   const c = cards.find(x => x.id === id), theme = TH[c.category];
   await TY_STYLES.ready('classic', theme);
   const bg = await TY_STYLES.loadBg(theme);
   const zh = lang === 'zh-Hant';
   const r = TY_STYLES.drawClassic(ctx, { theme, lang, title: zh ? c.title : c.title_en, text: zh ? c.text : c.text_en,
-    who, sender, wrap: zh ? wrapZh : wrapEn }, bg);
-  return `${r.fs}px / ${r.lines.length} lines`;
+    who, sender, titleSize: ts || null, bodySize: bs || null }, bg);
+  return `${r.fs}px / ${r.lines.length} lines / title ${r.ts}${r.overflow ? ' OVERFLOW' : ''}`;
 };
 </script>
 </body></html>
