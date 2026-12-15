@@ -28,8 +28,8 @@ const CLASSIC = {
     scriptRight: 930, scriptY: 1236        // 右下英文藝術字（右緣、基線附近中心 y）
   },
   type: {
-    'zh-Hant': { serif: '"Noto Serif TC","Songti TC","PMingLiU",serif', titleWeight: 600, title: 54, body: 46, lh: 1.62, titleLh: 1.25 },
-    en:        { serif: 'Georgia,"Times New Roman","Noto Serif",serif', titleWeight: 400, title: 54, body: 46, lh: 1.45, titleLh: 1.2 }
+    'zh-Hant': { serif: '"Noto Serif TC","Songti TC","PMingLiU",serif', titleWeight: 600, title: 54, body: 46, who: 32, sender: 30, lh: 1.62, titleLh: 1.25 },
+    en:        { serif: 'Georgia,"Times New Roman","Noto Serif",serif', titleWeight: 400, title: 54, body: 46, who: 32, sender: 30, lh: 1.45, titleLh: 1.2 }
   },
   sans: '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif',
   script: '"Great Vibes"', scriptSize: 92
@@ -80,8 +80,9 @@ function drawClassic(ctx, o, bgImage) {
 
   // 1) 文字群組：收件人 → 情境標題 → 金色短線 → 主文案 → 署名，整組依實際高度垂直置中（每張背景各自的文字安全區）
   const who = (o.who || '').trim(), sender = (o.sender || '').trim();
-  const whoSize = who ? fitFont(ctx, who, 400, 32, 22, sans, L.textW) : 0;
-  const senderSize = sender ? fitFont(ctx, sender, 400, 30, 22, sans, L.textW - 40) : 0;
+  const whoReq = o.whoSize || T.who, senderReq = o.senderSize || T.sender;      // 收件人、署名字級（使用者可調）；名字太長才依寬度縮小
+  const whoSize = who ? fitFont(ctx, who, 400, whoReq, 20, sans, L.textW) : 0;
+  const senderSize = sender ? fitFont(ctx, '— ' + sender, 400, senderReq, 20, sans, L.textW) : 0;
   const gapWho = 36, gapTitle = 28, gapRule = 42, gapSender = 42;
   const H = L.bottom - L.top;
   // 標題先依設定排；若內文縮到最小仍放不下，標題再每次縮 2px，直到整組放進文字安全區
@@ -118,7 +119,7 @@ function drawClassic(ctx, o, bgImage) {
   ctx.fillText(th.script, L.scriptRight, L.scriptY);
   ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
   ctx.restore();
-  return { fs, ts: tl.fs, lines, titleLines: tl.lines, reduced: bd.reduced || tl.reduced, overflow: bd.overflow || tl.overflow };
+  return { fs, ts: tl.fs, lines, titleLines: tl.lines, reduced: bd.reduced || tl.reduced || (who && whoSize < whoReq) || (sender && senderSize < senderReq), overflow: bd.overflow || tl.overflow };
 }
 
 window.TY_STYLES = { STYLES, STYLE_KEY, CLASSIC, ready, preload, loadBg, drawClassic,
