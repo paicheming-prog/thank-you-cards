@@ -15,10 +15,10 @@ const CLASSIC = {
   inkBody: '#3B3732',                      // 主文案墨色（暖炭灰）
   gold: '#B8913E',                         // 細線、點綴
   themes: {
-    presence:       { bg: 'classic/presence.jpg',       ink: '#2F6A4F', script: 'Together' },
+    presence:       { bg: 'classic/presence.jpg',       ink: '#2F6A4F', script: 'Together', area: { cx: 555, textW: 590 } },   // 左下花葉：文字區略窄
     thoughtfulness: { bg: 'classic/thoughtfulness.jpg', ink: '#AD4458', script: 'Care' },
     encouragement:  { bg: 'classic/encouragement.jpg',  ink: '#2B5A9C', script: 'Encourage' },
-    appreciation:   { bg: 'classic/appreciation.jpg',   ink: '#9C6B12', script: 'Appreciate', area: { cx: 560, textW: 620 } },       // 左側葉片：文字區略右移
+    appreciation:   { bg: 'classic/appreciation.jpg',   ink: '#9C6B12', script: 'Appreciate', area: { cx: 585, textW: 600, top: 400, bottom: 1000 } },   // 左下葉片：文字區右移、整組略往上
     teamwork:       { bg: 'classic/teamwork.jpg',       ink: '#664A98', script: 'Co-create', area: { cx: 590, textW: 560, top: 370, bottom: 1030 } }   // 左下植物較寬：文字區右移、略窄、略往上
   },
   // 版面（1080×1440 座標）。文字區避開五張背景的彩色圖形（實測五張共同的淺色區域約 x 200–880、y 400–1080）
