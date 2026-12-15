@@ -54,7 +54,7 @@ with sync_playwright() as p:
     r['stylePref'] = pg.evaluate("window.__prefs['ty.style.v1']")
     r['classicLayout'] = pg.evaluate("document.getElementById('card').dataset.layout")
     # V3.7：卡面文字大小滑桿（經典），設定存到原生 Preferences
-    pg.click('#style-btn'); pg.wait_for_timeout(500); pg.click('#sz-open'); pg.wait_for_timeout(500)
+    pg.click('#size-btn'); pg.wait_for_timeout(800)   # V3.7.1：主畫面「文字大小」直接開滑桿
     pg.evaluate("(() => { const s = document.getElementById('sz-body'); s.value = 52; s.dispatchEvent(new Event('input')); })()"); pg.wait_for_timeout(500)
     pg.screenshot(path=str(out / 'app_text_size.png'))
     pg.click('#ss-done'); pg.wait_for_timeout(300)
