@@ -58,9 +58,10 @@ const STY = window.TY_STYLES;
 const LAY = window.TY_LAYOUT;
 // 卡面字級（標題 44–84、內文 36–68，每次 2px）：簡約、經典分開儲存；null＝該風格的推薦字級
 const SIZE_KEY = 'ty.textSize.v2';
+const PARTS = ['title', 'body', 'who', 'sender'];      // 標題、內文、收件人、署名
 const readSizes = () => {
   const v = store.get(SIZE_KEY, null) || {};
-  const one = x => ({ title: x && x.title ? LAY.clampSize('title', x.title) : null, body: x && x.body ? LAY.clampSize('body', x.body) : null });
+  const one = x => Object.fromEntries(PARTS.map(p => [p, x && x[p] ? LAY.clampSize(p, x[p]) : null]));
   return { simple: one(v.simple), classic: one(v.classic) };
 };
 let sizes = readSizes();
@@ -377,9 +378,9 @@ const sans = '"PingFang TC","Microsoft JhengHei",sans-serif';
 // 各語言卡面排版規則（卡片尺寸、色彩、元素位置共用；只有字體、字級範圍、行高、換行方式不同）
 const TYPE = {
   'zh-Hant': { serif: '"Noto Serif TC","Songti TC","PMingLiU",serif', titleWeight: 600, title: 58, titleMin: 27,
-               body: 54, lh: 1.53, titleLh: 1.25, wrap: wrapZh },
+               body: 54, who: 34, sender: 32, lh: 1.53, titleLh: 1.25, wrap: wrapZh },
   en: { serif: 'Georgia,"Times New Roman","Noto Serif",serif', titleWeight: 400, title: 60, titleMin: 34,
-        body: 50, lh: 1.42, titleLh: 1.2, wrap: wrapEn }
+        body: 50, who: 34, sender: 32, lh: 1.42, titleLh: 1.2, wrap: wrapEn }
 };
 const typeFor = l => TYPE[l] || TYPE.en;
 function text(t, x, y, font, color) { ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y); }
@@ -408,7 +409,7 @@ function finish(rev) {
 function paintClassic(card, L, who, sender, bg) {
   const c = tx(card, L);
   const r = STY.drawClassic(ctx, { theme: card.theme, lang: L, title: c.title, text: c.text, who, sender,
-    titleSize: sizeOf('classic', 'title', L), bodySize: sizeOf('classic', 'body', L) }, bg);
+    titleSize: sizeOf('classic', 'title', L), bodySize: sizeOf('classic', 'body', L), whoSize: sizeOf('classic', 'who', L), senderSize: sizeOf('classic', 'sender', L) }, bg);
   if (ctx === mainCtx) { canvas.dataset.layout = `classic/${r.fs}/${r.lines.length}/${r.ts}`; lastLayout = r; }   // 測試用＋縮小提示
 }
 // Simple（簡約）：V2.0 版型與配色；V3.7 起文字依實際高度排列
@@ -437,15 +438,19 @@ function paintSimple(card, L, who, sender) {
   // 「想送給誰」只用來篩選卡片，不印在卡面上（使用者 2026-12-04 決定）
   // 收件人（選填）：34px，預設 y=520
   const whoY = P.whoY + shift;
-  if (who) { let z = 34; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(who).width > 780)) z--; text(who, 540, whoY, `${z}px ${sans}`, ink); }
-  const top = (who ? whoY + 65 : whoY + 15), bottom = sender ? P.senderY - 66 : 1200;
+  // 收件人、署名字級可調（V3.7.2）；名字太長才依寬度縮小（並提示）
+  const whoReq = sizeOf('simple', 'who', L), senderReq = sizeOf('simple', 'sender', L);
+  let whoZ = whoReq, senderZ = senderReq;
+  if (who) { while (whoZ > 20 && (ctx.font = `${whoZ}px ${sans}`, ctx.measureText(who).width > 780)) whoZ--; text(who, 540, whoY, `${whoZ}px ${sans}`, ink); }
+  if (sender) { while (senderZ > 20 && (ctx.font = `${senderZ}px ${sans}`, ctx.measureText(sender).width > 780)) senderZ--; }
+  const top = (who ? whoY + whoZ / 2 + 48 : whoY + 15), bottom = sender ? P.senderY - senderZ / 2 - 50 : 1200;
   const bd = LAY.fit(ctx, { text: c.text, lang: L, family: T.serif, size: sizeOf('simple', 'body', L),
     min: SZ.body.min, step: SZ.body.step, width: P.bodyW, maxH: bottom - top, lh: T.lh });
   const fs = bd.fs, lines = bd.lines, lh = fs * T.lh;
   let y0 = Math.min(Math.max(P.bodyCy - bd.h / 2, top), bottom - bd.h);
-  if (ctx === mainCtx) { canvas.dataset.layout = `${fs}/${lines.length}/${tl.fs}`; lastLayout = { fs, ts: tl.fs, reduced: bd.reduced || tl.reduced, overflow: bd.overflow || tl.overflow }; }   // 測試用：內文字級／行數／標題字級
+  if (ctx === mainCtx) { canvas.dataset.layout = `${fs}/${lines.length}/${tl.fs}`; lastLayout = { fs, ts: tl.fs, reduced: bd.reduced || tl.reduced || (who && whoZ < whoReq) || (sender && senderZ < senderReq), overflow: bd.overflow || tl.overflow }; }   // 測試用：內文字級／行數／標題字級
   lines.forEach((l, i) => text(l, 540, y0 + fs / 2 + i * lh, `${fs}px ${T.serif}`, ink));
-  if (sender) { let z = 32; while (z > 20 && (ctx.font = `${z}px ${sans}`, ctx.measureText(sender).width > 780)) z--; text(sender, 540, P.senderY, `${z}px ${sans}`, ink); }
+  if (sender) text(sender, 540, P.senderY, `${senderZ}px ${sans}`, ink);
   text('W I T H   L O V E   &   G R A T I T U D E', 540, 1285, '21px ' + sans, ink);
 }
 
@@ -602,9 +607,10 @@ function renderStylePick() {
 }
 /* ---------- 卡面文字大小（滑桿＋即時預覽；簡約、經典分開儲存） ---------- */
 function renderSizePanel() {
-  for (const part of ['title', 'body']) { const v = sizeOf(style, part); $('sz-' + part).value = v; $('sz-' + part + '-v').textContent = v + ' px'; }
+  for (const part of PARTS) { const v = sizeOf(style, part); $('sz-' + part).value = v; $('sz-' + part + '-v').textContent = v + ' px'; }
+  $('sz-name-hint').hidden = !!($('who').value.trim() || $('sender').value.trim());
   $('sz-style').textContent = styleName(style);
-  $('sz-reset').disabled = !(sizes[style].title || sizes[style].body);
+  $('sz-reset').disabled = !PARTS.some(p => sizes[style][p]);
   Promise.all([drawn, paintPreview($('sz-cv'), style)]).then(sizeNote);
 }
 // 放不下而縮小時，明確告訴使用者這張卡實際用的字級（不偷偷縮小）
@@ -623,7 +629,7 @@ function setSizeVal(part, v) {
   draw(); renderSizePanel(); renderStylePick();
 }
 function resetSize() {
-  sizes = Object.assign({}, sizes, { [style]: { title: null, body: null } }); store.set(SIZE_KEY, sizes);
+  sizes = Object.assign({}, sizes, { [style]: { title: null, body: null, who: null, sender: null } }); store.set(SIZE_KEY, sizes);
   draw(); renderSizePanel(); renderStylePick(); status(S.sizeResetDone(styleName(style)));
 }
 function showSizePanel(on) {
@@ -678,7 +684,7 @@ function showCheck() {
 /* /WEB-ONLY */
 
 /* ---------- 事件 ---------- */
-for (const part of ['title', 'body']) $('sz-' + part).oninput = e => setSizeVal(part, e.target.value);
+for (const part of PARTS) $('sz-' + part).oninput = e => setSizeVal(part, e.target.value);
 $('sz-open').onclick = () => showSizePanel(true);
 $('sz-back').onclick = () => showSizePanel(false);
 $('sz-reset').onclick = resetSize;
@@ -765,12 +771,12 @@ if (!NATIVE && 'serviceWorker' in navigator && location.protocol !== 'file:') {
 if (/[?&]test\b/.test(location.search)) window.TY_TEST = {
   count: () => cards.length, ids: L => cards.filter(c => c.t[L]).map(c => c.id),
   async render(id, L, st, sz, who, sender) {
-    lang = Object.assign({}, lang, { card: L }); style = st; sizes = Object.assign({}, sizes, { [st]: Object.assign({ title: null, body: null }, sz) }); current = cards.find(c => c.id === id);
+    lang = Object.assign({}, lang, { card: L }); style = st; sizes = Object.assign({}, sizes, { [st]: Object.assign({ title: null, body: null, who: null, sender: null }, sz) }); current = cards.find(c => c.id === id);
     $('who').value = who || ''; $('sender').value = sender || ''; draw(); await drawn;
     return [canvas.toDataURL('image/png'), canvas.dataset.layout, lastLayout && lastLayout.reduced];
   },
   async layout(id, L, st, sz, who, sender) {             // 只排版不輸出圖片（全卡統計用）
-    lang = Object.assign({}, lang, { card: L }); style = st; sizes = Object.assign({}, sizes, { [st]: Object.assign({ title: null, body: null }, sz) }); current = cards.find(c => c.id === id);
+    lang = Object.assign({}, lang, { card: L }); style = st; sizes = Object.assign({}, sizes, { [st]: Object.assign({ title: null, body: null, who: null, sender: null }, sz) }); current = cards.find(c => c.id === id);
     $('who').value = who || ''; $('sender').value = sender || ''; draw(); await drawn;
     return Object.assign({ layout: canvas.dataset.layout }, lastLayout);
   }

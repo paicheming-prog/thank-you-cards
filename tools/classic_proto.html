@@ -56,14 +56,14 @@ function wrapEn(str, max, font) {
 TY_STYLES.CLASSIC.base = '../docs/';
 const TH = Object.fromEntries(Object.entries(TY_I18N.THEMES).map(([k, v]) => [v, k]));
 let cards = null;
-window.render = async (id, lang, who, sender, ts, bs) => {
+window.render = async (id, lang, who, sender, ts, bs, ws, ss) => {
   if (!cards) cards = (await (await fetch('../docs/cards.json')).json()).cards;
   const c = cards.find(x => x.id === id), theme = TH[c.category];
   await TY_STYLES.ready('classic', theme);
   const bg = await TY_STYLES.loadBg(theme);
   const zh = lang === 'zh-Hant';
   const r = TY_STYLES.drawClassic(ctx, { theme, lang, title: zh ? c.title : c.title_en, text: zh ? c.text : c.text_en,
-    who, sender, titleSize: ts || null, bodySize: bs || null }, bg);
+    who, sender, titleSize: ts || null, bodySize: bs || null, whoSize: ws || null, senderSize: ss || null }, bg);
   return `${r.fs}px / ${r.lines.length} lines / title ${r.ts}${r.overflow ? ' OVERFLOW' : ''}`;
 };
 </script>

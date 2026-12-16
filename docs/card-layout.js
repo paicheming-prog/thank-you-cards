@@ -9,7 +9,8 @@
  */
 (() => {
 'use strict';
-const SIZE = { title: { min: 44, max: 84, step: 2 }, body: { min: 36, max: 68, step: 2 } };
+const SIZE = { title: { min: 44, max: 84, step: 2 }, body: { min: 36, max: 68, step: 2 },
+               who: { min: 24, max: 56, step: 2 }, sender: { min: 24, max: 56, step: 2 } };   // 收件人、署名（V3.7.2）
 const NO_START = '，。、！？；：,.!?;:」』）》〉…—～';
 const NO_END = '「『（《〈';
 const SOFT = '，、；：', HARD = '。！？';

@@ -60,12 +60,12 @@ def main():
                 ids = [c['id'] for c in json.loads((ROOT / 'docs' / 'cards.json').read_text(encoding='utf-8'))['cards'] if c.get('enabled', True)]
                 tmp = Path(__import__('tempfile').gettempdir()) / 'ty_classic_tmp.png'; bad = []; sizes = collections.Counter()
                 for cid in ids:
-                    for lang, who, sender, ts, bs in [(l, w, s, ts, bs) for (l, w, s) in (('zh-Hant', '親愛的媽媽', '永遠愛你的小寶'), ('en', 'Dear Sam', 'With love, Alex'))
-                                                      for (ts, bs) in ((None, None), (84, 68), (84, 36), (44, 68))]:
-                        info = pg.evaluate('([a,b,c,d,e,f]) => render(a,b,c,d,e,f)', [cid, lang, who, sender, ts, bs])
+                    for lang, who, sender, ts, bs, ws, ss in [(l, w, s, ts, bs, ws, ss) for (l, w, s) in (('zh-Hant', '親愛的媽媽', '永遠愛你的小寶'), ('en', 'Dear Sam', 'With love, Alex'))
+                                                      for (ts, bs, ws, ss) in ((None, None, None, None), (84, 68, 56, 56), (84, 36, 56, 56), (48, 44, 24, 24))]:
+                        info = pg.evaluate('([a,b,c,d,e,f,g,h]) => render(a,b,c,d,e,f,g,h)', [cid, lang, who, sender, ts, bs, ws, ss])
                         tmp.write_bytes(base64.b64decode(pg.evaluate("document.getElementById('c').toDataURL('image/png')").split(',')[1]))
                         n = overlap(tmp, lang_theme(pg, cid)); sizes[(lang, int(info.split('px')[0]))] += 1
-                        if n or 'OVERFLOW' in info: bad.append((cid, lang, ts, bs, info, n)); (OUT / f'壓到圖形_{cid}_{lang}_{ts}_{bs}.png').write_bytes(tmp.read_bytes())
+                        if n or 'OVERFLOW' in info: bad.append((cid, lang, ts, bs, ws, ss, info, n)); (OUT / f'壓到圖形_{cid}_{lang}_{ts}_{bs}.png').write_bytes(tmp.read_bytes())
                 tmp.unlink()
                 print('卡片數', len(ids), '壓到圖形', len(bad), bad[:20]); print('字級分布', sorted(sizes.items()))
                 b.close(); return
